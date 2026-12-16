@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#183c35">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Weihnachtsnoten</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#203530;background:#f4f3ed;color-scheme:light;--green:#183c35;--muted:#65716c;--line:#d6dcd5;--paper:#fffefa;}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;overscroll-behavior:none}
+button,select{font:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,select:focus-visible{outline:3px solid #d5a755;outline-offset:3px}
+[hidden]{display:none!important}
+.home{min-height:100vh;min-height:100dvh;padding:max(24px,env(safe-area-inset-top)) 23px max(24px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center}
+.home-inner{width:min(100%,760px)}
+header.start{margin:0 0 25px;display:flex;align-items:center;gap:14px}
+.logo{width:53px;height:53px;display:grid;place-items:center;background:var(--green);border-radius:15px;flex-shrink:0;color:#e5c27b;font-family:Georgia,serif;font-size:33px}
+h1{font-size:clamp(29px,4.4vw,47px);font-weight:730;letter-spacing:-.04em;margin:0;color:var(--green);line-height:1.04}
+.sub{color:var(--muted);font-size:15px;margin-top:8px;line-height:1.35}
+.panel{background:#fff;border:1px solid #e4e6df;border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 7px 28px #193b3510}
+.field{margin-bottom:20px;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 19px}
+label.label,.label{display:block;color:#354b42;font-size:14px;font-weight:720;margin-bottom:8px}
+select{display:block;width:100%;min-height:58px;background:#fcfcf8;color:#183c35;border:1px solid #cbd4cb;border-radius:11px;padding:10px 12px;font-size:18px;font-weight:620;cursor:pointer}
+.choice{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;border:1px solid #cbd4cb;border-radius:12px;padding:4px;background:#f4f6f1}
+.choice label{display:block;position:relative;cursor:pointer;min-width:0}
+.choice input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.choice span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:47px;border-radius:8px;padding:6px 6px;font-size:15px;font-weight:650;color:#50635b;line-height:1.17}
+.choice input:checked+span{background:var(--green);color:white;box-shadow:0 2px 6px #183c3528}
+.choice input:focus-visible+span{outline:3px solid #d5a755;outline-offset:2px}
+.primary{width:100%;border:0;border-radius:13px;font-size:20px;font-weight:700;color:white;background:var(--green);padding:16px;min-height:60px;display:flex;align-items:center;justify-content:center;gap:12px}
+.primary:active{background:#285548}
+.summary{margin:-3px 0 18px;font-size:14px;color:var(--muted);line-height:1.45}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:15px 3px;color:var(--muted);font-size:13px}
+.install{border:1px solid #cad4cc;background:transparent;color:var(--green);border-radius:8px;padding:7px 11px;font-weight:650}
+.score{height:100vh;height:100dvh;width:100%;display:flex;flex-direction:column;background:var(--paper);overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.toolbar{display:flex;align-items:center;gap:12px;flex-shrink:0;min-height:54px;padding:7px 12px;background:#f1f3eb;border-bottom:1px solid #e0e4da}
+.bar-button{display:grid;place-items:center;min-height:40px;min-width:43px;border:1px solid #d4dacf;background:white;border-radius:9px;color:var(--green);font-size:19px;font-weight:680;line-height:1}
+.bar-button:active{background:#e2ebe2}
+.bar-button:disabled{opacity:.42;cursor:default}
+.back{padding:0 12px;display:flex;align-items:center;gap:6px;font-size:14px}
+.score-name{min-width:0;flex:1}
+.score-name h2{color:#193931;font-size:clamp(17px,2.4vw,25px);line-height:1.05;letter-spacing:-.025em;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score-name p{color:#637069;font-size:12px;line-height:1.25;margin:4px 0 0}
+.score-key{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.score-key label{color:#51665a;font-size:12px;font-weight:700;white-space:nowrap}
+.score-key select{min-height:40px;width:auto;min-width:102px;padding:6px 8px;font-size:15px;background:#fff;border-radius:9px}
+.oct{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.oct button{font-size:14px;min-width:43px}
+.oct-number{font-size:12px;min-width:22px;color:#51665a;text-align:center;font-weight:650}
+#notation{flex:1;min-height:0;min-width:0;display:grid;place-items:center;overflow:hidden;padding:5px 10px 9px;color:#141414}
+#notation svg{display:block;width:100%;height:100%;overflow:hidden}
+#notation svg text{user-select:none}
+.error{padding:12px 14px;color:#a42323;border:1px solid #d6a5a5;border-radius:9px;background:#fff3f3;line-height:1.4;margin:8px 0;font-size:14px}
+@media(max-width:700px){.toolbar{gap:7px}.score-key label{font-size:11px}.score-key select{min-width:92px;font-size:14px}.back{padding:0 7px}.back .backword{display:none}.bar-button{min-width:39px;min-height:39px}.oct button{min-width:39px}}
+@media(max-width:540px){.home{padding:20px 14px}.grid{gap:0 12px}.panel{padding:19px 16px}.field{margin-bottom:17px}.choice span{font-size:14px}.toolbar{gap:6px;padding:5px 6px;flex-wrap:wrap}.score-name{flex:1 1 calc(100% - 50px)}.score-key{flex:1}.score-key select{flex:1;min-height:38px}.bar-button{min-width:38px;min-height:38px}.oct button{min-width:38px}.oct-number{display:none}.score-name p{font-size:11px}#notation{padding:3px}}
+@media(orientation:landscape) and (max-height:650px){.home{padding:12px 20px;align-items:flex-start}.home-inner{max-width:920px}header.start{margin:0 0 10px}.logo{width:40px;height:40px;font-size:26px;border-radius:10px}.sub{display:none}h1{font-size:29px}.panel{padding:15px 20px;border-radius:15px}.field{margin-bottom:12px}.grid{grid-template-columns:1.1fr 1fr 1fr;gap:0 13px}.label,label.label{margin-bottom:5px}select{min-height:50px}.choice span{min-height:40px}.summary{margin-bottom:8px}.primary{min-height:46px;padding:10px;font-size:17px}.foot{margin:8px 3px}}
+@media print{.home,.toolbar{display:none!important}.score{height:auto;overflow:visible}.score[hidden]{display:none!important}#notation{height:calc(95vw * .7);padding:0;overflow:visible}}
+</style>
+</head>
+<body>
+<main id="home" class="home">
+ <div class="home-inner">
+  <header class="start">
+   <div class="logo" aria-hidden="true">♫</div>
+   <div><h1>Weihnachtsnoten</h1><div class="sub">Lied wählen, Tonart einstellen und direkt spielen.</div></div>
+  </header>
+  <form id="form" class="panel">
+   <div class="field"><label class="label" for="song">Weihnachtslied</label><select id="song"></select></div>
+   <div class="grid">
+    <div class="field"><label class="label" for="key">Klingende Tonart</label><select id="key"></select></div>
+    <div class="field"><span class="label" id="instrumentlabel">Transposition</span>
+     <div class="choice" role="group" aria-labelledby="instrumentlabel">
+      <label><input type="radio" name="instrument" value="F" checked><span>F · Horn</span></label>
+      <label><input type="radio" name="instrument" value="C"><span>C · klingend</span></label>
+     </div>
+    </div>
+    <div class="field"><span class="label" id="cleflabel">Notenschlüssel</span>
+     <div class="choice" role="group" aria-labelledby="cleflabel">
+      <label><input type="radio" name="clef" value="treble" checked><span>Violine</span></label>
+      <label><input type="radio" name="clef" value="bass"><span>Bass</span></label>
+     </div>
+    </div>
+    <div class="field"><label class="label" for="octave">Oktavlage</label>
+     <select id="octave"><option value="-2">2 Oktaven tiefer</option><option value="-1">1 Oktave tiefer</option><option value="0" selected>Automatisch</option><option value="1">1 Oktave höher</option><option value="2">2 Oktaven höher</option></select>
+    </div>
+   </div>
+   <p class="summary" id="summary" aria-live="polite"></p>
+   <button id="show-notes" class="primary" type="button">Noten anzeigen <span aria-hidden="true">→</span></button>
+   <p class="error" id="startup-error" role="alert" hidden></p>
+   <noscript><p class="error">JavaScript ist deaktiviert. Bitte öffne diese HTML-Datei in Chrome, Edge oder Safari mit aktiviertem JavaScript.</p></noscript>
+  </form>
+  <div class="foot">
+   <span id="connection">Lokale Testversion</span>
+   <button id="install" type="button" class="install" hidden>App installieren</button>
+  </div>
+ </div>
+</main>
+<main id="score" class="score" hidden>
+ <div class="toolbar">
+  <button class="bar-button back" id="back" type="button" aria-label="Zurück zur Auswahl">← <span class="backword">Auswahl</span></button>
+  <div class="score-name"><h2 id="scoretitle"></h2><p id="scoremeta"></p></div>
+  <div class="score-key"><label for="live-key">Klingend</label><select id="live-key" aria-label="Klingende Tonart ändern"></select></div>
+  <div class="oct" role="group" aria-label="Oktavlage">
+   <button class="bar-button" id="lower" type="button" title="Eine Oktave tiefer" aria-label="Eine Oktave tiefer">8↓</button>
+   <span class="oct-number" id="octtext">0</span>
+   <button class="bar-button" id="raise" type="button" title="Eine Oktave höher" aria-label="Eine Oktave höher">8↑</button>
+  </div>
+  <button class="bar-button" id="fullscreen" type="button" title="Vollbild" aria-label="Vollbild umschalten">⛶</button>
+ </div>
+ <div id="notation" aria-live="polite"></div>
+</main>
+<script>
+"use strict";
+// Melodien: diatonische Stufe relativ zur Tonika (0 = Grundton),
+// Dauer in Sechzehnteln; d = chromatische Abweichung vom Durtonleiter-Ton.
+// Die einstimmigen, gemeinfreien Fassungen sind im README nachgewiesen.
+const n=(s,t,d=0)=>({s,t,d}),r=t=>({s:null,t,d:0});
+const refrain=[
+ [n(4,4),n(2,2),n(3,2)],
+ [n(4,1),n(5,1),n(4,1),n(5,1),n(4,4)],
+ [n(3,4),n(1,2),n(4,2)],
+ [n(2,8)]
+];
+const SONGS=[
+ {id:"alle",title:"Alle Jahre wieder",meter:[4,4],bars:[
+ [n(4,6),n(5,2),n(4,4),n(3,4)],
+ [n(2,8),n(1,8)],
+ [n(0,4),n(1,2),n(2,2),n(3,4),n(2,4)],
+ [n(1,8),r(8)],
+ [n(2,4),n(4,4),n(5,4),n(4,4)],
+ [n(7,8),n(6,4),n(5,4)],
+ [n(4,4),n(3,2),n(2,2),n(3,4),n(4,4)],
+ [n(2,8),r(8)]
+ ]},
+ {id:"kling",title:"Kling, Glöckchen, klingelingeling",meter:[2,4],bars:[
+ ...refrain,
+ [n(1,2),n(1,2),n(2,2),n(0,2)],
+ [n(2,4),n(1,4)],
+ [n(3,2),n(3,2),n(4,2),n(1,2)],
+ [n(3,4),n(2,4)],
+ [n(1,2),n(1,2),n(2,2),n(3,2,1)],
+ [n(4,4),n(1,4)],
+ [n(2,2),n(5,2),n(4,2),n(3,2,1)],
+ [n(5,4),n(4,4)],
+ ...refrain
+ ]}
+].sort((a,b)=>a.title.localeCompare(b.title,"de"));
+const LETTERS=["C","D","E","F","G","A","H"];
+const NAT=[0,2,4,5,7,9,11],MAJOR=[0,2,4,5,7,9,11];
+const SHARPS=[3,0,4,1,5,2,6], FLATS=[6,2,5,1,4,0,3];
+const mod=(x,m)=>((x%m)+m)%m;
+const KEYS=[
+ {id:"C",pc:0,l:0,k:0},{id:"G",pc:7,l:4,k:1},{id:"D",pc:2,l:1,k:2},
+ {id:"A",pc:9,l:5,k:3},{id:"E",pc:4,l:2,k:4},{id:"H",pc:11,l:6,k:5},
+ {id:"Fis",pc:6,l:3,k:6},{id:"Cis",pc:1,l:0,k:7},
+ {id:"F",pc:5,l:3,k:-1},{id:"B",pc:10,l:6,k:-2},{id:"Es",pc:3,l:2,k:-3},
+ {id:"As",pc:8,l:5,k:-4},{id:"Des",pc:1,l:1,k:-5},{id:"Ges",pc:6,l:4,k:-6},
+ {id:"Ces",pc:11,l:0,k:-7}
+];
+// Alle 15 konventionellen Dur-Tonarten (einschließlich enharmonischer Varianten).
+const KEY_ORDER=["C","Des","D","Es","E","F","Fis","Ges","G","As","A","B","H","Cis","Ces"];
+function transposeKey(key,inst){
+ if(inst==="C")return key;
+ const pc=mod(key.pc+7,12), expected=mod(key.l+4,7);
+ return KEYS.find(k=>k.pc===pc&&k.l===expected)||KEYS.filter(k=>k.pc===pc).sort((a,b)=>Math.abs(a.k)-Math.abs(b.k))[0];
+}
+function keyAcc(key,i){
+ const order=key.k>0?SHARPS:FLATS;
+ return order.slice(0,Math.abs(key.k)).includes(i)?Math.sign(key.k):0;
+}
+function nearestMidi(pc,target){
+ return pc+12*Math.round((target-pc)/12);
+}
+function tonicDiatonic(key,midi){
+ // Bei Ces ist die Stammtonebene gegenüber dem MIDI-Oktavwechsel um 1 versetzt.
+ const rootAcc=keyAcc(key,key.l);
+ return 7*((midi-NAT[key.l]-rootAcc)/12-1)+key.l;
+}
+function naturalMidi(index){
+ return 12*(Math.floor(index/7)+1)+NAT[mod(index,7)];
+}
+function noteName(note){
+ const l=mod(note.index,7),o=Math.floor(note.index/7),a=note.acc;
+ let name=LETTERS[l];
+ if(l===6&&a===-1) name="B";
+ else if(a===1) name+= "is";
+ else if(a===-1) name=({0:"Ces",1:"Des",2:"Es",3:"Fes",4:"Ges",5:"As",6:"B"})[l];
+ else if(a===2)name+="isis";
+ else if(a===-2)name+="es";
+ return name+o;
+}
+function makeMusic(song,key,inst,clef,octave=0){
+ // Der Klang bleibt bei F/C gleich. Automatik Bass: eine Oktave unter der Violinlage.
+ const tonic=nearestMidi(key.pc,clef==="treble"?57:45)+12*octave;
+ const writtenKey=transposeKey(key,inst),writtenTonic=tonic+(inst==="F"?7:0);
+ const rootIndex=tonicDiatonic(writtenKey,writtenTonic);
+ const bars=song.bars.map(bar=>{
+  const seen=new Map();
+  return bar.map(e=>{
+   if(e.s===null)return {...e};
+   const index=rootIndex+e.s;
+   const midi=writtenTonic+12*Math.floor(e.s/7)+MAJOR[mod(e.s,7)]+e.d;
+   const acc=midi-naturalMidi(index);
+   const current=seen.has(index)?seen.get(index):keyAcc(writtenKey,mod(index,7));
+   const sign=acc===current?null:acc;
+   seen.set(index,acc);
+   return {...e,index,midi,acc,sign};
+  });
+ });
+ const notes=bars.flat().filter(e=>e.s!==null).sort((a,b)=>a.midi-b.midi);
+ return {song,key,writtenKey,inst,clef,octave,bars,low:notes[0],high:notes[notes.length-1]};
+}
+
+/* Leland – Glyphenpfade, Lizenz und Copyright:
+Copyright © 2025, MuseScore BVBA (http://www.musescore.org/),
+with Reserved Font Name Leland.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*/
+const GLYPHS={"flag8Up":{"h":39.792,"y":-0.576,"w":13.872,"advance":13.872,"x":0,"d":"M0,10.896C0,11.04 0.048,11.28 0.384,11.424 2.448,12.096 6.576,14.688 9.696,20.016 10.56,21.504 11.952,23.568 11.952,27.552 11.952,31.008 11.04,34.56 9.792,38.016 9.696,38.304 9.6,38.544 9.648,38.736 9.648,39.024 9.84,39.216 10.128,39.216 10.464,39.216 10.704,39.024 10.896,38.688 13.056,34.848 13.872,30.384 13.872,26.016 13.632,19.824 10.08,15.264 10.08,15.264 10.224,15.264 5.664,9.36 4.368,7.344 2.592,4.608 1.776,1.872 1.68,1.68 1.632,1.536 1.2,-0.192 1.2,-0.192 1.152,-0.384 0.912,-0.576 0.624,-0.576 0.288,-0.576 0,-0.288 0,0.048z"},"flat":{"h":30.192,"y":-21.744,"w":9.744,"advance":10.176,"x":0,"d":"M6.336,-1.92C6.336,1.872,4.368,3.888,1.584,6.096L1.728,-3.264C1.824,-3.696 2.544,-5.088 4.464,-5.088 6.192,-5.088 6.336,-3.456 6.336,-2.448z M5.76,-7.44C3.36,-7.44,1.968,-5.952,1.728,-5.664L1.92,-21.072C1.92,-21.456,1.632,-21.744,1.248,-21.744L0.672,-21.744C0.288,-21.744,0,-21.456,0,-21.072L0.24,7.776C0.24,8.16 0.528,8.448 0.912,8.448 1.008,8.448 1.2,8.4 1.296,8.352 5.424,6.288 9.744,2.352 9.744,-2.592 9.744,-5.088 8.592,-7.44 5.76,-7.44z"},"flag16Up":{"h":39.936,"y":-0.576,"w":13.392,"advance":13.44,"x":0,"d":"M10.032,22.704C8.736,21.024 7.296,19.488 4.944,17.136 3.072,15.264 2.208,13.632 1.872,12.384 1.824,12.144 1.776,11.808 1.728,11.424 4.176,11.424 7.296,14.736 9.024,16.992 10.896,19.44 11.328,21.36 11.328,23.184 11.328,23.664 11.28,24.144 11.232,24.624 10.848,23.856 10.416,23.232 10.032,22.704z M0,18.288C0,18.432 0.384,18.624 0.72,18.768 1.968,19.2 5.712,21.6 8.592,25.872 10.224,28.32 10.608,30.048 10.608,31.68 10.608,31.968 10.608,32.208 10.56,32.496 10.56,33.648 10.224,36.096 9.504,38.016 9.456,38.256 9.312,38.544 9.312,38.784 9.312,38.976 9.408,39.168 9.648,39.312 9.744,39.36 9.792,39.36 9.888,39.36 10.224,39.36 10.416,38.976 10.608,38.688 11.472,37.344 12.72,34.752 12.72,32.064 12.72,30.672 12.624,29.52 12.48,28.512 12.96,26.736 13.392,24.96 13.392,22.608 13.392,20.112 12.72,17.856 11.088,15.696 8.832,12.72 6.384,10.224 4.56,7.584 2.736,4.944 1.392,0 1.392,0 1.296,-0.336 1.248,-0.576 0.72,-0.576 0.144,-0.576 0,-0.336 0,0z"},"doubleSharp":{"h":13.2,"y":-6.624,"w":13.2,"advance":13.2,"x":0,"d":"M12.528,-2.448C12.912,-2.448,13.2,-2.736,13.2,-3.12L13.2,-5.952C13.2,-6.336,12.912,-6.624,12.528,-6.624L9.696,-6.624C9.312,-6.624,9.024,-6.336,9.024,-5.952L9.024,-3.408 6.672,-1.008 6.528,-1.008 4.128,-3.408 4.128,-5.952C4.128,-6.336,3.888,-6.624,3.504,-6.624L0.672,-6.624C0.288,-6.624,0,-6.336,0,-5.952L0,-3.12C0,-2.736,0.288,-2.448,0.672,-2.448L3.216,-2.448 5.568,-0.096 5.568,0.048 3.216,2.448 0.672,2.448C0.288,2.448,0,2.688,0,3.072L0,5.904C0,6.288,0.288,6.576,0.672,6.576L3.504,6.576C3.888,6.576,4.128,6.288,4.128,5.904L4.128,3.36 6.528,1.056 6.672,1.056 9.024,3.36 9.024,5.904C9.024,6.288,9.312,6.576,9.696,6.576L12.528,6.576C12.912,6.576,13.2,6.288,13.2,5.904L13.2,3.072C13.2,2.688,12.912,2.448,12.528,2.448L9.984,2.448 7.584,0.048 7.584,-0.048 9.984,-2.448z"},"natural":{"h":31.104,"y":-15.6,"w":8.208,"advance":8.208,"x":0,"d":"M1.344,4.656L1.344,-3.216 6.912,-4.8 6.912,3.12z M7.968,-8.784C7.872,-8.88 7.728,-8.928 7.584,-8.928 7.536,-8.928 7.44,-8.88 7.392,-8.88L1.344,-7.2 1.344,-15.6 0,-15.6 0,8.16C0,8.544,0.288,8.784,0.672,8.784L0.864,8.784 6.912,7.104 6.912,15.504 8.208,15.504 8.208,-8.256C8.208,-8.448,8.112,-8.688,7.968,-8.784z"},"fClef":{"h":41.664,"y":-12.048,"w":31.872,"advance":31.824,"x":0,"d":"M27.264,-5.952C27.264,-4.608 28.32,-3.552 29.568,-3.552 30.816,-3.552 31.872,-4.608 31.872,-5.952 31.872,-7.296 30.816,-8.4 29.568,-8.4 28.32,-8.4 27.264,-7.296 27.264,-5.952z M12.192,-12.048C8.544,-12.048 5.616,-9.936 5.568,-9.936 2.736,-7.872 0.912,-4.704 0.912,-1.2 0.912,2.304 2.928,4.896 6.48,4.896 9.552,4.896 11.952,2.832 11.952,-0.336 11.952,-3.072 9.552,-5.328 6.864,-5.328 6.288,-5.328 5.76,-5.232 5.328,-5.088 4.848,-4.896 4.032,-4.416 3.648,-4.08 3.984,-6.192 5.424,-8.304 7.296,-9.312 8.496,-9.984 10.032,-10.272 11.712,-10.272 16.608,-10.272 19.008,-6.336 19.008,1.728 19.008,7.968 15.024,16.944 10.32,21.168 5.328,25.728 0.624,27.888 0.576,27.888 0.576,27.888 0,28.224 0,28.8 0,28.896 0.048,28.944 0.048,29.04 0.192,29.52 0.624,29.616 0.912,29.616 0.96,29.616 1.104,29.568 1.152,29.568 1.2,29.568 6.672,27.312 11.04,23.904 17.76,19.056 25.344,10.512 25.344,1.68 25.344,-6.672 20.832,-12.048 12.192,-12.048z M27.264,5.904C27.264,7.248 28.32,8.352 29.568,8.352 30.816,8.352 31.872,7.248 31.872,5.904 31.872,4.56 30.816,3.456 29.568,3.456 28.32,3.456 27.264,4.56 27.264,5.904z"},"flag8Down":{"h":39.792,"y":-39.216,"w":14.832,"advance":14.832,"x":0,"d":"M0,-0.048C0,0.288 0.288,0.576 0.624,0.576 0.864,0.576 1.152,0.384 1.2,0.192 1.2,0.144 1.632,-1.536 1.68,-1.68 1.728,-1.872 2.16,-3.696 3.888,-6.528 5.76,-9.648 8.64,-11.904 11.04,-15.264 13.392,-18.624 14.832,-21.792 14.832,-26.016 14.832,-30.384 13.824,-34.032 11.28,-38.688 11.136,-39.024 10.848,-39.216 10.56,-39.216 10.464,-39.216 10.368,-39.216 10.32,-39.168 10.08,-39.072 9.984,-38.88 9.984,-38.592 9.984,-38.448 10.032,-38.208 10.128,-38.016 12.048,-33.552 12.816,-31.008 12.816,-27.552 12.816,-23.568 11.424,-21.504 10.56,-20.016 7.44,-14.688 2.4,-12.096 0.384,-11.424 0.048,-11.28 0,-11.04 0,-10.896z"},"headHalf":{"h":12.72,"y":-6.336,"w":15.6,"advance":15.6,"x":0,"d":"M3.6,4.128C2.016,4.128 1.68,2.832 1.68,2.4 1.68,0.048 9.744,-4.08 12,-4.08 13.152,-4.08 13.92,-3.408 13.92,-2.352 13.92,0.048 5.808,4.128 3.6,4.128z M10.224,-6.336C5.568,-6.336 0,-2.448 0,2.016 0,4.08 1.488,6.384 5.376,6.384 10.368,6.384 15.6,2.304 15.6,-1.92 15.6,-4.752 13.2,-6.336 10.224,-6.336z"},"time4":{"h":23.856,"y":-11.952,"w":20.544,"advance":21.936,"x":0.672,"d":"M9.984,6.096L9.984,9.648 6,9.648C5.664,9.648,5.328,9.936,5.328,10.32L5.328,11.232C5.328,11.616,5.664,11.904,6,11.904L20.544,11.904C20.928,11.904,21.216,11.616,21.216,11.232L21.216,10.32C21.216,9.936,20.928,9.648,20.544,9.648L16.224,9.648 16.224,6.096 20.544,6.096C20.928,6.096,21.216,5.76,21.216,5.376L21.216,4.464C21.216,4.128,20.928,3.792,20.544,3.792L16.224,3.792 16.224,-3.84C16.224,-4.128,16.08,-4.368,15.888,-4.464L15.312,-4.752C15.216,-4.8 15.168,-4.8 15.072,-4.8 14.88,-4.8 14.688,-4.8 14.544,-4.656L10.176,-0.672C10.032,-0.528,9.984,-0.336,9.984,-0.144L9.984,3.792 4.416,3.792C4.416,3.792 9.792,-1.968 15.456,-9.552 15.648,-9.792 15.696,-10.032 15.696,-10.224 15.696,-10.464 15.6,-10.656 15.552,-10.704L14.496,-11.76C14.352,-11.856 14.208,-11.952 14.016,-11.952 13.728,-11.952 7.248,-11.952 6.864,-11.952 6.528,-11.952 6.288,-11.664 6.24,-11.376 6.24,-11.376 6,-7.824 4.752,-3.936 3.504,-0.048 2.064,2.352 0.816,4.128 0.816,4.128 0.672,4.368 0.672,4.656 0.672,4.752 0.672,4.848 0.72,4.944 0.864,5.28 1.2,5.808 1.2,5.808 1.2,5.808 1.296,6.096 1.728,6.096z"},"restHalf":{"h":6.528,"y":-6.336,"w":15.6,"advance":15.6,"x":0,"d":"M0,-0.48C0,0.192,0,0.192,0.672,0.192L14.928,0.192C15.6,0.192,15.6,0.192,15.6,-0.48L15.6,-5.664C15.6,-6.336,15.6,-6.336,14.928,-6.336L0.672,-6.336C0,-6.336,0,-6.336,0,-5.664z"},"headBlack":{"h":12.72,"y":-6.336,"w":15.6,"advance":15.6,"x":0,"d":"M0,2.016C0,4.08 1.488,6.384 5.376,6.384 10.368,6.384 15.6,2.304 15.6,-1.92 15.6,-4.752 13.2,-6.336 10.224,-6.336 5.568,-6.336 0,-2.4 0,2.016z"},"sharp":{"h":32.016,"y":-16.032,"w":11.712,"advance":11.712,"x":0,"d":"M3.744,-3.552L8.016,-4.416 8.016,3.504 3.744,4.416z M11.184,-5.04C11.472,-5.088,11.712,-5.424,11.712,-5.712L11.712,-8.544C11.712,-8.928,11.424,-9.216,11.04,-9.216L10.944,-9.216 9.36,-8.88 9.36,-16.032 8.016,-16.032 8.016,-8.592 3.744,-7.728 3.744,-14.496 2.4,-14.496 2.4,-7.44 0.528,-7.056C0.24,-7.008,0,-6.672,0,-6.384L0,-3.6C0,-3.216,0.288,-2.928,0.672,-2.928L0.816,-2.928 2.4,-3.264 2.4,4.656 0.528,5.04C0.24,5.088,0,5.424,0,5.712L0,8.496C0,8.88,0.288,9.168,0.672,9.168L0.816,9.168 2.4,8.832 2.4,15.984 3.744,15.984 3.744,8.544 8.016,7.68 8.016,14.448 9.36,14.448 9.36,7.392 11.184,7.056C11.472,7.008,11.712,6.672,11.712,6.384L11.712,3.552C11.712,3.168,11.424,2.88,11.04,2.88L10.944,2.88 9.36,3.216 9.36,-4.704z"},"gClef":{"h":85.344,"y":-53.376,"w":30.72,"advance":30.72,"x":0,"d":"M20.16,9.888C19.2,10.08 18.288,10.176 17.376,10.176 10.512,10.176 4.656,5.376 4.656,-1.872 4.656,-7.728 8.784,-12.96 13.008,-16.608 13.824,-17.328 14.592,-18 15.312,-18.72 15.744,-16.128 16.08,-13.872 16.416,-11.904 12.048,-10.608 9.072,-6 9.072,-1.488 9.072,1.872 11.712,6.48 15.552,6.48 15.936,6.48 16.368,6.288 16.368,5.856 16.368,5.424 15.888,5.184 15.312,4.8 13.44,3.648 12.384,2.4 12.384,0.048 12.384,-2.88 14.544,-5.232 17.376,-5.904z M15.936,-39.456C16.368,-41.376 18.576,-46.416 21.072,-46.416 21.792,-46.416 22.944,-44.064 22.944,-40.752 22.944,-35.76 19.248,-32.016 15.936,-28.752 15.648,-30.672 15.408,-32.544 15.408,-34.56 15.408,-36.336 15.552,-37.968 15.936,-39.456z M26.976,1.008C26.976,4.416 25.584,7.92 22.176,9.312 21.168,3.552 19.872,-4.08 19.536,-6.192 23.856,-6.192 26.976,-3.264 26.976,1.008z M5.856,24.624C5.856,27.792 8.304,31.968 14.784,31.968 17.04,31.968 19.008,31.392 20.736,30.336 23.328,28.512 24,25.344 24,22.32 24,20.448 23.712,18.288 23.232,15.552 23.088,14.592 22.8,13.152 22.512,11.28 27.216,9.744 30.72,4.848 30.72,-0.096 30.72,-7.344 25.584,-12.24 18.576,-12.24 18.096,-15.12 17.616,-17.952 17.184,-20.64 22.272,-25.968 25.776,-31.968 25.776,-39.6 25.776,-43.968 24.432,-47.52 23.664,-49.248 22.512,-51.696 21.12,-53.376 20.256,-53.376 19.92,-53.376 18.432,-52.8 16.848,-50.928 13.776,-47.28 12.912,-41.136 12.912,-37.104 12.912,-34.512 13.152,-32.16 13.968,-26.784 13.92,-26.736 11.424,-24.192 10.416,-23.376 6.048,-19.296 0,-13.488 0,-3.888 0,5.088 7.824,12.144 16.752,12.144 18.144,12.144 19.44,12 20.544,11.808 21.456,16.416 21.984,19.776 21.984,22.32 21.984,27.312 19.44,29.952 14.592,29.952 13.44,29.952 12.432,29.712 12.336,29.712 12.288,29.664 12.192,29.616 12.192,29.568 12.192,29.472 12.288,29.424 12.432,29.376 14.688,29.04 16.944,27.12 16.944,24.048 16.944,21.456 14.976,18.72 11.376,18.72 8.016,18.72 5.856,21.456 5.856,24.624z"},"time2":{"h":23.424,"y":-11.76,"w":17.376,"advance":18.816,"x":0.72,"d":"M16.416,1.872C16.032,2.928 15.072,6.384 12.72,6.384 9.6,6.384 8.928,4.464 6.336,4.464 5.952,4.464 5.568,4.512 5.088,4.608 5.088,4.608 6.288,2.784 11.376,1.2 16.464,-0.384 17.76,-2.88 17.76,-5.76 17.76,-7.776 16.848,-11.76 9.6,-11.76 2.352,-11.76 1.008,-7.392 1.008,-5.184 1.008,-3.216 2.64,-1.632 4.608,-1.632 6.576,-1.632 8.16,-3.216 8.16,-5.184 8.16,-6.528 7.2,-8.016 5.952,-8.496 5.808,-8.544 5.616,-8.784 5.616,-9.024 5.616,-9.312 5.856,-9.648 6.72,-9.888 6.96,-9.984 7.632,-10.128 8.352,-10.128 11.088,-10.128 11.616,-8.448 11.616,-6 11.616,-0.384 4.944,0.816 2.16,4.992 2.16,4.992 0.72,7.008 0.72,9.264 0.72,11.52 1.872,11.664 2.448,11.664 3.216,11.664 4.032,11.04 4.032,10.176 4.032,9.984 3.984,9.792 3.888,9.552 3.6,8.88 3.504,8.352 3.504,7.968 3.504,7.824 3.504,7.68 3.552,7.536 3.6,7.248 3.984,6.768 5.136,6.768 6.528,6.768 7.056,8.4 7.92,9.648 8.784,10.896 10.128,11.664 11.664,11.664 13.2,11.664 15.264,10.56 16.128,8.784 16.992,7.008 18.096,3.408 18.096,2.112 18.096,1.488 17.712,1.2 17.28,1.2 16.944,1.2 16.608,1.392 16.416,1.872z"},"restQuarter":{"h":35.136,"y":-19.248,"w":11.28,"advance":11.28,"x":0,"d":"M11.04,7.968C10.992,7.92,10.896,7.824,10.752,7.632L5.232,0.816C5.184,0.768 5.136,0.624 5.136,0.528 5.136,0.384 5.184,0.192 5.232,0.096L10.128,-7.296C10.176,-7.392,10.224,-7.536,10.224,-7.632L10.224,-8.064C10.224,-8.208,10.176,-8.352,10.08,-8.448L2.304,-18.96C2.304,-18.96 2.112,-19.248 1.824,-19.248 1.68,-19.248 1.584,-19.2 1.44,-19.104 1.248,-18.96 1.2,-18.768 1.2,-18.624 1.2,-18.336 1.344,-18.096 1.344,-18.096L4.992,-13.104C5.088,-12.96 5.136,-12.768 5.136,-12.528 5.136,-12.336 5.088,-12.096 4.992,-11.952L0.144,-4.56C0.096,-4.464,0.048,-4.272,0.048,-4.176L0.048,-3.744C0.048,-3.6,0.096,-3.456,0.192,-3.36L5.568,3.312C5.376,3.264 4.944,3.168 4.368,3.168 1.92,3.168 0,5.184 0,7.632 0,8.304 0.144,8.976 0.528,9.504 1.536,11.04 5.136,15.6 5.136,15.6 5.136,15.6 5.376,15.888 5.712,15.888 5.808,15.888 5.904,15.888 6,15.792 6.24,15.6 6.336,15.408 6.336,15.216 6.336,15.024 6.24,14.88 6.192,14.784 6.048,14.544 4.512,11.76 4.512,11.76 4.512,11.76 4.176,11.088 4.176,10.224 4.176,8.688 5.328,7.44 6.864,7.44 7.488,7.44 8.016,7.632 8.4,7.872L10.272,9.072C10.272,9.072 10.464,9.168 10.656,9.168 10.848,9.168 10.992,9.12 11.136,8.928 11.232,8.736 11.28,8.64 11.28,8.496 11.28,8.352 11.232,8.256 11.136,8.112z"},"headWhole":{"h":12.96,"y":-6.528,"w":17.904,"advance":17.904,"x":0,"d":"M9.36,4.896C8.016,4.896 7.104,4.512 6.48,3.312 5.856,2.112 4.992,-0.96 4.944,-2.256 4.848,-3.552 5.328,-4.32 6.48,-4.704 7.056,-4.896 7.824,-4.992 8.544,-4.992 9.888,-4.992 10.752,-4.704 11.424,-3.408 12.096,-2.112 12.96,0.96 12.96,2.16 12.96,4.512 11.328,4.896 9.36,4.896z M8.976,-6.528C2.352,-6.528 0,-3.168 0,-0.048 0,3.072 2.352,6.432 8.976,6.432 15.6,6.432 17.904,3.072 17.904,-0.048 17.904,-3.168 15.6,-6.528 8.976,-6.528z"},"restWhole":{"h":6.528,"y":-0.24,"w":15.6,"advance":15.6,"x":0,"d":"M0.672,-0.24C0.288,-0.24,0,0.048,0,0.432L0,5.616C0,6,0.288,6.288,0.672,6.288L14.928,6.288C15.312,6.288,15.6,6,15.6,5.616L15.6,0.432C15.6,0.048,15.312,-0.24,14.928,-0.24z"},"flag16Down":{"h":39.792,"y":-38.544,"w":14.832,"advance":14.832,"x":0,"d":"M1.776,-11.52C1.824,-11.76 1.872,-11.952 1.872,-12.096 2.208,-13.296 2.592,-15.072 5.424,-17.232 8.208,-19.392 11.52,-22.08 12.816,-24.384 12.624,-16.992 8.784,-13.392 1.776,-11.52z M0,0.48C0,0.864 0.336,1.248 0.72,1.248 1.104,1.248 1.344,0.864 1.44,0.48 2.16,-4.464 3.648,-5.904 5.568,-7.728 8.112,-10.176 14.832,-13.872 14.832,-22.752 14.832,-24.336 14.688,-26.112 14.4,-27.888 14.592,-28.512 14.688,-29.376 14.688,-30.624 14.688,-34.416 12.48,-37.056 10.896,-38.304 10.704,-38.448 10.416,-38.544 10.128,-38.544 9.936,-38.544 9.312,-38.4 9.312,-38.16 9.312,-38.016 9.6,-37.824 9.792,-37.632 11.472,-35.856 12.72,-34.224 12.72,-31.008 12.72,-30.384 12.672,-29.76 12.48,-29.184L12.432,-29.04C11.424,-25.008 4.416,-20.736 0.72,-19.92 0.384,-19.776 0,-18.72 0,-18.624z"},"doubleFlat":{"h":30.192,"y":-21.744,"w":17.808,"advance":17.808,"x":0,"d":"M6.336,-1.92C6.336,1.872,4.368,3.888,1.584,6.096L1.728,-3.264C1.824,-3.696 2.544,-5.088 4.464,-5.088 6.192,-5.088 6.336,-3.456 6.336,-2.448z M14.4,-1.92C14.4,1.872,12.432,3.888,9.648,6.096L9.792,-3.264C9.888,-3.696 10.608,-5.088 12.528,-5.088 14.256,-5.088 14.4,-3.456 14.4,-2.448z M13.824,-7.44C11.424,-7.44,10.032,-6,9.792,-5.712L9.984,-21.072C9.984,-21.456,9.696,-21.744,9.312,-21.744L8.736,-21.744C8.352,-21.744,8.064,-21.456,8.064,-21.072L8.208,-6.624C7.584,-7.104 6.816,-7.44 5.76,-7.44 3.36,-7.44 1.968,-5.952 1.728,-5.664L1.92,-21.072C1.92,-21.456,1.632,-21.744,1.248,-21.744L0.672,-21.744C0.288,-21.744,0,-21.456,0,-21.072L0.24,7.776C0.24,8.16 0.528,8.448 0.912,8.448 1.008,8.448 1.2,8.352 1.296,8.304 4.08,6.912 6.528,4.896 8.256,2.304L8.304,7.776C8.304,8.16 8.592,8.448 8.976,8.448 9.072,8.448 9.264,8.352 9.36,8.304 13.488,6.24 17.808,2.304 17.808,-2.64 17.808,-5.136 16.656,-7.44 13.824,-7.44z"},"dot":{"h":4.8,"y":-2.4,"w":4.8,"advance":4.8,"x":0,"d":"M0,0C0,1.344 1.056,2.4 2.4,2.4 3.744,2.4 4.8,1.344 4.8,0 4.8,-1.344 3.744,-2.4 2.4,-2.4 1.056,-2.4 0,-1.344 0,0z"}};
+// Professioneller SMuFL-Notensatz mit Leland-Glyphen (SIL OFL 1.1).
+// Die unveränderlichen Glyphenpfade werden beim Bündeln eingebettet.
+const NS="http://www.w3.org/2000/svg",STEP=6,SPACE=12,STAFF=48;
+const STEM=1.5,BEAM=5.5,BEAM_GAP=3.3;
+const yOf=(e,clef)=>e.s===null?24:STAFF-STEP*(e.index-(clef==="treble"?30:18));
+const stemDirection=y=>y>24?1:-1; // +1 nach oben, -1 nach unten
+const attrs=obj=>Object.entries(obj).map(([k,v])=>` ${k}="${typeof v==="number"?Number(v.toFixed(3)):v}"`).join("");
+const X=(tag,a,inside="")=>`<${tag}${attrs(a)}>${inside}</${tag}>`;
+const line=(x1,y1,x2,y2,w=1.3)=>X("line",{x1,y1,x2,y2,stroke:"currentColor","stroke-width":w,"stroke-linecap":"butt"});
+const path=(d,extra={})=>X("path",{d,fill:"currentColor",...extra});
+const glyph=(name,x,y)=>path(GLYPHS[name].d,{transform:`translate(${x.toFixed(3)} ${y.toFixed(3)})`,"data-glyph":name,"fill-rule":"nonzero"});
+const widthOf=name=>GLYPHS[name].w;
+const glyphCentered=(name,x,y)=>glyph(name,x-GLYPHS[name].x-GLYPHS[name].w/2,y);
+const glyphCenteredScaled=(name,x,y,scale)=>path(GLYPHS[name].d,{transform:`translate(${(x-(GLYPHS[name].x+GLYPHS[name].w/2)*scale).toFixed(3)} ${y.toFixed(3)}) scale(${scale})`,"data-glyph":name,"fill-rule":"nonzero"});
+const signName=a=>({[-2]:"doubleFlat",[-1]:"flat",0:"natural",1:"sharp",2:"doubleSharp"})[a];
+const headName=e=>e.t===16?"headWhole":e.t>=8?"headHalf":"headBlack";
+const headHalf=e=>widthOf(headName(e))/2;
+const restName=e=>e.t===16?"restWhole":e.t===8?"restHalf":"restQuarter";
+const timeName=n=>"time"+n;
+function signGlyph(a,x,y){return glyph(signName(a),x,y);}
+function clefGlyph(clef,x,top){return glyph(clef==="bass"?"fClef":"gClef",x,top+(clef==="bass"?12:36));}
+const sigPositions={
+ treble:{sharp:[4,1,5,2,-1,3,0],flat:[0,3,-1,2,-2,1,-3]},
+ bass:{sharp:[2,-1,3,0,-3,1,-2],flat:[-2,1,-3,0,-4,-1,2]}
+};
+function prefixGeometry(music,first){
+ const clef=music.clef==="bass"?"fClef":"gClef",clefX=5;
+ const k=music.writtenKey.k;
+ let keyX=clefX+widthOf(clef)+7;
+ const step=k===0?0:widthOf(signName(Math.sign(k)))+2.6;
+ let after=keyX+(Math.abs(k)?Math.abs(k)*step-2.6+7:0);
+ const timeW=first?Math.max(widthOf(timeName(music.song.meter[0])),widthOf(timeName(music.song.meter[1]))):0;
+ const timeX=after+timeW/2;
+ return {clefX,keyX,step,timeX,total:after+(first?timeW+10:1)};
+}
+function prefixWidth(music,first){return prefixGeometry(music,first).total;}
+function drawPrefix(music,x,y,first){
+ const layout=prefixGeometry(music,first);
+ let s=clefGlyph(music.clef,x+layout.clefX,y);
+ const k=music.writtenKey.k,positions=sigPositions[music.clef][k>=0?"sharp":"flat"];
+ for(let i=0;i<Math.abs(k);i++)s+=signGlyph(Math.sign(k),x+layout.keyX+i*layout.step,y+24-positions[i]*STEP);
+ if(first){
+  // SMuFL-Ziffern sind vertikal um ihren Ursprung zentriert.
+  s+=glyphCenteredScaled(timeName(music.song.meter[0]),x+layout.timeX,y+12,.94);
+  s+=glyphCenteredScaled(timeName(music.song.meter[1]),x+layout.timeX,y+36,.94);
+ }
+ return s;
+}
+function shapeGroups(bar,clef,beat=4){
+ const result=[];let offset=0,i=0;
+ while(i<bar.length){
+  const e=bar[i];
+  if(e.s!==null&&e.t<4){
+   const items=[i],whichBeat=Math.floor(offset/beat);
+   let j=i+1,end=offset+e.t;
+   while(j<bar.length&&bar[j].s!==null&&bar[j].t<4&&Math.floor(end/beat)===whichBeat&&end+bar[j].t<=(whichBeat+1)*beat){items.push(j);end+=bar[j].t;j++;}
+   if(items.length>1){
+    const ys=items.map(k=>yOf(bar[k],clef));
+    const low=Math.max(...ys)-24,high=24-Math.min(...ys);
+    result.push({items,dir:low>high?1:-1});offset=end;i=j;continue;
+   }
+  }
+  if(e.s!==null&&e.t<16)result.push({items:[i],dir:stemDirection(yOf(e,clef))});
+  offset+=e.t;i++;
+ }
+ return result;
+}
+function stemX(e,px,dir){return px+dir*(headHalf(e)-STEM/2);}
+function flagName(e,dir){return (e.t===1?"flag16":"flag8")+(dir===1?"Up":"Down");}
+function eventExtent(e,flagDir){
+ const half=e.s===null?widthOf(restName(e))/2:headHalf(e);
+ let left=half,right=half;
+ if(e.sign!==null&&e.sign!==undefined)left+=widthOf(signName(e.sign))+5;
+ if(e.t===6||e.t===12)right+=6+widthOf("dot");
+ if(flagDir!==undefined){const flag=flagName(e,flagDir);right=Math.max(right,flagDir*(half-STEM/2)+widthOf(flag)+1);}
+ return {left,right};
+}
+function layoutBar(bar,clef){
+ const flags=new Map(shapeGroups(bar,clef).filter(g=>g.items.length===1&&bar[g.items[0]].t<4).map(g=>[g.items[0],g.dir]));
+ const ext=bar.map((e,i)=>eventExtent(e,flags.get(i)));
+ const rhythmic=t=>13+9*Math.sqrt(t);
+ const anchors=[ext[0].left+7];
+ for(let i=1;i<bar.length;i++)anchors.push(anchors[i-1]+Math.max(ext[i-1].right+ext[i].left+5,rhythmic(bar[i-1].t)));
+ const last=bar.length-1,tail=ext[last].right+7+Math.max(0,rhythmic(bar[last].t)-23)*.45;
+ return {bar,anchors,min:anchors[last]+tail};
+}
+function singleTip(y,dir,e){return y-dir*(e.t<4?43:42);}
+function beamGeometry(items,bar,positions,top,clef,dir){
+ const ys=items.map(i=>top+yOf(bar[i],clef));
+ const xs=items.map(i=>stemX(bar[i],positions[i],dir));
+ const first=xs[0],last=xs.at(-1),distance=Math.max(1,last-first);
+ const raw=(ys.at(-1)-ys[0])*.34;
+ const slope=Math.min(9,Math.max(-9,Math.round(raw/3)*3));
+ const offset=i=>slope*(xs[i]-first)/distance;
+ // Mindestens drei Notenlinienabstände Halslänge an jedem Balkenstiel.
+ let base=dir===1?Math.min(...ys.map((y,i)=>y-35-offset(i))):Math.max(...ys.map((y,i)=>y+35-offset(i)));
+ // Ein 16tel-Balken braucht zusätzlich Raum für die zweite Balkenebene.
+ if(items.some(i=>bar[i].t===1))base-=dir*4.5;
+ const yAt=x=>base+slope*(x-first)/distance;
+ return {xs,ys,yAt};
+}
+function rowBounds(music,from,to){
+ const clef=music.clef==="bass"?"fClef":"gClef",cy=music.clef==="bass"?12:36;
+ let min=Math.min(-6,cy+GLYPHS[clef].y),max=Math.max(STAFF+6,cy+GLYPHS[clef].y+GLYPHS[clef].h);
+ const k=music.writtenKey.k;
+ if(k!==0){
+  const sign=GLYPHS[signName(Math.sign(k))],pos=sigPositions[music.clef][k>0?"sharp":"flat"];
+  for(let i=0;i<Math.abs(k);i++){const y=24-pos[i]*STEP;min=Math.min(min,y+sign.y);max=Math.max(max,y+sign.y+sign.h);}
+ }
+ for(let i=from;i<to;i++){
+  const bar=music.bars[i],layout=layoutBar(bar,music.clef);
+  for(const e of bar){
+   if(e.s===null)continue;
+   const y=yOf(e,music.clef);
+   min=Math.min(min,y-8);max=Math.max(max,y+8);
+   if(e.sign!==null){const symbol=GLYPHS[signName(e.sign)];min=Math.min(min,y+symbol.y);max=Math.max(max,y+symbol.y+symbol.h);}
+  }
+  for(const {items,dir} of shapeGroups(bar,music.clef)){
+   if(items.length===1){
+    const e=bar[items[0]],tip=singleTip(yOf(e,music.clef),dir,e);
+    min=Math.min(min,tip-2);max=Math.max(max,tip+2);
+    if(e.t<4){const f=GLYPHS[flagName(e,dir)];min=Math.min(min,tip+f.y);max=Math.max(max,tip+f.y+f.h);}
+   }else{
+    const b=beamGeometry(items,bar,layout.anchors,0,music.clef,dir);
+    // Reserve covers actual slope even after the measure is horizontally stretched.
+    const ends=b.xs.map(x=>b.yAt(x));
+    min=Math.min(min,...ends.map(y=>y-6));max=Math.max(max,...ends.map(y=>y+6));
+   }
+  }
+ }
+ return {top:-min+8,bottom:max+8,height:max-min+16};
+}
+function doLayout(music,w,h){
+ const bs=music.bars.map(b=>layoutBar(b,music.clef)),N=bs.length,sum=[0];
+ for(const b of bs)sum.push(sum.at(-1)+b.min);
+ const margin=9;let best=null;
+ for(let rows=1;rows<=Math.min(N,8);rows++){
+  const dp=Array.from({length:rows+1},()=>Array(N+1).fill(null));dp[0][0]={max:0,cuts:[],cost:0};
+  for(let k=1;k<=rows;k++)for(let end=k;end<=N;end++){
+   if(N%2===0&&end%2!==0)continue;
+   for(let start=k-1;start<end;start++){
+    const prev=dp[k-1][start];if(!prev)continue;
+    const width=prefixWidth(music,start===0)+sum[end]-sum[start]+2*margin+3;
+    const max=Math.max(prev.max,width),cost=prev.cost+(end<N?(end%4===0?0:end%2===0?24:48):0);
+    const val={max,cuts:[...prev.cuts,end],cost},old=dp[k][end];
+    if(!old||max+cost<old.max+old.cost)dp[k][end]=val;
+   }
+  }
+  const p=dp[rows][N];if(!p)continue;
+  let start=0,hs=[],total=0;
+  for(const end of p.cuts){const b=rowBounds(music,start,end);hs.push(b);total+=b.height;start=end;}
+  total+=(rows-1)*7+12;
+  const scale=Math.min(w/p.max,h/total,2.7),quality=scale*(1-.018*p.cuts.filter(c=>c<N&&c%4!==0).length);
+  if(!best||quality>best.quality+.001)best={scale,quality,cuts:p.cuts,hs,total,bs,margin};
+ }
+ if(!best)throw new Error("Kein passender Zeilenumbruch gefunden.");
+ return best;
+}
+function drawBarContents(music,info,x,width,top){
+ const bar=info.bar,extra=Math.max(0,width-info.min);
+ const positions=[],duration=bar.reduce((a,e)=>a+e.t,0);
+ let elapsed=0,ledger="",notes="",stems="",beams="";
+ for(let i=0;i<bar.length;i++){
+  const e=bar[i],p=x+info.anchors[i]+extra*(.18+.68*elapsed/duration);
+  positions[i]=p;elapsed+=e.t;
+  const y=top+yOf(e,music.clef);
+  if(e.s===null){notes+=glyphCentered(restName(e),p,y);continue;}
+  const half=headHalf(e);
+  for(let yy=top-SPACE;yy>=y-.01;yy-=SPACE)ledger+=line(p-half-3.5,yy,p+half+3.5,yy,1.65);
+  for(let yy=top+STAFF+SPACE;yy<=y+.01;yy+=SPACE)ledger+=line(p-half-3.5,yy,p+half+3.5,yy,1.65);
+  if(e.sign!==null)notes+=signGlyph(e.sign,p-half-5-widthOf(signName(e.sign)),y);
+  notes+=glyphCentered(headName(e),p,y);
+  if(e.t===6||e.t===12){
+   const yy=mod(Math.round((y-top)/STEP),2)===0?y-STEP:y;
+   notes+=glyph("dot",p+half+5.4,yy);
+  }
+ }
+ for(const {items,dir} of shapeGroups(bar,music.clef)){
+  if(items.length===1){
+   const i=items[0],e=bar[i],sy=top+yOf(e,music.clef),sx=stemX(e,positions[i],dir),tip=singleTip(sy,dir,e);
+   // Hals beginnt im Kopf, an dessen jeweiliger Außenkante.
+   stems+=line(sx,sy-dir*1.9,sx,tip,STEM);
+   if(e.t<4)stems+=glyph(flagName(e,dir),sx-STEM/2,tip);
+   continue;
+  }
+  const {xs,ys,yAt}=beamGeometry(items,bar,positions,top,music.clef,dir);
+  const beam=(left,right,shift=0)=>{
+   const y1=yAt(left)+shift,y2=yAt(right)+shift;
+   return path(`M ${left} ${y1} L ${right} ${y2} L ${right} ${y2+dir*BEAM} L ${left} ${y1+dir*BEAM} Z`);
+  };
+  // Die Balken enden exakt an den Außenkanten der Hälse.
+  beams+=beam(xs[0]-STEM/2,xs.at(-1)+STEM/2);
+  for(let j=0;j<items.length;j++)stems+=line(xs[j],ys[j]-dir*1.9,xs[j],yAt(xs[j]),STEM);
+  for(let j=0;j<items.length;){
+   if(bar[items[j]].t!==1){j++;continue;}
+   let end=j;while(end+1<items.length&&bar[items[end+1]].t===1)end++;
+   const shift=dir*(BEAM+BEAM_GAP);
+   if(end>j)beams+=beam(xs[j]-STEM/2,xs[end]+STEM/2,shift);
+   else{
+    const hook=9;
+    if(j===items.length-1)beams+=beam(xs[j]-hook,xs[j]+STEM/2,shift);
+    else beams+=beam(xs[j]-STEM/2,xs[j]+hook,shift);
+   }
+   j=end+1;
+  }
+ }
+ return ledger+stems+beams+notes;
+}
+function engrave(music,w,h){
+ const layout=doLayout(music,Math.max(150,w),Math.max(160,h));
+ const {scale,cuts,hs,total,bs,margin}=layout,vw=Math.max(150,w)/scale,vh=Math.max(160,h)/scale;
+ let s="",start=0,yy=Math.max(4,(vh-total)/2);
+ cuts.forEach((end,row)=>{
+  const top=yy+hs[row].top,right=vw-margin;
+  let xx=margin+prefixWidth(music,row===0);
+  const available=right-xx-4;
+  let totalMin=0;for(let i=start;i<end;i++)totalMin+=bs[i].min;
+  for(let j=0;j<=4;j++)s+=line(margin,top+j*SPACE,right,top+j*SPACE,1.25);
+  s+=drawPrefix(music,margin,top,row===0);
+  for(let i=start;i<end;i++){
+   const width=available*bs[i].min/totalMin;
+   s+=drawBarContents(music,bs[i],xx,width,top);xx+=width;
+   if(i===bs.length-1){s+=line(right-6.3,top,right-6.3,top+STAFF,1.5)+line(right-1.6,top,right-1.6,top+STAFF,3.8);}
+   else{const bx=i===end-1?right:xx;s+=line(bx,top,bx,top+STAFF,1.4);}
+  }
+  yy+=hs[row].height+7;start=end;
+ });
+ return `<svg xmlns="${NS}" viewBox="0 0 ${vw.toFixed(2)} ${vh.toFixed(2)}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Notenblatt">${s}</svg>`;
+}
+
+if(typeof document!=="undefined"){
+ const $=id=>document.getElementById(id);
+ const home=$("home"),score=$("score"),form=$("form"),songSel=$("song"),keySel=$("key"),octSel=$("octave"),notation=$("notation");
+ const checked=name=>form.querySelector('input[name="'+name+'"]:checked').value;
+ let current=null,shown=false,installEvent=null,wakeLock=null;
+ const selectOption=(s,v,label)=>s.add(new Option(label,v));
+ SONGS.forEach(s=>selectOption(songSel,s.id,s.title));
+ KEY_ORDER.forEach(id=>{selectOption(keySel,id,id+"-Dur");selectOption($("live-key"),id,id+"-Dur");});
+ function load(){
+  try{
+   const p=JSON.parse(localStorage.getItem("weihnachtsnoten-v1")||"{}");
+   if(SONGS.some(s=>s.id===p.song))songSel.value=p.song;
+   if(KEYS.some(k=>k.id===p.key))keySel.value=p.key;
+   if(["F","C"].includes(p.inst))form.querySelector('input[name="instrument"][value="'+p.inst+'"]').checked=true;
+   if(["treble","bass"].includes(p.clef))form.querySelector('input[name="clef"][value="'+p.clef+'"]').checked=true;
+   if([-2,-1,0,1,2].includes(p.oct))octSel.value=String(p.oct);
+  }catch{}
+ }
+ function settings(){
+  return {song:songSel.value,key:keySel.value,inst:checked("instrument"),clef:checked("clef"),oct:Number(octSel.value)};
+ }
+ function save(){try{localStorage.setItem("weihnachtsnoten-v1",JSON.stringify(settings()));}catch{}}
+ function musicFromSettings(){
+  const p=settings();
+  return makeMusic(SONGS.find(s=>s.id===p.song),KEYS.find(k=>k.id===p.key),p.inst,p.clef,p.oct);
+ }
+ function summarize(){
+  const m=musicFromSettings();
+  $("summary").textContent=`Notierte Tonart: ${m.writtenKey.id}-Dur · Tonumfang: ${noteName(m.low)}–${noteName(m.high)}`;
+ }
+ load();summarize();
+ form.addEventListener("change",()=>{summarize();save();});
+ let raf=null;
+ function renderNow(){
+  if(!shown||!current)return;
+  const box=notation.getBoundingClientRect(),cs=getComputedStyle(notation);
+  const w=Math.max(150,box.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)),
+        h=Math.max(160,box.height-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom));
+  notation.innerHTML=engrave(current,w,h);
+ }
+ function render(){
+  if(!shown||!current)return;
+  cancelAnimationFrame(raf);
+  raf=requestAnimationFrame(()=>{
+   try{renderNow();}catch(e){notation.textContent="";const msg=document.createElement("p");msg.className="error";msg.textContent="Die Notendarstellung konnte nicht erstellt werden: "+e.message;notation.append(msg);console.error(e);}
+  });
+ }
+ function updateScore(){
+  current=musicFromSettings();
+  $("live-key").value=current.key.id;
+  $("scoretitle").textContent=current.song.title;
+  $("scoremeta").textContent=`Notiert ${current.writtenKey.id}-Dur · ${current.inst==="F"?"F":"C"} · ${current.clef==="treble"?"Violin":"Bass"} · ${noteName(current.low)}–${noteName(current.high)}`;
+  $("octtext").textContent=current.octave>0?"+"+current.octave:String(current.octave);
+  $("lower").disabled=current.octave<=-2;
+  $("raise").disabled=current.octave>=2;
+  render();save();
+ }
+ async function enterFullscreen(){
+  try{
+   const request=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;
+   if(request&&!document.fullscreenElement&&!document.webkitFullscreenElement)await request.call(document.documentElement);
+  }catch{/* iPadOS bzw. Browser ohne Fullscreen: Ansicht bleibt bildschirmfüllend im Browser. */}
+ }
+ async function exitFullscreen(){
+  try{const exit=document.exitFullscreen||document.webkitExitFullscreen;if(exit&&(document.fullscreenElement||document.webkitFullscreenElement))await exit.call(document);}catch{}
+ }
+ async function keepAwake(){try{if("wakeLock" in navigator&&!wakeLock&&shown)wakeLock=await navigator.wakeLock.request("screen");wakeLock?.addEventListener("release",()=>{wakeLock=null;},{once:true});}catch{}}
+ function startScore(e){
+  if(e)e.preventDefault();
+  $("startup-error").hidden=true;
+  try{
+   // Zuerst eine sichtbare Notenansicht erstellen. Vollbild ist optional,
+   // eine verweigerte Browserfreigabe darf die Noten niemals verhindern.
+   shown=true;home.hidden=true;score.hidden=false;
+   updateScore();renderNow();enterFullscreen();keepAwake();
+  }catch(err){
+   shown=false;score.hidden=true;home.hidden=false;
+   $("startup-error").hidden=false;
+   $("startup-error").textContent="Die Noten konnten nicht geöffnet werden: "+err.message;
+   console.error(err);
+  }
+ }
+ $("show-notes").addEventListener("click",startScore);
+ form.addEventListener("submit",startScore);
+ $("back").addEventListener("click",()=>{
+  shown=false;score.hidden=true;home.hidden=false;summarize();exitFullscreen();
+  if(wakeLock){try{wakeLock.release();}catch{}wakeLock=null;}
+ });
+ $("fullscreen").addEventListener("click",()=>{
+  if(document.fullscreenElement||document.webkitFullscreenElement)exitFullscreen();else enterFullscreen();
+ });
+ $("live-key").addEventListener("change",()=>{
+  keySel.value=$("live-key").value;
+  try{updateScore();renderNow();}catch(e){console.error(e);render();}
+ });
+ const changeOct=d=>{const val=Math.max(-2,Math.min(2,Number(octSel.value)+d));octSel.value=String(val);updateScore();};
+ $("lower").addEventListener("click",()=>changeOct(-1));$("raise").addEventListener("click",()=>changeOct(1));
+ if("ResizeObserver" in window)new ResizeObserver(render).observe(notation);
+ window.addEventListener("resize",render);
+ document.addEventListener("fullscreenchange",render);document.addEventListener("webkitfullscreenchange",render);
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&shown)keepAwake();});
+ if(!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen))$("fullscreen").hidden=true;
+ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvent=e;$("install").hidden=false;});
+ $("install").addEventListener("click",async()=>{if(installEvent){await installEvent.prompt();installEvent=null;$("install").hidden=true;}});
+ window.addEventListener("appinstalled",()=>{$("install").hidden=true;});
+ if(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1"){
+  $("connection").textContent="Offline-Speicherung wird eingerichtet …";
+  if("serviceWorker" in navigator){
+   navigator.serviceWorker.register("./sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{
+    $("connection").textContent="Offline verfügbar";
+   }).catch(()=>{$("connection").textContent="Browseransicht · Offline-Speicherung nicht verfügbar";});
+  }else $("connection").textContent="Browseransicht";
+ }
+}
+</script>
+</body>
+</html>
