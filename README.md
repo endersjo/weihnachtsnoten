@@ -1,4 +1,4 @@
-# Weihnachtsnoten – Testversion 1.11
+# Weihnachtsnoten – Testversion 1.12
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -67,3 +67,8 @@ Für eine neue Veröffentlichung die Dateien im gleichen Repository ersetzen und
 ### Version 1.11
 
 67 Titel (20 neue, siehe Quellenverzeichnis), passende Dur-, Moll- bzw. dorische Tonartwahl, Textunterlegung, Atemzeichen und Melismen. Transpositionen bleiben wie bisher frei wählbar. Bei einem Wechsel des Liedes bleibt der Grundton möglichst erhalten; die Tonartwahl passt sich dem Tongeschlecht bzw. Modus an.
+
+
+### Version 1.12
+
+„Süßer die Glocken nie klingen“: übliche punktierte 6/8-Volksliedfassung mit ausgeschriebener Wiederholung, korrigierten Notenwerten, Atemzeichen, Silbenunterlegung und allen drei Strophen. Die übrigen 66 Titel bleiben unverändert.
