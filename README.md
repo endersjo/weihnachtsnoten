@@ -1,4 +1,4 @@
-# Weihnachtsnoten – Testversion 1.17
+# Weihnachtsnoten – Testversion 1.18
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -28,7 +28,7 @@ Beim ersten Online-Start wird über einen Service Worker das gesamte Programm in
 
 - Die Startseite ist weihnachtlich in Tannengrün, Creme, Gold und Bordeaux gestaltet. Die Notenansicht bleibt neutral und kontrastreich.
 
-- 68 alphabetisch sortierte Liedtitel aus 53 traditionellen Melodiefamilien. Alternativtitel nutzen die jeweils zugehörige Melodie, bei In dulci jubilo auch eine sprachspezifische historische Fassung.
+- 78 alphabetisch sortierte Liedtitel aus 63 traditionellen Melodiefamilien. Alternativtitel nutzen die jeweils zugehörige Melodie, bei In dulci jubilo auch eine sprachspezifische historische Fassung.
 - 15 klingende Tonarten einschließlich enharmonischer Varianten für das jeweilige Tongeschlecht (Dur/Moll) bzw. den dorischen Modus mit korrekten Vorzeichnungen.
 - In der Notenansicht kann die Notengröße mit − und + zwischen 50 % und 100 % des automatisch eingepassten Notenblatts verändert werden. Ein Klick auf die Prozentanzeige setzt auf 100 % zurück. Die Zoomstufe wird gespeichert. Ohne Liedtext wird die komplette Melodie eingepasst; mit Liedtext kann gescrollt werden. Die Oktavlage ändert sich nicht.
 - Die klingende Tonart kann auch direkt im Dropdown in der Notenansicht geändert werden. Instrument, Schlüssel und Oktavlage bleiben erhalten.
@@ -41,7 +41,7 @@ Beim ersten Online-Start wird über einen Service Worker das gesamte Programm in
 - Nach „Noten anzeigen“ wird Vollbild angefordert. Falls der Browser dies nicht unterstützt (insbesondere einige Apple-Geräte), bleibt das Notenblatt so groß wie möglich im Browser. Installierte Web-Apps sind auch dort ohne die normale Browsernavigation nutzbar.
 - Größen und Zeilenumbrüche werden an den aktuellen Bildschirm angepasst, auch nach Drehen des Geräts. Wo die Screen-Wake-Lock-Schnittstelle verfügbar ist, wird der Bildschirm während der Notenansicht wach gehalten.
 
-- Der Button **Text** in der Notenansicht blendet die erste Strophe silbengerecht unter den Noten ein bzw. aus. Weitere hinterlegte Strophen stehen unter dem Notenblatt. Die Auswahl wird lokal gespeichert. Bei 66 Titeln ist ein historischer Strophentext unterlegt. Bei den zwei deutschen Varianten des Gloria-Liedes wird aus rechtlichen Gründen nur der historische lateinische Kehrvers unterlegt; der Hinweis benennt die Einschränkung. Bögen für Melismen und Atemzeichen sind eigene praktische Spielhinweise.
+- Der Button **Text** in der Notenansicht blendet die erste Strophe silbengerecht unter den Noten ein bzw. aus. Weitere hinterlegte Strophen stehen unter dem Notenblatt. Die Auswahl wird lokal gespeichert. Bei 76 Titeln ist ein historischer Strophentext unterlegt. Bei den zwei deutschen Varianten des Gloria-Liedes wird aus rechtlichen Gründen nur der historische lateinische Kehrvers unterlegt; der Hinweis benennt die Einschränkung. Bögen für Melismen und Atemzeichen sind eigene praktische Spielhinweise.
 
 ## Melodiequellen
 
@@ -97,3 +97,8 @@ Für eine neue Veröffentlichung die Dateien im gleichen Repository ersetzen und
 ### Version 1.17
 
 We Wish You a Merry Christmas: Korrektur der letzten Melodiewendung nach mehreren übereinstimmenden traditionellen Singfassungen. In G-Dur lautet der letzte Auftakt a, gefolgt von h, a, a, g, g. Der restliche Melodieverlauf wurde notengetreu abgeglichen. Die übrigen 67 Liedtitel, alle Rhythmen, Textsilben und Atemzeichen sind unverändert.
+
+
+### Version 1.18
+
+Zehn neue Titel (insgesamt 78). Historische Texte und Melodien, eigene Spielatemzeichen und Melismen. Bei The Twelve Days of Christmas ist die vollständige zwölfte Strophe unterlegt, darunter die Strophen 1–11; bei Es ist für uns eine Zeit angekommen die Dreikönigsfassung aus Gassmann 1906 ohne jüngere geschützte Wintertexte. Die bisherigen 68 Titel bleiben unverändert.
