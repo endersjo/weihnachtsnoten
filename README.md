@@ -1,4 +1,4 @@
-# Weihnachtsnoten – Testversion 1.16
+# Weihnachtsnoten – Testversion 1.17
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -92,3 +92,8 @@ Für eine neue Veröffentlichung die Dateien im gleichen Repository ersetzen und
 ### Version 1.16
 
 „We Wish You a Merry Christmas“ ist als traditionelle einstimmige Melodie mit historischem Text, Atemzeichen, Auftakt und drei weiteren Strophen hinzugefügt. „Ihr Kinderlein, kommet“ ist an drei Kadenzwendungen nach EG 43 melodisch korrigiert. Alle übrigen Melodien, Notenwerte und Layoutfunktionen bleiben unverändert.
+
+
+### Version 1.17
+
+We Wish You a Merry Christmas: Korrektur der letzten Melodiewendung nach mehreren übereinstimmenden traditionellen Singfassungen. In G-Dur lautet der letzte Auftakt a, gefolgt von h, a, a, g, g. Der restliche Melodieverlauf wurde notengetreu abgeglichen. Die übrigen 67 Liedtitel, alle Rhythmen, Textsilben und Atemzeichen sind unverändert.
