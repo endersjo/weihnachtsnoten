@@ -1,4 +1,4 @@
-# Weihnachtsnoten – Testversion 1.6
+# Weihnachtsnoten – Testversion 1.8
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -28,9 +28,9 @@ Beim ersten Online-Start wird über einen Service Worker das gesamte Programm in
 
 - Die Startseite ist weihnachtlich in Tannengrün, Creme, Gold und Bordeaux gestaltet. Die Notenansicht bleibt neutral und kontrastreich.
 
-- 47 alphabetisch sortierte Liedtitel, 32 unterschiedliche traditionelle Melodien. 15 alternative Titel nutzen die Notendaten der jeweils gleichen Melodie.
+- 47 alphabetisch sortierte Liedtitel aus 32 traditionellen Melodiefamilien. Alternativtitel nutzen die jeweils zugehörige Melodie, bei In dulci jubilo auch eine sprachspezifische historische Fassung.
 - 15 klingende Dur-Tonarten einschließlich enharmonischer Varianten und vollständiger Vorzeichnungen.
-- In der Notenansicht kann die Notengröße mit − und + zwischen 50 % und 100 % des automatisch eingepassten Notenblatts verändert werden. Ein Klick auf die Prozentanzeige setzt auf 100 % zurück. Die Zoomstufe wird gespeichert; die vollständigen Noten bleiben sichtbar, die Oktavlage ändert sich nicht.
+- In der Notenansicht kann die Notengröße mit − und + zwischen 50 % und 100 % des automatisch eingepassten Notenblatts verändert werden. Ein Klick auf die Prozentanzeige setzt auf 100 % zurück. Die Zoomstufe wird gespeichert. Ohne Liedtext wird die komplette Melodie eingepasst; mit Liedtext kann gescrollt werden. Die Oktavlage ändert sich nicht.
 - Die klingende Tonart kann auch direkt im Dropdown in der Notenansicht geändert werden. Instrument, Schlüssel und Oktavlage bleiben erhalten.
 - Die Transposition kann für alle 15 Tonbezeichnungen einschließlich enharmonischer Varianten ausgewählt werden. Die Auswahl gibt den klingenden Ton für ein notiertes C an. Die klingende Tonart bleibt beim Wechsel der Transposition unverändert.
 - Beispiele: F notiert eine reine Quinte höher (moderne Hornnotation, auch im Bassschlüssel), C notiert klingend, B notiert einen Ganzton höher. Die Standardoktave liegt bei Cis/Des und D oberhalb, bei Es bis H (bzw. Ces) unterhalb des klingenden C; für anders oktavierende Instrumente kann die Oktavlage geändert werden.
@@ -41,12 +41,14 @@ Beim ersten Online-Start wird über einen Service Worker das gesamte Programm in
 - Nach „Noten anzeigen“ wird Vollbild angefordert. Falls der Browser dies nicht unterstützt (insbesondere einige Apple-Geräte), bleibt das Notenblatt so groß wie möglich im Browser. Installierte Web-Apps sind auch dort ohne die normale Browsernavigation nutzbar.
 - Größen und Zeilenumbrüche werden an den aktuellen Bildschirm angepasst, auch nach Drehen des Geräts. Wo die Screen-Wake-Lock-Schnittstelle verfügbar ist, wird der Bildschirm während der Notenansicht wach gehalten.
 
+- Der Button **Text** in der Notenansicht blendet die erste Strophe silbengerecht unter den Noten ein bzw. aus. Weitere hinterlegte Strophen stehen unter dem Notenblatt. Die Auswahl wird lokal gespeichert. Bei 45 Titeln ist ein historischer Strophentext unterlegt. Bei den zwei deutschen Varianten des Gloria-Liedes wird aus rechtlichen Gründen nur der historische lateinische Kehrvers unterlegt; der Hinweis benennt die Einschränkung. Bögen für Melismen und Atemzeichen sind eigene praktische Spielhinweise.
+
 ## Melodiequellen
 
-Die Lieder wurden als eigene einstimmige Notendaten umgesetzt, ohne Liedtext, moderne Begleitsätze oder fremde Notengrafiken. Die historischen Quellen und Hinweise zum Rechtsstatus sind in `QUELLEN_UND_RECHTE.md` dokumentiert.
+Die Lieder wurden als eigene einstimmige Notendaten umgesetzt, mit ausgewählten historischen Liedtexten; ohne moderne Begleitsätze oder fremde Notengrafiken. Die historischen Quellen und Hinweise zum Rechtsstatus sind in `QUELLEN_UND_RECHTE.md` dokumentiert.
 
 ## Aktualisieren / Erweitern
 
-Die Melodien stehen im Abschnitt `SONGS` in `index.html` (diatonische Stufen relativ zum Dur-Grundton, Dauern in Sechzehntelnoten). Die Testversion ist speziell auf monophone Lieder mit 2/4-, 3/4-, 4/4- und 6/8-Takt, Auftakten, Standardnotenwerten und Dur-Tonarten ausgelegt. Bei Erweiterungen um weitere rhythmische Elemente (z. B. Triolen, Wiederholungszeichen, komplexe Taktwechsel oder zusätzliche Artikulationszeichen) muss der Notensatz ergänzt und geprüft werden.
+Die Melodien stehen im Abschnitt `SONGS` in `index.html` (diatonische Stufen relativ zum Dur-Grundton, Dauern in Sechzehntelnoten). Die Testversion ist speziell auf monophone Lieder mit 2/4-, 3/4-, 4/4-, 6/8-, 2/2- und 3/2-Takt, Auftakten, Standardnotenwerten und Dur-Tonarten ausgelegt. Bei Erweiterungen um weitere rhythmische Elemente (z. B. Triolen, Wiederholungszeichen, komplexe Taktwechsel oder zusätzliche Artikulationszeichen) muss der Notensatz ergänzt und geprüft werden.
 
 Für eine neue Veröffentlichung die Dateien im gleichen Repository ersetzen und die Versionsnummer in `sw.js` erhöhen. Der Link bleibt gleich.
