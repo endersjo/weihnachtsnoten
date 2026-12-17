@@ -1,4 +1,4 @@
-# Weihnachtsnoten – Testversion 1.2
+# Weihnachtsnoten – Testversion 1.5.1
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -26,8 +26,11 @@ Beim ersten Online-Start wird über einen Service Worker das gesamte Programm in
 
 ## Funktionen und musikalische Festlegungen
 
-- Zwei alphabetisch sortierte Lieder.
+- Die Startseite ist weihnachtlich in Tannengrün, Creme, Gold und Bordeaux gestaltet. Die Notenansicht bleibt neutral und kontrastreich.
+
+- 17 alphabetisch sortierte Liedtitel, 12 unterschiedliche traditionelle Melodien. Fünf englische Alternativtitel nutzen jeweils dieselben Notendaten wie der entsprechende deutsche Titel.
 - 15 klingende Dur-Tonarten einschließlich enharmonischer Varianten und vollständiger Vorzeichnungen.
+- In der Notenansicht kann die Notengröße mit − und + zwischen 50 % und 100 % des automatisch eingepassten Notenblatts verändert werden. Ein Klick auf die Prozentanzeige setzt auf 100 % zurück. Die Zoomstufe wird gespeichert; die vollständigen Noten bleiben sichtbar, die Oktavlage ändert sich nicht.
 - Die klingende Tonart kann auch direkt im Dropdown in der Notenansicht geändert werden. Instrument, Schlüssel und Oktavlage bleiben erhalten.
 - Die Transposition kann für alle 15 Tonbezeichnungen einschließlich enharmonischer Varianten ausgewählt werden. Die Auswahl gibt den klingenden Ton für ein notiertes C an. Die klingende Tonart bleibt beim Wechsel der Transposition unverändert.
 - Beispiele: F notiert eine reine Quinte höher (moderne Hornnotation, auch im Bassschlüssel), C notiert klingend, B notiert einen Ganzton höher. Die Standardoktave liegt bei Cis/Des und D oberhalb, bei Es bis H (bzw. Ces) unterhalb des klingenden C; für anders oktavierende Instrumente kann die Oktavlage geändert werden.
@@ -40,13 +43,10 @@ Beim ersten Online-Start wird über einen Service Worker das gesamte Programm in
 
 ## Melodiequellen
 
-Die Melodien wurden als eigene einstimmige Notendaten umgesetzt, ohne Text oder moderne Begleitsätze. Beide sind gemeinfrei und die verwendeten Referenz-Notensätze werden als CC0 angeboten:
-
-- „Alle Jahre wieder“: Philipp Friedrich Silcher (1789–1860), Fassung aus *Zwölf Kinderlieder*; Referenz: https://www.kinder-wollen-singen.de/lieder/alle-jahre-wieder/
-- „Kling, Glöckchen, klingelingeling“: überlieferte Melodie, gedruckt 1873; Referenz: https://www.kinder-wollen-singen.de/lieder/kling-gloeckchen-klingelingeling/
+Die Lieder wurden als eigene einstimmige Notendaten umgesetzt, ohne Liedtext, moderne Begleitsätze oder fremde Notengrafiken. Die historischen Quellen und Hinweise zum Rechtsstatus sind in `QUELLEN_UND_RECHTE.md` dokumentiert.
 
 ## Aktualisieren / Erweitern
 
-Die Melodien stehen im Abschnitt `SONGS` in `index.html` (diatonische Stufen relativ zum Dur-Grundton, Dauern in Sechzehntelnoten). Die Testversion ist speziell auf monophone Lieder mit einfachem geradem Takt, Standardnotenwerten und Dur-Tonarten ausgelegt. Bei Erweiterungen um weitere rhythmische Elemente (z. B. Triolen, Auftakte, Wiederholungszeichen oder Haltebögen) muss der Notensatz ergänzt und geprüft werden.
+Die Melodien stehen im Abschnitt `SONGS` in `index.html` (diatonische Stufen relativ zum Dur-Grundton, Dauern in Sechzehntelnoten). Die Testversion ist speziell auf monophone Lieder mit 2/4-, 3/4-, 4/4- und 6/8-Takt, Auftakten, Standardnotenwerten und Dur-Tonarten ausgelegt. Bei Erweiterungen um weitere rhythmische Elemente (z. B. Triolen, Wiederholungszeichen oder Haltebögen) muss der Notensatz ergänzt und geprüft werden.
 
 Für eine neue Veröffentlichung die Dateien im gleichen Repository ersetzen und die Versionsnummer in `sw.js` erhöhen. Der Link bleibt gleich.

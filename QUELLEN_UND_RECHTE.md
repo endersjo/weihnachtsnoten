@@ -1,0 +1,32 @@
+# Melodiequellen und Rechte – Weihnachtsnoten 1.4
+Stand: 17.12.2026. Diese Dokumentation gilt für die 12 in dieser Version enthaltenen Melodien, nicht für beliebige weitere Weihnachtslieder.
+
+## Rechtliche Grundlage
+
+- Deutschland: Nach [§ 64 UrhG](https://www.gesetze-im-internet.de/urhg/__64.html) endet die Schutzfrist grundsätzlich 70 Jahre nach dem Tod des Urhebers, gerechnet bis zum jeweiligen Jahresende ([§ 69 UrhG](https://www.gesetze-im-internet.de/urhg/__69.html)). Bei Musik mit eigens dafür geschaffenem Text ist auch § 65 Absatz 3 zu beachten; bei anonymen Werken gilt § 66. Alle hier verwendeten ursprünglichen Melodien stammen aus dem 18. oder 19. Jahrhundert; auch nachgewiesene ältere Fassungen liegen lange zurück.
+- USA: Im Jahr 2026 sind grundsätzlich historisch in den USA bis einschließlich 1930 veröffentlichte Kompositionen gemeinfrei. Siehe [Duke University, Center for the Study of the Public Domain – Public Domain Day 2026](https://cspd.law.duke.edu/publicdomainday/2026). Für international veröffentlichte ältere Werke sind im Einzelfall auch die US-Regelungen zu ausländischen Werken zu berücksichtigen.
+- Die Sammlung [Singen im Advent, Neuausgabe 2026](https://www.kinder-wollen-singen.de/sites/default/files/cc-weihnachtslieder.pdf#page=32) gibt ihre selbst erstellten Notensätze ausdrücklich als [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.de) frei und beschreibt die historischen Fassungen als in Deutschland gemeinfrei, einschließlich der Erlaubnis zur Veröffentlichung auf Webseiten. Die Einzelnachweise für jede Melodie stehen unten. Die Quellen dienen der historischen und musikalischen Orientierung, nicht als Kopie eines gedruckten Notenbildes.
+- Die App enthält nur neu gesetzte einstimmige Melodien in traditionellen, teilweise rhythmisch vereinfachten Fassungen, keine Liedtexte, Übersetzungen, modernen Instrumentalsätze, Tonaufnahmen oder übernommene Notengrafiken. Eigener Notensatz allein würde das Urheberrecht einer noch geschützten Komposition nicht aufheben! Die englischen Alternativtitel sind Menüeinträge, die auf dieselben Melodiedaten verweisen; es werden keine englischen Liedtexte übernommen.
+
+## Nachweise zu den zwölf Melodien
+
+| Melodie / Alternativtitel | Historische Herkunft | Quellen |
+|---|---|---|
+| Alle Jahre wieder | Philipp Friedrich Silcher († 1860), 19. Jahrhundert; Text Wilhelm Hey († 1854) | [Historischer Nachweis und CC0-Notensatz](https://www.kinder-wollen-singen.de/lieder/alle-jahre-wieder/) |
+| Deck the Halls | Traditionelle walisische Melodie Nos Galan; historischer Druck u. a. 1884, englischer Text Thomas Oliphant († 1873) | [Historischer Nachweis und CC0-Notensatz](https://www.kinder-wollen-singen.de/lieder/deck-the-halls/) |
+| Herbei, o ihr Gläubigen / O Come, All Ye Faithful | Adeste fideles; John Francis Wade († 1786), frühe Fassung 1743; historische Drucke des 19. Jahrhunderts; deutsche Übertragung Friedrich Heinrich Ranke († 1876) | [Historischer Nachweis und CC0-Notensatz](https://www.kinder-wollen-singen.de/lieder/adeste-fideles-herbei-o-ihr-glaeubigen/) |
+| Ihr Kinderlein, kommet / O Come, Little Children | Johann Abraham Peter Schulz († 1800), Melodie 1794; Text Christoph von Schmid († 1854) | [Historischer Nachweis und CC0-Notensatz](https://www.kinder-wollen-singen.de/lieder/ihr-kinderlein-kommet/) |
+| Jingle Bells | James Lord Pierpont († 1893), The One Horse Open Sleigh 1857. Die weithin bekannte Refrainmelodie unterscheidet sich vom Originalrefrain, ist aber u. a. im The Blue Book of Favorite Songs (Chicago 1928, S. 120) historisch dokumentiert. | [Historischer Nachweis und CC0-Notensatz](https://www.kinder-wollen-singen.de/lieder/jingle-bells/); [Nachweis des 1928er Drucks und der Fassungen](https://piano323.com/en/songs/jingle-bells) |
+| Kling, Glöckchen, klingelingeling | Überlieferte Melodie, historischer Druck 1873, Text Karl Enslin († 1875) | [Historischer Nachweis und CC0-Notensatz](https://www.kinder-wollen-singen.de/lieder/kling-gloeckchen-klingelingeling/) |
+| Leise rieselt der Schnee | Eduard Ebel († 1905), Melodie historischer Druck 1909 in Der Türmer (Melodieautor nicht zweifelsfrei nachgewiesen) | [Historischer Nachweis und CC0-Notensatz](https://www.kinder-wollen-singen.de/lieder/leise-rieselt-der-schnee/) |
+| Morgen kommt der Weihnachtsmann | Alte französische Volksmelodie Ah! vous dirai-je, maman aus dem 18. Jahrhundert; deutsche Weihnachtsliedfassung historisch gedruckt; Text Hoffmann von Fallersleben († 1874) | [Historischer Nachweis und CC0-Notensatz](https://www.kinder-wollen-singen.de/lieder/morgen-kommt-der-weihnachtsmann/) |
+| O du fröhliche / O Thou Joyful, O Thou Wonderful | Traditionelle Melodie O sanctissima (Sicilian Mariners), Druck 1792; deutscher Text Johannes Daniel Falk († 1826) und Heinrich Holzschuher († 1847) | [Historischer Nachweis und CC0-Notensatz](https://www.kinder-wollen-singen.de/lieder/o-du-froehliche/) |
+| O Tannenbaum / O Christmas Tree | Überlieferte Melodie, Druckfassung 1824; deutscher Text u. a. Ernst Anschütz († 1861) | [Historischer Nachweis und CC0-Notensatz](https://www.kinder-wollen-singen.de/lieder/oh-tannenbaum/) |
+| Stille Nacht, heilige Nacht / Silent Night | Franz Xaver Gruber († 1863), 1818; Text Joseph Mohr († 1848) | [Historischer Nachweis und CC0-Notensatz](https://www.kinder-wollen-singen.de/lieder/stille-nacht-heilige-nacht/) |
+| Tochter Zion, freue dich | Georg Friedrich Händel († 1759), Oratorium Joshua (1747, Uraufführung 1748); später deutscher Text Friedrich Heinrich Ranke († 1876) | [Historischer Nachweis und CC0-Notensatz](https://www.kinder-wollen-singen.de/lieder/tochter-zion-freue-dich/) |
+
+## Grenzen der Prüfung
+
+Die Quellen sprechen für Gemeinfreiheit in Deutschland; das hohe Alter der Melodien und dokumentierte Druckfassungen sprechen auch gegen noch bestehende Rechte an der ursprünglichen Musik in den USA. Es handelt sich nicht um ein juristisches Gutachten oder eine lückenlose Prüfung aller Länder. Die musikalischen Varianten sind für den praktischen einstimmigen Gebrauch gesetzt, nicht als wissenschaftlich-kritische Edition zu verstehen. Nicht eindeutig geklärte spätere Melodiefassungen und moderne Christmas-Pop-Kompositionen wurden bewusst nicht aufgenommen. Bei späteren Liedern sollte die konkrete Melodiefassung vor Veröffentlichung einzeln überprüft werden.
+
+Die verwendeten Glyphen der Musikschrift Leland sind unter der SIL Open Font License (siehe `Leland-OFL.txt`) eingebettet.
