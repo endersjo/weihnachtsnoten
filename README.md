@@ -1,4 +1,4 @@
-# Weihnachtsnoten – Testversion 1.12
+# Weihnachtsnoten – Testversion 1.16
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -28,7 +28,7 @@ Beim ersten Online-Start wird über einen Service Worker das gesamte Programm in
 
 - Die Startseite ist weihnachtlich in Tannengrün, Creme, Gold und Bordeaux gestaltet. Die Notenansicht bleibt neutral und kontrastreich.
 
-- 67 alphabetisch sortierte Liedtitel aus 52 traditionellen Melodiefamilien. Alternativtitel nutzen die jeweils zugehörige Melodie, bei In dulci jubilo auch eine sprachspezifische historische Fassung.
+- 68 alphabetisch sortierte Liedtitel aus 53 traditionellen Melodiefamilien. Alternativtitel nutzen die jeweils zugehörige Melodie, bei In dulci jubilo auch eine sprachspezifische historische Fassung.
 - 15 klingende Tonarten einschließlich enharmonischer Varianten für das jeweilige Tongeschlecht (Dur/Moll) bzw. den dorischen Modus mit korrekten Vorzeichnungen.
 - In der Notenansicht kann die Notengröße mit − und + zwischen 50 % und 100 % des automatisch eingepassten Notenblatts verändert werden. Ein Klick auf die Prozentanzeige setzt auf 100 % zurück. Die Zoomstufe wird gespeichert. Ohne Liedtext wird die komplette Melodie eingepasst; mit Liedtext kann gescrollt werden. Die Oktavlage ändert sich nicht.
 - Die klingende Tonart kann auch direkt im Dropdown in der Notenansicht geändert werden. Instrument, Schlüssel und Oktavlage bleiben erhalten.
@@ -41,7 +41,7 @@ Beim ersten Online-Start wird über einen Service Worker das gesamte Programm in
 - Nach „Noten anzeigen“ wird Vollbild angefordert. Falls der Browser dies nicht unterstützt (insbesondere einige Apple-Geräte), bleibt das Notenblatt so groß wie möglich im Browser. Installierte Web-Apps sind auch dort ohne die normale Browsernavigation nutzbar.
 - Größen und Zeilenumbrüche werden an den aktuellen Bildschirm angepasst, auch nach Drehen des Geräts. Wo die Screen-Wake-Lock-Schnittstelle verfügbar ist, wird der Bildschirm während der Notenansicht wach gehalten.
 
-- Der Button **Text** in der Notenansicht blendet die erste Strophe silbengerecht unter den Noten ein bzw. aus. Weitere hinterlegte Strophen stehen unter dem Notenblatt. Die Auswahl wird lokal gespeichert. Bei 65 Titeln ist ein historischer Strophentext unterlegt. Bei den zwei deutschen Varianten des Gloria-Liedes wird aus rechtlichen Gründen nur der historische lateinische Kehrvers unterlegt; der Hinweis benennt die Einschränkung. Bögen für Melismen und Atemzeichen sind eigene praktische Spielhinweise.
+- Der Button **Text** in der Notenansicht blendet die erste Strophe silbengerecht unter den Noten ein bzw. aus. Weitere hinterlegte Strophen stehen unter dem Notenblatt. Die Auswahl wird lokal gespeichert. Bei 66 Titeln ist ein historischer Strophentext unterlegt. Bei den zwei deutschen Varianten des Gloria-Liedes wird aus rechtlichen Gründen nur der historische lateinische Kehrvers unterlegt; der Hinweis benennt die Einschränkung. Bögen für Melismen und Atemzeichen sind eigene praktische Spielhinweise.
 
 ## Melodiequellen
 
@@ -72,3 +72,23 @@ Für eine neue Veröffentlichung die Dateien im gleichen Repository ersetzen und
 ### Version 1.12
 
 „Süßer die Glocken nie klingen“: übliche punktierte 6/8-Volksliedfassung mit ausgeschriebener Wiederholung, korrigierten Notenwerten, Atemzeichen, Silbenunterlegung und allen drei Strophen. Die übrigen 66 Titel bleiben unverändert.
+
+
+### Version 1.13
+
+„Kommet, ihr Hirten“: vollständige Gesangbuchmelodie nach EG 48 (Olmütz 1847), 3/4-Takt, 14 Takte einschließlich ausgeschriebener Wiederholung, Achtelmelismen, Atemzeichen und alle drei Strophen. Die übrigen 66 Titel bleiben unverändert.
+
+
+### Version 1.14
+
+„Hört der Engel helle Lieder“ und „Engel auf den Feldern singen“: traditionelle einstimmige Gesangbuchmelodie EG 54 mit 23 vollständigen Takten, ausgeschriebenen Wiederholungen und den charakteristischen Viertel-Gloria-Melismen. „Angels We Have Heard on High“: korrigierte kürzere englische Fassung (GLORIA/Barnes). Nur gemeinfreier lateinischer Kehrvers bei den deutschen Titeln.
+
+
+### Version 1.15
+
+„Hört der Engel helle Lieder“ bleibt in der vollständigen EG-54-Fassung der Version 1.14 enthalten. Bei „The First Noel“ sind Textunterlegung, Melismen und Atemzeichen phrasengerecht korrigiert, sodass die zusammengehörigen Achtelpaare durchgehend verbunden sind. In der gesamten App sind Taktverteilung und horizontale Notenpositionen unabhängig vom Textschalter. Liedtexte erhalten bei Bedarf kompaktere Schrift; zusätzlicher Platz wird nur vertikal geschaffen.
+
+
+### Version 1.16
+
+„We Wish You a Merry Christmas“ ist als traditionelle einstimmige Melodie mit historischem Text, Atemzeichen, Auftakt und drei weiteren Strophen hinzugefügt. „Ihr Kinderlein, kommet“ ist an drei Kadenzwendungen nach EG 43 melodisch korrigiert. Alle übrigen Melodien, Notenwerte und Layoutfunktionen bleiben unverändert.
