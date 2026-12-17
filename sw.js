@@ -1,5 +1,5 @@
 // Version bei späteren Veröffentlichungen erhöhen, damit die alte Version entfernt wird.
-const CACHE = "weihnachtsnoten-v1.5.1";
+const CACHE = "weihnachtsnoten-v1.6.0";
 const CORE = ["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));

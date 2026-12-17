@@ -175,7 +175,7 @@ const refrain=[
 ];
 // Zahl vor dem Schrägstrich = diatonische Stufe (C-Dur als Modell), danach Dauer in Sechzehnteln.
 // r = Pause; optionale chromatische Abweichung nach einem weiteren Schrägstrich.
-const barData=s=>s.trim().split('|').map(b=>b.trim().split(/\s+/).map(v=>{const [p,t,d]=v.split('/');return p==='r'?r(Number(t)):n(Number(p),Number(t),Number(d||0));}));
+const barData=s=>s.trim().split('|').map(b=>b.trim().split(/\s+/).map(v=>{const tied=v.endsWith('~');const [p,t,d]=v.replace('~','').split('/');return p==='r'?r(Number(t)):{...n(Number(p),Number(t),Number(d||0)),...(tied?{tie:true}:{})};}));
 const tune=(id,title,meter,encoded)=>({id,title,meter,bars:barData(encoded)});
 const carols=[
  tune('stille','Stille Nacht, heilige Nacht',[6,8],
@@ -199,11 +199,33 @@ const carols=[
  tune('tochter','Tochter Zion, freue dich',[4,4],
  '4/8 2/6 3/2 | 4/4 4/4 0/8 | 1/2 2/2 3/2 4/2 3/4 2/4 | 2/8 1/8 | 2/2 3/2 4/2 5/2 4/4 4/4 | 7/8 4/8 | 2/2 1/2 0/2 1/2 2/4 1/4 | 0/8 r/8 | 2/2 1/2 2/2 3/2 2/4 2/4 | 1/8 0/4 1/2 2/2 | 3/4 2/4 1/4 0/4 | 0/8 -1/8 | 5/2 4/2/1 5/2 6/2 5/4 6/4 | 7/8 5/8 | 7/2 6/2 5/2 4/2 6/2 5/2 4/2 3/2/1 | 4/6 5/2 4/2 3/2 2/2 3/2 | 4/8 2/6 3/2 | 4/4 4/4 0/8 | 1/2 2/2 3/2 4/2 3/4 2/4 | 2/8 1/8 | 2/2 3/2 4/2 5/2 4/4 4/4 | 7/8 4/8 | 2/2 1/2 0/2 1/2 2/4 1/4 | 0/16')
 ];
+carols.push(
+ tune("weihnachtsbaum","Am Weihnachtsbaume die Lichter brennen",[3,4],"0/2 0/2 2/2 | 4/4 2/2 4/2 7/2 5/2 | 4/4 2/2 4/2 5/2 4/2 | 3/4 1/4 4/2 3/2 | 2/6 2/2 2/2 4/2 | 3/4 1/2 3/2 3/2 5/2 | 4/4 2/2 2/2 2/2 4/2 | 3/4 1/4 4/2 3/2 | 2/6 2/2 2/2 4/2 | 3/4 1/2 3/2 3/2 5/2 | 4/4 2/2 2/2 2/2 4/2 | 6/4 5/4 4/2 4/2 | 0/6"),
+ tune("frohe-weihnacht","Fröhliche Weihnacht überall",[4,4],"4/2 3/2 2/2 3/2 4/4 2/4 | 0/4 1/4 2/8 | 2/2 1/2 0/2 1/2 2/4 0/4 | -3/4 -1/4 0/8 | 1/4 4/4 4/8 | 2/4 4/4 4/8 | 1/4 5/4 4/4 2/4 | 4/4 3/2 2/2 1/8 | 4/2 3/2 2/2 3/2 4/4 2/4 | 0/4 1/4 2/8 | 2/2 1/2 0/2 1/2 2/4 0/4 | -3/4 -1/4 0/8 | 1/6 2/2 3/4 1/4 | 2/4 3/4 4/8 | 5/4 4/4 3/4 2/4 | 3/16 | 1/6 2/2 3/4 1/4 | 2/4 3/4 4/8 | -3/4 2/4 2/4 1/4 | 0/8 r/8"),
+ tune("ros","Es ist ein Ros entsprungen",[4,4],"4/8 | 4/4 4/4 5/4 4/4 | 4/8 2/8 | 3/8 2/4 1/4~ | 1/4 0/8 -1/4 | 0/12 4/4~ | 4/4 4/4 4/4 5/4 | 4/4 4/8 2/4~ | 2/4 3/8 2/4 | 1/8 0/8 | -1/4 0/12 | 2/4 1/4 -1/4 0/4 | -2/4 -3/12 | 4/4 4/4 4/4 5/4 | 4/4 4/8 2/4~ | 2/4 3/8 2/4 | 1/8 0/8 | -1/4 0/12"),
+ tune("vom-himmel","Vom Himmel hoch, da komm ich her",[4,4],"7/2 | 6/4 5/4 6/4 4/4 | 5/4 6/4 7/4 r/2 7/2 | 7/4 4/4 4/4 2/4 | 4/4 3/4 2/4 r/2 2/2 | 5/4 5/4 4/4 6/4 | 7/4 5/4 4/4 r/2 7/2 | 6/4 5/4 4/4 4/4 | 3/2 2/2 1/4 0/4 r/2"),
+ tune("kommet","Kommet, ihr Hirten",[3,4],"4/4 4/2 2/2 5/2 3/2 | 4/4 4/2 2/2 5/2 3/2 | 4/4 2/2 4/2 1/2 2/2 | 0/12 | 4/4 4/2 2/2 5/2 3/2 | 4/4 4/2 2/2 5/2 3/2 | 4/4 2/2 4/2 1/2 2/2 | 0/12 | 0/4 2/2 0/2 2/2 4/2 | 0/4 2/2 0/2 1/2 -3/2 | 0/4 2/2 0/2 2/2 4/2 | 0/4 2/2 0/2 1/2 -3/2 | 4/4 2/2 4/2 1/2 2/2 | 0/8 r/4"),
+ tune("macht","Macht hoch die Tür",[3,4],"2/4 | 4/8 3/4 | 2/8 1/4 | 0/4 1/4 2/4 | 1/8 4/4 | 3/8 3/4 | 2/8 2/4 | 1/4 0/4 1/4 | 0/8 2/4 | 1/8 1/4 | 2/4 3/4/1 4/4 | 4/4 5/4 3/4/1 | 4/8 1/4 | 2/8 1/4 | 2/4 3/4/1 4/4 | 4/4 5/4 3/4/1 | 4/8 4/4 | 5/8 4/4 | 5/8 4/4 | 5/4 4/4 3/4 | 2/8 4/4 | 5/8 4/4 | 5/8 4/4 | 5/4 4/4 3/4 | 2/8 4/4 | 0/8 0/4 | 3/8 2/4 | 1/12~ | 1/8 4/4 | 3/8 2/4 | 1/4 0/4 1/4 | 0/12~ | 0/8"),
+ tune("glocken","Süßer die Glocken nie klingen",[6,8],"2/3 2/1 2/2 2/2 1/2 2/2 | 4/4 3/2 1/6 | 1/3 1/1 1/2 1/2 0/2 1/2 | 2/6~ 2/4 r/2 | 4/3 4/1 4/2 4/2 2/2 0/2 | 7/4 5/2 5/6 | 4/3 5/1 4/2 4/2 3/2 1/2 | 0/6~ 0/4 r/2 | 1/3 1/1 3/2 2/2 2/2 4/2 | 4/3 3/1 2/2 1/6 | 1/3 1/1 3/2 2/2 2/2 4/2 | 4/3 3/1 2/2 1/6 | 4/3 3/1 2/2 2/2 1/2 0/2 | 7/6 5/6 | 4/3 5/1 4/2 4/2 3/2 1/2 | 0/6~ 0/4 r/2"),
+ tune("still","Still, still, still",[2,4],"4/4 7/4 | 2/4 4/4 | 0/4 0/2 2/2 | 1/4 1/2 3/2 | -1/4 -1/2 1/2 | 0/8 | r/4 0/4 | 1/4 1/2 2/2 | 3/4 1/4 | 2/4 2/2 3/2 | 4/4 2/4 | 1/4 1/2 2/2 | 3/4 1/4 | 2/4 2/2 3/2 | 4/4 2/4 | 4/4 7/4 | 2/4 4/4 | 0/4 0/2 2/2 | 1/4 1/2 3/2 | -1/4 -1/2 1/2 | 0/8"),
+ tune("dumpa","Es wird scho glei dumpa",[3,4],"-3/4 | 0/4 0/4 1/4 | 2/3 4/1 4/6 3/2 | 2/4 2/4 1/4 | 0/8 -3/4 | 0/4 0/4 1/4 | 2/3 4/1 4/6 3/2 | 2/4 2/4 1/4 | 0/8 2/2 3/2 | 4/4 2/4 4/4 | 4/2 3/2 1/6 3/2 | 2/4 0/4 2/4 | 1/8 -3/4 | 0/4 0/4 1/4 | 2/3 4/1 4/6 3/2 | 2/4 2/4 1/4 | 0/8 2/2 -3/2 | 0/8 2/2 -3/2 | 0/6 -3/2 0/2 2/2 | 4/4 2/2 0/2 1/2 -3/2 | 0/8"),
+ tune("dulci","Nun singet und seid froh (In dulci jubilo)",[6,8],"0/2 | 0/4 0/2 2/4 3/2 | 4/4 5/2 4/4 4/2 | 0/4 0/2 2/4 3/2 | 4/4 5/2 4/4 4/2 | 4/4 5/2 4/4 3/2 | 2/4 1/2 0/4 0/2 | 1/4 1/2 2/4 1/2 | 0/4 1/2 2/4 2/2 | 4/4 5/2 4/4 3/2 | 2/4 1/2 0/4 0/2 | 1/4 1/2 2/4 1/2 | 0/4 1/2 2/4 2/2 | -2/4 -2/2 -1/2 -2/2 -1/2 | 0/6 4/6 | 2/4 2/2 1/2 0/2 1/2 | 0/6~ 0/4"),
+ tune("hark","Hark! The Herald Angels Sing",[4,4],"-3/4 0/4 0/6 -1/2 | 0/4 2/4 2/4 1/4 | 4/4 4/4 4/6 3/2 | 2/4 1/4 2/8 | -3/4 0/4 0/6 -1/2 | 0/4 2/4 2/4 1/4 | 4/4 1/4 1/6 -1/2 | -1/4 -2/4 -3/8 | 4/4 4/4 4/4 0/4 | 3/4 2/4 2/4 1/4 | 4/4 4/4 4/4 0/4 | 3/4 2/4 2/4 1/4 | 5/4 5/4 5/4 4/4 | 3/4 2/4 3/8 | 1/4 2/2 3/2 4/6 0/2 | 0/4 1/4 2/8 | 5/4 5/4 5/4 4/4 | 3/4 2/4 3/8 | 1/4 2/2 3/2 4/6 0/2 | 0/4 1/4 0/8"),
+ tune("joy","Joy to the World",[2,4],"7/4 6/3 5/1 | 4/6 3/2 | 2/4 1/4 | 0/6 4/2 | 5/6 5/2 | 6/6 6/2 | 7/6 7/2 | 7/2 6/2 5/2 4/2 | 4/3 3/1 2/2 7/2 | 7/2 6/2 5/2 4/2 | 4/3 3/1 2/2 2/2 | 2/2 2/2 2/2 2/1 3/1 | 4/6 3/1 2/1 | 1/2 1/2 1/2 1/1 2/1 | 3/6 2/1 1/1 | 0/2 7/4 5/2 | 4/3 3/1 2/2 3/2 | 2/4 1/4 | 0/8"),
+ tune("noel","The First Noel",[3,4],"2/2 1/2 | 0/6 1/2 2/2 3/2 | 4/8 5/2 6/2 | 7/4 6/4 5/4 | 4/8 5/2 6/2 | 7/4 6/4 5/4 | 4/4 5/4 6/4 | 7/4 4/4 3/4 | 2/8 2/2 1/2 | 0/6 1/2 2/2 3/2 | 4/8 5/2 6/2 | 7/4 6/4 5/4 | 4/8 5/2 6/2 | 7/4 6/4 5/4 | 4/4 5/4 6/4 | 7/4 4/4 3/4 | 2/8 2/2 1/2 | 0/6 1/2 2/2 3/2 | 4/8 7/2 6/2 | 5/8 5/4 | 4/8 4/4 | 7/4 6/4 5/4 | 4/4 5/4 6/4 | 7/4 4/4 3/4 | 2/8"),
+ tune("away","Away in a Manger",[3,4],"4/4 | 4/6 3/2 2/4 | 2/4 1/4 0/4 | 0/4 -1/4 -2/4 | -3/8 -3/4 | -3/6 -2/2 -3/4 | -3/4 1/4 -1/4 | -2/4 -3/4 0/4 | 2/8 4/4 | 4/6 3/2 2/4 | 2/4 1/4 0/4 | 0/4 -1/4 -2/4 | -3/8 -3/4 | 3/6 2/2 1/4 | 2/4 1/4 0/4 | 1/4 -2/4 -1/4 | 0/8"),
+ tune("wenceslas","Good King Wenceslas",[4,4],"0/4 0/4 0/4 1/4 | 0/4 0/4 -3/8 | -2/4 -3/4 -2/4 -1/4 | 0/8 0/8 | 0/4 0/4 0/4 1/4 | 0/4 0/4 -3/8 | -2/4 -3/4 -2/4 -1/4 | 0/8 0/8 | 4/4 3/4 2/4 1/4 | 2/4 1/4 0/8 | -2/4 -3/4 -2/4 -1/4 | 0/8 0/8 | -3/4 -3/4 -2/4 -1/4 | 0/4 0/4 1/8 | 4/4 3/4 2/4 1/4 | 0/8 3/8 | 0/16"),
+ tune("angels","Angels We Have Heard on High",[4,4],"2/4 2/4 2/4 4/4 | 4/6 3/2 2/8 | 2/4 1/4 2/4 4/4 | 2/6 1/2 0/8 | 2/4 2/4 2/4 4/4 | 4/6 3/2 2/8 | 2/4 1/4 2/4 4/4 | 2/6 1/2 0/8 | 4/8 5/2 4/2 3/2 2/2 | 3/8 4/2 3/2 2/2 1/2 | 2/8 3/2 2/2 1/2 0/2 | 1/6 -3/2 -3/8 | 0/4 1/4 2/4 3/4 | 2/8 1/4 r/4 | 4/8 5/2 4/2 3/2 2/2 | 3/8 4/2 3/2 2/2 1/2 | 2/8 3/2 2/2 1/2 0/2 | 1/6 -3/2 -3/8 | 0/4 1/4 2/4 3/4 | 2/8 1/8 | 0/16"),
+ tune("royal","Once in Royal David’s City",[4,4],"-3/4 -1/4 | 0/6 0/2 0/2 -1/2 0/2 1/2 | 1/4 0/2 r/2 0/4 2/4 | 4/6 2/2 2/2 1/2 0/2 -1/2 | 0/8 -3/4 -1/4 | 0/6 0/2 0/2 -1/2 0/2 1/2 | 1/4 0/2 r/2 0/4 2/4 | 4/6 2/2 2/2 1/2 0/2 -1/2 | 0/8 5/4 5/4 | 4/6 0/2 3/4 3/4 | 2/8 5/4 5/4 | 4/6 2/2 2/2 1/2 0/2 -1/2 | 0/8"),
+ tune("bethlehem","O Little Town of Bethlehem",[4,4],"2/4 | 2/4 2/4 2/4/-1 2/4 | 4/4 3/4 -2/4 1/4 | 0/4 -1/2 0/2 1/4 -3/4 | 2/12 2/4 | 2/4 2/4 5/4 4/4 | 4/4 3/4 -2/4 1/4 | 0/4 -1/2 0/2 2/4 1/4 | 0/12 2/4 | 2/4 2/4 1/4 0/4 | -1/8 -1/4 -1/4 | -2/4 -1/4 0/4 1/4 | 2/12 2/4 | 2/4 2/4 2/4/-1 2/4 | 4/4 3/4 -2/4 5/4 | 4/4 0/4 2/6 1/2 | 0/12"),
+ tune("ships","I Saw Three Ships",[6,8],"-3/2 | 0/4 0/2 1/4 2/2 | 4/4 2/2 1/4 3/2 | 2/4 0/2 0/4 2/2 | 1/4 -1/2 -3/4 -3/2 | 0/4 0/2 1/4 2/2 | 4/4 2/2 1/4 3/2 | 2/4 0/2 0/2 1/2 2/2 | 1/6 0/4"),
+ tune("holly","The Holly and the Ivy",[3,4],"0/4 | 0/2 0/2 0/4 5/4 | 4/4 2/6 0/2 | 0/2 0/2 0/4 5/4 | 4/8 4/2 3/2 | 2/2 1/2 0/4 2/2 2/2 | -2/2 -2/2 -3/4 0/2 1/2 | 2/2 3/2 2/4 1/4 | 0/8 r/2 0/2 | 0/2 0/2 0/4 5/4 | 4/4 2/4 0/2 0/2 | 0/2 0/2 0/4 5/4 | 4/8 4/2 3/2 | 2/2 1/2 0/4 2/4 | -2/2 -2/2 -3/4 0/2 1/2 | 2/2 3/2 2/4 1/4 | 0/8")
+);
 // Jingle Bells: group adjacent 2/4 bars into the familiar 4/4 meter.
 const JB=carols.find(s=>s.id==='jingle');
 JB.bars=JB.bars.filter((_,i)=>i%2===0).map((b,i)=>[...b,...JB.bars[2*i+1]]);JB.meter=[4,4];
 // Separate alphabetical menu choices; identical data maintained only once.
-const aliases=[['silent','Silent Night','stille'],['christmas-tree','O Christmas Tree','tannen'],['o-thou-joyful','O Thou Joyful, O Thou Wonderful','froehliche'],['little-children','O Come, Little Children','kinderlein'],['all-faithful','O Come, All Ye Faithful','herbei']].map(([id,title,source])=>({...carols.find(s=>s.id===source),id,title}));
+const aliases=[['silent','Silent Night','stille'],['christmas-tree','O Christmas Tree','tannen'],['o-thou-joyful','O Thou Joyful, O Thou Wonderful','froehliche'],['little-children','O Come, Little Children','kinderlein'],['all-faithful','O Come, All Ye Faithful','herbei'],["rose-blooming","Lo, How a Rose E'er Blooming","ros"],["great-wonder","A Great and Mighty Wonder","ros"],["from-heaven","From Heaven Above to Earth I Come","vom-himmel"],["come-shepherds","Come, All Ye Shepherds","kommet"],["lift-gates","Lift Up Your Heads, Ye Mighty Gates","macht"],["good-christian","Good Christian Men, Rejoice","dulci"],["dulci-latin","In dulci jubilo","dulci"],["freue-welt","Freue dich, Welt","joy"],["engel-feldern","Engel auf den Feldern singen","angels"],["hoert-engel","Hört der Engel helle Lieder","angels"]].map(([id,title,source])=>({...carols.find(s=>s.id===source),id,title}));
 const SONGS=[
  {id:"alle",title:"Alle Jahre wieder",meter:[4,4],bars:[
  [n(4,6),n(5,2),n(4,4),n(3,4)],
@@ -299,17 +321,18 @@ function makeMusic(song,key,inst,clef,octave=0){
  const tonic=nearestMidi(key.pc,CLEFS[clef].target)+12*octave;
  const writtenKey=transposeKey(key,inst),writtenTonic=tonic+writtenShift(inst);
  const rootIndex=tonicDiatonic(writtenKey,writtenTonic);
+ let previous=null;
  const bars=song.bars.map(bar=>{
   const seen=new Map();
   return bar.map(e=>{
-   if(e.s===null)return {...e};
+   if(e.s===null){previous=null;return {...e};}
    const index=rootIndex+e.s;
    const midi=writtenTonic+12*Math.floor(e.s/7)+MAJOR[mod(e.s,7)]+e.d;
    const acc=midi-naturalMidi(index);
    const current=seen.has(index)?seen.get(index):keyAcc(writtenKey,mod(index,7));
-   const sign=acc===current?null:acc;
+   const sign=acc===current||(previous?.tie&&previous.index===index&&previous.midi===midi)?null:acc;
    seen.set(index,acc);
-   return {...e,index,midi,acc,sign};
+   const note={...e,index,midi,acc,sign};previous=note;return note;
   });
  });
  const notes=bars.flat().filter(e=>e.s!==null).sort((a,b)=>a.midi-b.midi);
@@ -533,6 +556,7 @@ function rowBounds(music,from,to){
    if(e.s===null)continue;
    const y=yOf(e,music.clef);
    min=Math.min(min,y-8);max=Math.max(max,y+8);
+   if(e.tie){min=Math.min(min,y-22);max=Math.max(max,y+22);}
    if(e.sign!==null){const symbol=GLYPHS[signName(e.sign)];min=Math.min(min,y+symbol.y);max=Math.max(max,y+symbol.y+symbol.h);}
   }
   for(const {items,dir} of shapeGroups(bar,music.clef,beatFor(music))){
@@ -576,7 +600,7 @@ function doLayout(music,w,h){
  if(!best)throw new Error("Kein passender Zeilenumbruch gefunden.");
  return best;
 }
-function drawBarContents(music,info,x,width,top){
+function drawBarContents(music,info,x,width,top,placed=null){
  const bar=info.bar,extra=Math.max(0,width-info.min);
  const positions=[],duration=bar.reduce((a,e)=>a+e.t,0);
  let elapsed=0,ledger="",notes="",stems="",beams="";
@@ -584,6 +608,7 @@ function drawBarContents(music,info,x,width,top){
   const e=bar[i],p=x+info.anchors[i]+extra*(.18+.68*elapsed/duration);
   positions[i]=p;elapsed+=e.t;
   const y=top+yOf(e,music.clef);
+  if(placed)placed.push({e,p,y});
   if(e.s===null){notes+=glyphCentered(restName(e),p,y);if(dotted(e))notes+=glyph("dot",p+widthOf(restName(e))/2+5,y-STEP);continue;}
   const half=headHalf(e);
   for(let yy=top-SPACE;yy>=y-.01;yy-=SPACE)ledger+=line(p-half-3.5,yy,p+half+3.5,yy,1.65);
@@ -631,18 +656,35 @@ function engrave(music,w,h){
  const layout=doLayout(music,Math.max(150,w),Math.max(160,h));
  const {scale,cuts,hs,total,bs,margin}=layout,vw=Math.max(150,w)/scale,vh=Math.max(160,h)/scale;
  let s="",start=0,yy=Math.max(4,(vh-total)/2);
+ let pendingTie=null;
  cuts.forEach((end,row)=>{
-  const top=yy+hs[row].top,right=vw-margin;
+  const top=yy+hs[row].top,right=vw-margin;const placed=[];
   let xx=margin+prefixWidth(music,row===0);
-  const available=right-xx-4;
+  const firstNoteX=xx;const available=right-xx-4;
   let totalMin=0;for(let i=start;i<end;i++)totalMin+=bs[i].min;
   for(let j=0;j<=4;j++)s+=line(margin,top+j*SPACE,right,top+j*SPACE,1.25);
   s+=drawPrefix(music,margin,top,row===0);
   for(let i=start;i<end;i++){
    const width=available*bs[i].min/totalMin;
-   s+=drawBarContents(music,bs[i],xx,width,top);xx+=width;
+   s+=drawBarContents(music,bs[i],xx,width,top,placed);xx+=width;
    if(i===bs.length-1){s+=line(right-6.3,top,right-6.3,top+STAFF,1.5)+line(right-1.6,top,right-1.6,top+STAFF,3.8);}
    else{const bx=i===end-1?right:xx;s+=line(bx,top,bx,top+STAFF,1.4);}
+  }
+  // Bindebogen auf der dem Notenhals gegenüberliegenden Seite.
+  const tieCurve=(x1,x2,y,side)=>{
+    if(x2<=x1+2)return "";
+    const depth=side*Math.min(9,Math.max(4,(x2-x1)*.15));
+    return X("path",{d:"M "+x1+" "+y+" Q "+((x1+x2)/2)+" "+(y+depth*1.6)+" "+x2+" "+y,fill:"none",stroke:"currentColor","stroke-width":1.65,"data-tie":"true"});
+  };
+  if(pendingTie&&placed[0]&&placed[0].e.s!==null){
+    const b=placed[0];s+=tieCurve(firstNoteX,b.p-headHalf(b.e)+1,b.y+pendingTie.side*8,pendingTie.side);
+  }
+  pendingTie=null;
+  for(let i=0;i<placed.length;i++){
+    const a=placed[i];if(!a.e.tie||a.e.s===null)continue;
+    const side=stemDirection(yOf(a.e,music.clef)),x1=a.p+headHalf(a.e)-1,y=a.y+side*8,b=placed[i+1];
+    if(b&&b.e.midi===a.e.midi)s+=tieCurve(x1,b.p-headHalf(b.e)+1,y,side);
+    else if(!b){s+=tieCurve(x1,right-2,y,side);pendingTie={side};}
   }
   yy+=hs[row].height+7;start=end;
  });

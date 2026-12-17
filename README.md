@@ -1,4 +1,4 @@
-# Weihnachtsnoten – Testversion 1.5.1
+# Weihnachtsnoten – Testversion 1.6
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -28,7 +28,7 @@ Beim ersten Online-Start wird über einen Service Worker das gesamte Programm in
 
 - Die Startseite ist weihnachtlich in Tannengrün, Creme, Gold und Bordeaux gestaltet. Die Notenansicht bleibt neutral und kontrastreich.
 
-- 17 alphabetisch sortierte Liedtitel, 12 unterschiedliche traditionelle Melodien. Fünf englische Alternativtitel nutzen jeweils dieselben Notendaten wie der entsprechende deutsche Titel.
+- 47 alphabetisch sortierte Liedtitel, 32 unterschiedliche traditionelle Melodien. 15 alternative Titel nutzen die Notendaten der jeweils gleichen Melodie.
 - 15 klingende Dur-Tonarten einschließlich enharmonischer Varianten und vollständiger Vorzeichnungen.
 - In der Notenansicht kann die Notengröße mit − und + zwischen 50 % und 100 % des automatisch eingepassten Notenblatts verändert werden. Ein Klick auf die Prozentanzeige setzt auf 100 % zurück. Die Zoomstufe wird gespeichert; die vollständigen Noten bleiben sichtbar, die Oktavlage ändert sich nicht.
 - Die klingende Tonart kann auch direkt im Dropdown in der Notenansicht geändert werden. Instrument, Schlüssel und Oktavlage bleiben erhalten.
@@ -37,7 +37,7 @@ Beim ersten Online-Start wird über einen Service Worker das gesamte Programm in
 - Der notierte Tonumfang verwendet die deutsche Oktavbezeichnung (z. B. c′, a′, c″; großes C, kleines c).
 - Vier Notenschlüssel: Violin-, Bass-, Alt- und Tenorschlüssel. Der Altschlüssel markiert das c′ auf der dritten Linie, der Tenorschlüssel das c′ auf der vierten Linie (von unten).
 - Die automatische Lage orientiert sich am jeweiligen Schlüssel; Bass liegt standardmäßig eine Oktave tiefer als Violine, Alt und Tenor verwenden eine dazwischenliegende Lage. Mit der Oktavwahl und den 8↑/8↓-Tasten kann man die Lage um bis zu zwei Oktaven ändern. Diese Tasten verschieben auch den klingenden Tonumfang.
-- Die Notendarstellung berücksichtigt Takt, Notenwerte, Balken, Vorzeichnungen, chromatische Abweichungen, Auflösungszeichen, Hilfslinien und Pausen. Die Schlüssel, Notenköpfe, Taktziffern, Vorzeichen, Fähnchen und Pausen sind eingebettete Vektor-Glyphen aus der frei lizenzierten Musikschrift **Leland** (SIL Open Font License 1.1). Eine zusätzliche Schriftinstallation oder ein Webfont-Download sind nicht nötig. Lizenz und Copyright stehen in `Leland-OFL.txt` sowie im HTML selbst.
+- Die Notendarstellung berücksichtigt Takt, Notenwerte, Balken, Vorzeichnungen, chromatische Abweichungen, Auflösungszeichen, Hilfslinien, Haltebögen und Pausen. Die Schlüssel, Notenköpfe, Taktziffern, Vorzeichen, Fähnchen und Pausen sind eingebettete Vektor-Glyphen aus der frei lizenzierten Musikschrift **Leland** (SIL Open Font License 1.1). Eine zusätzliche Schriftinstallation oder ein Webfont-Download sind nicht nötig. Lizenz und Copyright stehen in `Leland-OFL.txt` sowie im HTML selbst.
 - Nach „Noten anzeigen“ wird Vollbild angefordert. Falls der Browser dies nicht unterstützt (insbesondere einige Apple-Geräte), bleibt das Notenblatt so groß wie möglich im Browser. Installierte Web-Apps sind auch dort ohne die normale Browsernavigation nutzbar.
 - Größen und Zeilenumbrüche werden an den aktuellen Bildschirm angepasst, auch nach Drehen des Geräts. Wo die Screen-Wake-Lock-Schnittstelle verfügbar ist, wird der Bildschirm während der Notenansicht wach gehalten.
 
@@ -47,6 +47,6 @@ Die Lieder wurden als eigene einstimmige Notendaten umgesetzt, ohne Liedtext, mo
 
 ## Aktualisieren / Erweitern
 
-Die Melodien stehen im Abschnitt `SONGS` in `index.html` (diatonische Stufen relativ zum Dur-Grundton, Dauern in Sechzehntelnoten). Die Testversion ist speziell auf monophone Lieder mit 2/4-, 3/4-, 4/4- und 6/8-Takt, Auftakten, Standardnotenwerten und Dur-Tonarten ausgelegt. Bei Erweiterungen um weitere rhythmische Elemente (z. B. Triolen, Wiederholungszeichen oder Haltebögen) muss der Notensatz ergänzt und geprüft werden.
+Die Melodien stehen im Abschnitt `SONGS` in `index.html` (diatonische Stufen relativ zum Dur-Grundton, Dauern in Sechzehntelnoten). Die Testversion ist speziell auf monophone Lieder mit 2/4-, 3/4-, 4/4- und 6/8-Takt, Auftakten, Standardnotenwerten und Dur-Tonarten ausgelegt. Bei Erweiterungen um weitere rhythmische Elemente (z. B. Triolen, Wiederholungszeichen, komplexe Taktwechsel oder zusätzliche Artikulationszeichen) muss der Notensatz ergänzt und geprüft werden.
 
 Für eine neue Veröffentlichung die Dateien im gleichen Repository ersetzen und die Versionsnummer in `sw.js` erhöhen. Der Link bleibt gleich.
