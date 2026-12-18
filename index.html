@@ -91,13 +91,13 @@ select{display:block;width:100%;min-height:58px;background:#fcfcf8;color:#183c35
 .lyric-toggle{font-size:16px;font-weight:760;padding:0 7px;min-width:53px}
 .lyric-toggle[aria-pressed="true"]{background:#24503c;color:white;border-color:#24503c}
 #notation.with-lyrics{display:block;overflow:auto;overscroll-behavior:contain}
-#notation.with-lyrics svg{width:calc(100% * var(--score-zoom,1));height:auto;transform:none;margin:0 auto}
+#notation.with-lyrics svg{width:100%;height:auto;margin:0 auto}
 .verses{max-width:780px;margin:12px auto 36px;padding:18px 22px 10px;border-top:1px solid #dfe4db;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px}
 .verses h2{grid-column:1/-1;font-size:16px;margin:0;font-weight:650;color:#385645}
 .verses article{font:clamp(15px,2.4vw,20px)/1.5 Georgia,serif;white-space:pre-line}
 .verses article strong{display:block;font:600 13px/1.5 system-ui,sans-serif;color:#385645;margin-bottom:5px}
 .text-notice{margin:8px auto 24px;text-align:center;color:#53645b;font-size:14px;padding:12px}
-#notation svg{display:block;width:100%;height:100%;overflow:hidden;transform:scale(var(--score-zoom,1));transform-origin:center}
+#notation svg{display:block;width:100%;height:100%;overflow:hidden}
 #notation svg text{user-select:none}
 .error{padding:12px 14px;color:#a42323;border:1px solid #d6a5a5;border-radius:9px;background:#fff3f3;line-height:1.4;margin:8px 0;font-size:14px}
 /* Weihnachtliche Gestaltung ausschließlich der Auswahlseite. */
@@ -585,7 +585,44 @@ function rowBounds(music,from,to,withLyrics=false){
  if(withLyrics)max+=27;
  return {top:-min+8,bottom:max+8,height:max-min+16,lyricY};
 }
-function doLayout(music,w,h){
+// At the requested smaller staff size, find the fewest complete systems that fit.
+// Every candidate respects the minimum width of each bar and the vertical bounds
+// of the notes, stems, clefs, and articulation marks. Balance the systems and
+// favour phrase-friendly breaks within that minimum number of systems.
+function fitZoomRows(music,bs,sum,margin,scale,w,h,maxRows){
+ const N=bs.length,limitW=w/scale,limitH=h/scale,cache=new Map();
+ const bounds=(from,to)=>{const key=from*N+to;if(!cache.has(key))cache.set(key,rowBounds(music,from,to));return cache.get(key);};
+ // Keep both a balanced solution and the lowest-height solution at each state.
+ // The latter ensures that a tighter height budget never hides a feasible break.
+ const empty={cuts:[],hs:[],height:0,cost:0};
+ let dp=Array(N+1).fill(null);dp[0]={balanced:empty,shortest:empty};
+ const put=(arr,end,node)=>{
+  if(!arr[end]){arr[end]={balanced:node,shortest:node};return;}
+  const old=arr[end];
+  if(node.cost<old.balanced.cost-1e-8||(Math.abs(node.cost-old.balanced.cost)<1e-8&&node.height<old.balanced.height))old.balanced=node;
+  if(node.height<old.shortest.height-1e-8||(Math.abs(node.height-old.shortest.height)<1e-8&&node.cost<old.shortest.cost))old.shortest=node;
+ };
+ for(let row=1;row<=maxRows;row++){
+  const next=Array(N+1).fill(null);
+  for(let start=0;start<N;start++){
+   const state=dp[start];if(!state)continue;
+   const prefix=prefixWidth(music,start===0)+2*margin+4;
+   for(let end=start+1;end<=N;end++){
+    const width=prefix+sum[end]-sum[start];if(width>limitW+1e-7)break;
+    const b=bounds(start,end),phrase=end===N||end%4===0?0:end%2===0?3:6;
+    const cost=100*Math.pow(1-width/limitW,2)+phrase;
+    for(const prev of state.balanced===state.shortest?[state.balanced]:[state.balanced,state.shortest]){
+     const height=prev.height+b.height+7;if(height+5>limitH+1e-7)continue;
+     put(next,end,{cuts:[...prev.cuts,end],hs:[...prev.hs,b],height,cost:prev.cost+cost});
+    }
+   }
+  }
+  if(next[N]){const result=next[N].balanced;return {cuts:result.cuts,hs:result.hs,total:result.height+5};}
+  dp=next;
+ }
+ return null;
+}
+function doLayout(music,w,h,zoom=1){
  const bs=music.bars.map((bar,i)=>{
    const b=layoutBar(bar,music.clef,beatFor(music,i));b.beat=beatFor(music,i);
    const m=music.song.barMeters?.[i],p=music.song.barMeters?.[i-1];
@@ -614,6 +651,14 @@ function doLayout(music,w,h){
   if(!best||quality>best.quality+.001)best={scale,quality,cuts:p.cuts,hs,total,bs,margin};
  }
  if(!best)throw new Error("Kein passender Zeilenumbruch gefunden.");
+ // 100% is the same automatically fitted score as before. Smaller zoom levels
+ // keep the exact proportional staff size, but reflow complete bars to use the width.
+ const factor=Math.max(.5,Math.min(1,zoom));
+ if(factor<1){
+  const scale=best.scale*factor;
+  const packed=fitZoomRows(music,bs,sum,margin,scale,w,h,best.cuts.length);
+  best={...best,...(packed||{}),scale};
+ }
  // Add space below the staff only; cuts and scale are independent of text visibility.
  if(music.showLyrics){let from=0;best.hs=best.cuts.map(to=>{const bounds=rowBounds(music,from,to,true);from=to;return bounds;});best.total=best.hs.reduce((sum,b)=>sum+b.height,0)+(best.cuts.length-1)*7+12;}
  return best;
@@ -671,9 +716,9 @@ function drawBarContents(music,info,x,width,top,placed=null){
  }
  return ledger+stems+beams+notes;
 }
-function engrave(music,w,h){
- const layout=doLayout(music,Math.max(150,w),Math.max(160,h));
- const {scale,cuts,hs,total,bs,margin}=layout,vw=Math.max(150,w)/scale,vh=music.showLyrics?Math.max(total+12,Math.max(160,h)/scale):Math.max(160,h)/scale;
+function engrave(music,w,h,zoom=1){
+ const layout=doLayout(music,Math.max(150,w),Math.max(160,h),zoom);
+ const {scale,cuts,hs,total,bs,margin}=layout,vw=Math.max(150,w)/scale,vh=music.showLyrics?total+12:Math.max(160,h)/scale;
  let s="",start=0,yy=music.showLyrics?6:Math.max(4,(vh-total)/2);
  let pendingTie=null,pendingSlur=false;
  const lyCtx=music.showLyrics&&typeof document!=="undefined"?document.createElement("canvas").getContext("2d"):null;
@@ -813,7 +858,6 @@ if(typeof document!=="undefined"){
   $("summary").textContent=`Notierte Tonart: ${keyLabel(m.writtenKey)} · Tonumfang: ${noteName(m.low)}–${noteName(m.high)}`;
  }
  function updateZoom(){
-  notation.style.setProperty("--score-zoom",scoreZoom/100);
   $("zoom-reset").textContent=scoreZoom+"%";
   $("zoom-reset").setAttribute("aria-label","Notengröße "+scoreZoom+" Prozent; auf 100 Prozent zurücksetzen");
   $("zoom-out").disabled=scoreZoom===ZOOM_LEVELS[0];
@@ -822,12 +866,12 @@ if(typeof document!=="undefined"){
  function changeZoom(step){
   const pos=ZOOM_LEVELS.indexOf(scoreZoom);
   scoreZoom=ZOOM_LEVELS[Math.max(0,Math.min(ZOOM_LEVELS.length-1,pos+step))];
-  updateZoom();save();
+  updateZoom();save();render();
  }
  $("toggle-lyrics").addEventListener("click",()=>{showLyrics=!showLyrics;notation.scrollTop=0;updateScore();renderNow();});
  $("zoom-out").addEventListener("click",()=>changeZoom(-1));
  $("zoom-in").addEventListener("click",()=>changeZoom(1));
- $("zoom-reset").addEventListener("click",()=>{scoreZoom=100;updateZoom();save();});
+ $("zoom-reset").addEventListener("click",()=>{scoreZoom=100;updateZoom();save();render();});
  load();updateZoom();summarize();
  form.addEventListener("change",()=>{summarize();save();});
  let raf=null;
@@ -838,7 +882,7 @@ if(typeof document!=="undefined"){
   const w=Math.max(150,notation.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)),
         h=Math.max(160,notation.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom));
   const scroll=notation.scrollTop;
-  notation.innerHTML=engrave(current,w,h);
+  notation.innerHTML=engrave(current,w,h,scoreZoom/100);
   if(showLyrics){
     if(current.song.lyricNote){
       const note=document.createElement("p");note.className="text-notice";note.textContent=current.song.lyricNote;

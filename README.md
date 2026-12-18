@@ -1,4 +1,4 @@
-# Weihnachtsnoten – Testversion 1.28
+# Weihnachtsnoten – Testversion 1.29
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -157,3 +157,8 @@ Im Querformat werden Liedtitel, Tonartwahl und Werkzeuge automatisch in einer Ze
 ### Version 1.28 – Flexible Werkzeugleiste auch im Hochformat
 
 Auch im Hochformat passen sich die beiden Gruppen an die verfügbare Breite an. Wenn sie gemeinsam in eine Zeile passen, stehen sie nebeneinander; andernfalls bleibt die zweite Zeile zentriert.
+
+
+### Version 1.29 – Zoom mit dynamischem Notensatz
+
+Die Zoomstufen von 50 bis 100 Prozent beziehen sich auf die automatisch eingepasste Notengröße. Die Notensysteme nutzen weiterhin die verfügbare Breite; die Takte werden bei jeder Zoomstufe neu auf die möglichst wenigen passenden Zeilen verteilt. Die Zeilenumbrüche bleiben beim Ein- und Ausblenden des Liedtextes unverändert.
