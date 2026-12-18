@@ -1,14 +1,14 @@
-# Weihnachtsnoten – Testversion 1.33
+# Weihnachtsnoten – Version 1.34
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
 ## Nutzungsbedingungen
 
-© Jörg Enders (Dezember 2026) · Kostenlose Nutzung. Die Nutzungsrechte sind in [LICENSE.txt](LICENSE.txt) und in der App beschrieben. Keine allgemeine Open-Source-Freigabe; gemeinfreie Inhalte, gesetzliche Rechte, GitHub-Nutzungsbedingungen und Drittanbieterlizenzen bleiben unberührt. Die Notenschrift Leland steht unter der [SIL Open Font License 1.1](Leland-OFL.txt). Weitere Nachweise: [QUELLEN_UND_RECHTE.md](QUELLEN_UND_RECHTE.md).
+© Jörg Enders (Dezember 2026) · Kostenlose Nutzung. Die Nutzungsrechte sind in [LICENSE.txt](LICENSE.txt) und in der App beschrieben. Keine allgemeine Open-Source-Freigabe; gemeinfreie Inhalte, gesetzliche Rechte, GitHub-Nutzungsbedingungen und Drittanbieterlizenzen bleiben unberührt. Die Notenschrift Leland steht unter der [SIL Open Font License 1.1](Leland-OFL.txt). Die sechs Waldhorn-Einzeltonaufnahmen stehen unter [CC0 1.0](WALDHORN-SAMPLES-CC0.txt). Weitere Nachweise: [QUELLEN_UND_RECHTE.md](QUELLEN_UND_RECHTE.md).
 
 ## Direkt testen
 
-`index.html` in einem aktuellen Browser öffnen. In dieser lokalen Vorschau sind die Melodien, Transpositionen, Notenschlüssel und die Notendarstellung schon vollständig funktionsfähig. Für die App-Installation und zuverlässige Offline-Nutzung über den Startbildschirm ist HTTPS (oder localhost als Entwicklungsumgebung) notwendig.
+`index.html` in einem aktuellen Browser öffnen. Die Notendarstellung und Waldhorn-Wiedergabe funktionieren auch lokal im Browser, ohne externe Dateien zu beziehen. Für die App-Installation und zuverlässige Offline-Nutzung über den Startbildschirm ist HTTPS (oder localhost als Entwicklungsumgebung) notwendig.
 
 ## Auf GitHub Pages veröffentlichen
 
@@ -26,7 +26,7 @@ Es ist keine Kompilierung erforderlich. Unter GitHub Free sind öffentliche Repo
 - **Windows:** Edge oder Chrome, Website öffnen und über das App-/Installationssymbol in der Adressleiste bzw. das Browsermenü installieren.
 - **macOS:** Moderner Browser; in geeigneten Safari-Versionen über *Zum Dock hinzufügen*.
 
-Beim ersten Online-Start wird über einen Service Worker das gesamte Programm inklusive der Melodien lokal zwischengespeichert. Sobald „Offline verfügbar“ angezeigt wird, lässt sich die App im Flugmodus erneut öffnen. Lied, klingende Tonart, Transposition und Schlüssel werden nach jeder Änderung lokal gespeichert und beim Neustart wiederhergestellt. Die Oktavlage beginnt bei jedem Aufruf der Notenansicht automatisch; manuelle Änderungen gelten nur bis zur Rückkehr zur Auswahl. Das Löschen des Browser-Speichers oder bestimmte System-Bereinigungsmaßnahmen können die Offline-Kopie oder Einstellungen entfernen; nach Aktualisierung der Website bei bestehender Verbindung kann die Offline-Kopie wieder geladen werden.
+Beim ersten Online-Start wird über einen Service Worker das gesamte Programm inklusive der Melodien und sechs eingebetteten Waldhornaufnahmen lokal zwischengespeichert. Sobald „Offline verfügbar“ angezeigt wird, lässt sich die App im Flugmodus erneut öffnen. Lied, klingende Tonart, Transposition und Schlüssel werden nach jeder Änderung lokal gespeichert und beim Neustart wiederhergestellt. Die zuletzt gewählte Oktavverschiebung und das zuletzt gewählte Wiedergabetempo werden für jedes Lied einzeln gespeichert. Neue Lieder beginnen in der automatischen Oktavlage und mit ihrem Standardtempo. Das Löschen des Browser-Speichers oder bestimmte System-Bereinigungsmaßnahmen können die Offline-Kopie oder Einstellungen entfernen; nach Aktualisierung der Website bei bestehender Verbindung kann die Offline-Kopie wieder geladen werden.
 
 ## Funktionen und musikalische Festlegungen
 
@@ -182,3 +182,13 @@ Artikulationsbögen folgen jetzt den tatsächlichen Notenköpfen und Halsrichtun
 ### Version 1.33 – Liedbezogene Oktavlage
 
 Die manuelle Oktavverschiebung wird für jedes Lied getrennt im lokalen Browserspeicher gespeichert. Bei einem erstmals gewählten Lied wird die automatische Oktavlage verwendet; beim erneuten Aufrufen eines Liedes wird seine zuletzt gewählte Verschiebung wiederhergestellt.
+
+
+### Version 1.34 – Waldhorn-Wiedergabe
+
+- Lautsprecherbutton rechts neben dem Liedtitel: Wiedergabe und Stopp in klingender Tonart und gewählter Oktavlage.
+- Sechs echte Waldhorn-Einzeltonaufnahmen unter CC0, vollständig eingebettet und offline nutzbar.
+- Kompaktes Metronom-Menü: 50–150 % in 5-Prozent-Schritten, Schnellwahl 75/100/125 %, je Lied gespeicherte Geschwindigkeit; Änderung auch während der Wiedergabe.
+- Bordeauxrot-goldene Markierung der aktuellen Note oder Pause, synchron zur Audio-Uhr; Haltebögen werden als zusammenhängender Ton gespielt.
+- Automatisches Mitscrollen zum aktuellen Notensystem bei vergrößerter oder längerer Ansicht.
+- Die 78 Liedfassungen, Notenschlüssel, Transpositionen, bisherigen Notensatzfunktionen und Nutzungsrechte bleiben erhalten.

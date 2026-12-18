@@ -1,0 +1,22 @@
+Waldhorn-Klangaufnahmen – CC0 1.0
+
+Originalbibliothek: Versilian Studios Chamber Orchestra 2 Community Edition (VSCO 2 CE).
+https://versilian-studios.com/vsco-community/
+https://github.com/sgossner/VSCO-2-CE
+
+Aufbereitetes Sample-Pack: AEmotionStudio / windstudio-french-horn-samples, Version 1.
+https://huggingface.co/AEmotionStudio/windstudio-french-horn-samples
+
+Lizenz der Aufnahmen: Creative Commons CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+Die CC0-Freigabe der sechs Aufnahmen bleibt unberührt; für die übrige Anwendung gelten die in LICENSE.txt genannten Nutzungsbedingungen.
+
+Eingebettete Aufnahmen (Dateiname und Grundton in MIDI-Notation):
+31_v0-63_rr1.wav – 43 (G2)
+34_v0-63_rr1.wav – 46 (B♭2)
+38_v0-63_rr1.wav – 50 (D3)
+41_v0-63_rr1.wav – 53 (F3)
+45_v0-63_rr1.wav – 57 (A3)
+48_v0-63_rr1.wav – 60 (C4)
+
+Die WAV-Dateien sind unverändert in index.html eingebettet; für die Wiedergabe werden Feinstimmung, Dauer, Lautstärke, Tonübergänge und Transposition dynamisch im Browser gesteuert. Es werden keine vollständigen fremden Liedaufnahmen verwendet.

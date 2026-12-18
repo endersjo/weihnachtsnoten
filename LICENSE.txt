@@ -9,3 +9,5 @@ Die darüber hinausgehende Vervielfältigung, eigenständige Weiterverbreitung, 
 Gesetzlich eingeräumte Rechte und die durch die Nutzungsbedingungen von GitHub eingeräumten Rechte, insbesondere das Einsehen und Forken öffentlicher Repositories innerhalb von GitHub, bleiben unberührt.
 
 Gemeinfreie Melodien und gemeinfreie Liedtexte sind von diesen Einschränkungen ausgenommen. Für Drittanbieterbestandteile gelten ausschließlich deren jeweilige Lizenzen und Rechte. Insbesondere bleibt die SIL Open Font License 1.1 der Notenschrift Leland (Leland-OFL.txt) unberührt. Weitere Quellen- und Rechtehinweise stehen in QUELLEN_UND_RECHTE.md.
+
+Die sechs eingebetteten Waldhorn-Einzeltonaufnahmen stammen aus Versilian Studios Chamber Orchestra 2 Community Edition (aufbereitet im Winds Studio French Horn Sample-Pack v1 von AEmotionStudio). Sie stehen unter CC0 1.0 und sind von den Einschränkungen der Nutzungsbedingungen der App ausgenommen. Siehe WALDHORN-SAMPLES-CC0.txt.

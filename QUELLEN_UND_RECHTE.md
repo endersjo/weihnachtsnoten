@@ -6,7 +6,7 @@ Stand: 17.12.2026. Diese Dokumentation gilt für die 52 Melodiefamilien (67 Tite
 - Deutschland: Nach [§ 64 UrhG](https://www.gesetze-im-internet.de/urhg/__64.html) endet die Schutzfrist grundsätzlich 70 Jahre nach dem Tod des Urhebers, gerechnet bis zum jeweiligen Jahresende ([§ 69 UrhG](https://www.gesetze-im-internet.de/urhg/__69.html)). Bei Musik mit eigens dafür geschaffenem Text ist auch § 65 Absatz 3 zu beachten; bei anonymen Werken gilt § 66. Alle hier verwendeten ursprünglichen Melodien bzw. Fassungen sind historisch dokumentiert und sind historische Melodien, in der Regel aus dem 19. Jahrhundert oder früher; einzelne Fassungen und Texte wurden im frühen 20. Jahrhundert veröffentlicht (siehe die Einzelnachweise).
 - USA: Im Jahr 2026 sind grundsätzlich historisch in den USA bis einschließlich 1930 veröffentlichte Kompositionen gemeinfrei. Siehe [Duke University, Center for the Study of the Public Domain – Public Domain Day 2026](https://cspd.law.duke.edu/publicdomainday/2026). Für international veröffentlichte ältere Werke sind im Einzelfall auch die US-Regelungen zu ausländischen Werken zu berücksichtigen.
 - Die Sammlung [Singen im Advent, Neuausgabe 2026](https://www.kinder-wollen-singen.de/sites/default/files/cc-weihnachtslieder.pdf#page=32) gibt ihre selbst erstellten Notensätze ausdrücklich als [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.de) frei und beschreibt die historischen Fassungen als in Deutschland gemeinfrei, einschließlich der Erlaubnis zur Veröffentlichung auf Webseiten. Die Einzelnachweise für jede Melodie stehen unten. Die Quellen dienen der historischen und musikalischen Orientierung, nicht als Kopie eines gedruckten Notenbildes.
-- Die App enthält nur neu gesetzte einstimmige Melodien in traditionellen, teilweise rhythmisch vereinfachten Fassungen, ausgewählte historische Liedtexte bzw. Übersetzungen, jedoch keine modernen Instrumentalsätze, Tonaufnahmen oder übernommenen Notengrafiken. Eigener Notensatz allein würde das Urheberrecht einer noch geschützten Komposition nicht aufheben! Deutsch- und englischsprachige Alternativtitel verwenden dieselbe historische Melodie bzw. eine traditionelle Fassung. Ausgewählte historische Texte sind getrennt hinterlegt.
+- Die App enthält nur neu gesetzte einstimmige Melodien in traditionellen, teilweise rhythmisch vereinfachten Fassungen, ausgewählte historische Liedtexte bzw. Übersetzungen, jedoch keine modernen Instrumentalsätze, Aufnahmen vollständiger Lieder oder übernommenen Notengrafiken. Eigener Notensatz allein würde das Urheberrecht einer noch geschützten Komposition nicht aufheben! Deutsch- und englischsprachige Alternativtitel verwenden dieselbe historische Melodie bzw. eine traditionelle Fassung. Ausgewählte historische Texte sind getrennt hinterlegt.
 
 ## Nachweise zu den zwölf ursprünglichen Melodien
 
@@ -168,7 +168,7 @@ Vergleich der einstimmigen traditionellen Melodie mit [Singing Bell (Noten mit T
 
 ### Version 1.18: zehn weitere historische Weihnachtslieder
 
-Die neuen Notendaten sind einstimmig neu gesetzt; keine fremden Notenbilder, Tonaufnahmen oder modernen Begleitsätze sind enthalten. Atemzeichen sind eigene praktische Vorschläge für Bläser; Liedtexte sind historische Fassungen. Die folgenden Quellen dienen der Dokumentation und Kontrolle, nicht als Lizenz für moderne Arrangements.
+Die neuen Notendaten sind einstimmig neu gesetzt; keine fremden Notenbilder, Aufnahmen vollständiger Lieder oder modernen Begleitsätze sind enthalten. Atemzeichen sind eigene praktische Vorschläge für Bläser; Liedtexte sind historische Fassungen. Die folgenden Quellen dienen der Dokumentation und Kontrolle, nicht als Lizenz für moderne Arrangements.
 
 | Titel | Historische Herkunft und Rechte | Melodievergleich |
 |---|---|---|
@@ -191,3 +191,8 @@ Nach §§ [64](https://www.gesetze-im-internet.de/urhg/__64.html), [69](https://
 
 - „Herbei, o ihr Gläubigen“ und „O Come, All Ye Faithful“: Melodie, Taktwerte und Textunterlegung an der gängigen historischen Choralmelodie ausgerichtet. Atemzeichen nun an den Phrasenenden, nicht innerhalb von Wörtern oder Melismen.
 - Vergleich: [Liederprojekt: Herbei, o ihr Gläubigen (Notenbild)](https://www.liederprojekt.org/medien/Notenbilder_2019/PNG_8c_1200px/31678.png). Eigenständiger Notensatz der historischen Melodie, keine Übernahme des modernen Notenbildes oder der Begleitung. Atemzeichen sind redaktionelle Vorschläge für Bläser.
+
+
+## Waldhornaufnahmen (Version 1.34)
+
+Die sechs eingebetteten Waldhorn-Einzeltonaufnahmen stammen aus Versilian Studios Chamber Orchestra 2 Community Edition (aufbereitet im Winds Studio French Horn Sample-Pack v1 von AEmotionStudio). Sie stehen unter CC0 1.0 und sind von den Einschränkungen der Nutzungsbedingungen der App ausgenommen. Siehe WALDHORN-SAMPLES-CC0.txt. Weitere Quellen-, Datei- und Lizenznachweise: [WALDHORN-SAMPLES-CC0.txt](WALDHORN-SAMPLES-CC0.txt). Die eingefügten Einzeltöne werden erst zur Laufzeit zu den gemeinfreien Melodien zusammengesetzt.
