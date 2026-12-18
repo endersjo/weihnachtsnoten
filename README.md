@@ -1,4 +1,4 @@
-# Weihnachtsnoten – Version 1.34
+# Weihnachtsnoten – V.2.0
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -184,7 +184,7 @@ Artikulationsbögen folgen jetzt den tatsächlichen Notenköpfen und Halsrichtun
 Die manuelle Oktavverschiebung wird für jedes Lied getrennt im lokalen Browserspeicher gespeichert. Bei einem erstmals gewählten Lied wird die automatische Oktavlage verwendet; beim erneuten Aufrufen eines Liedes wird seine zuletzt gewählte Verschiebung wiederhergestellt.
 
 
-### Version 1.34 – Waldhorn-Wiedergabe
+### V.2.0 – Waldhorn-Wiedergabe
 
 - Lautsprecherbutton rechts neben dem Liedtitel: Wiedergabe und Stopp in klingender Tonart und gewählter Oktavlage.
 - Sechs echte Waldhorn-Einzeltonaufnahmen unter CC0, vollständig eingebettet und offline nutzbar.

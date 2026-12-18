@@ -193,6 +193,6 @@ Nach §§ [64](https://www.gesetze-im-internet.de/urhg/__64.html), [69](https://
 - Vergleich: [Liederprojekt: Herbei, o ihr Gläubigen (Notenbild)](https://www.liederprojekt.org/medien/Notenbilder_2019/PNG_8c_1200px/31678.png). Eigenständiger Notensatz der historischen Melodie, keine Übernahme des modernen Notenbildes oder der Begleitung. Atemzeichen sind redaktionelle Vorschläge für Bläser.
 
 
-## Waldhornaufnahmen (Version 1.34)
+## Waldhornaufnahmen (V.2.0)
 
 Die sechs eingebetteten Waldhorn-Einzeltonaufnahmen stammen aus Versilian Studios Chamber Orchestra 2 Community Edition (aufbereitet im Winds Studio French Horn Sample-Pack v1 von AEmotionStudio). Sie stehen unter CC0 1.0 und sind von den Einschränkungen der Nutzungsbedingungen der App ausgenommen. Siehe WALDHORN-SAMPLES-CC0.txt. Weitere Quellen-, Datei- und Lizenznachweise: [WALDHORN-SAMPLES-CC0.txt](WALDHORN-SAMPLES-CC0.txt). Die eingefügten Einzeltöne werden erst zur Laufzeit zu den gemeinfreien Melodien zusammengesetzt.
