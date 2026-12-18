@@ -1,4 +1,4 @@
-# Weihnachtsnoten – Testversion 1.25
+# Weihnachtsnoten – Testversion 1.26
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -142,3 +142,8 @@ Größere, einheitliche Symbole für Zurück, Oktavverschiebung, Zoom und Vollbi
 ### Version 1.25 – Untertitel im Querformat
 
 Der Untertitel steht im Querformat kompakt neben der Überschrift, im Hochformat unverändert darunter.
+
+
+### Version 1.26 – Kompakte Werkzeugleiste
+
+Oktave: zwei Pfeiltasten ohne Zahlenanzeige. Im Hochformat und bei schmalen Querformaten steht die Tonartwahl rechts neben dem Titel; die übrigen Werkzeuge stehen zusammen in einer Zeile.
