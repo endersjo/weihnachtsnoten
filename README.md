@@ -1,4 +1,4 @@
-# Weihnachtsnoten – Testversion 1.31
+# Weihnachtsnoten – Testversion 1.32
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -172,3 +172,8 @@ Die einheitliche Schriftgröße der unterlegten Silben wird bei jeder Zoomstufe 
 ### Version 1.31 – Zoom bis 150 % und Moll-Tonarten
 
 Die Notengröße lässt sich bis 150 Prozent in 10-Prozent-Schritten vergrößern. Die Takte werden neu verteilt; zusätzliche Notenzeilen sind vertikal scrollbar. Der Liedtext wird wie bisher optimal eingepasst. Moll-Tonarten werden überall mit kleingeschriebenem Grundton angezeigt (a-Moll, fis-Moll usw.).
+
+
+### Version 1.32 – Artikulationsbögen
+
+Artikulationsbögen folgen jetzt den tatsächlichen Notenköpfen und Halsrichtungen einschließlich verbalkter Noten. Bei gemischten Halsrichtungen wird eine geeignete gemeinsame Bogenseite gewählt. Die Kurve berücksichtigt Notenköpfe, Hälse, Balken, Fähnchen und Vorzeichen; Fortsetzungen am Zeilenumbruch erhalten dieselbe Richtung. Liedtexte erhalten genügend vertikalen Abstand.

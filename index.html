@@ -550,9 +550,34 @@ function beamGeometry(items,bar,positions,top,clef,dir){
  const yAt=x=>base+slope*(x-first)/distance;
  return {xs,ys,yAt};
 }
+// Use actual (including beamed) stem directions and a consistent side
+// for the entire articulation slur, even across a system break.
+const slurCache=new WeakMap();
+function slursFor(music){
+ if(slurCache.has(music))return slurCache.get(music);
+ const dirs=new Map(),groups=new Map();let pending=null;
+ for(let i=0;i<music.bars.length;i++)for(const g of shapeGroups(music.bars[i],music.clef,beatFor(music,i)))for(const j of g.items)dirs.set(music.bars[i][j],g.dir);
+ for(const bar of music.bars)for(const e of bar){
+  if(e.slurStart)pending=[];
+  if(pending)pending.push(e);
+  if(e.slurEnd&&pending){
+   const notes=pending.filter(n=>n.s!==null),first=notes[0],last=notes.at(-1);
+   if(notes.length>=2){
+    const cost=side=>notes.reduce((sum,n)=>{const dir=dirs.get(n);if(!dir||dir===side)return sum;
+     return sum+1+(n===first||n===last?2:0)+(n===first&&dir===1||n===last&&dir===-1?3:0)+(n.t<4?.35:0);},0);
+    const up=cost(-1),down=cost(1),side=up<down?-1:down<up?1:dirs.get(first)||stemDirection(yOf(first,music.clef));
+    const group={side,first,last};for(const n of pending)groups.set(n,group);
+   }
+   pending=null;
+  }
+ }
+ const result={dirs,groups};slurCache.set(music,result);return result;
+}
 function rowBounds(music,from,to,withLyrics=false){
  const clef=CLEFS[music.clef].glyph,cy=CLEFS[music.clef].anchor;
  let min=Math.min(-6,cy+GLYPHS[clef].y),max=Math.max(STAFF+6,cy+GLYPHS[clef].y+GLYPHS[clef].h);
+ const slurs=slursFor(music).groups,slurLimits=new Map();
+ const noteLimit=(e,lo,hi)=>{if(!slurs.has(e))return;const old=slurLimits.get(e);slurLimits.set(e,{lo:Math.min(lo,old?.lo??lo),hi:Math.max(hi,old?.hi??hi)});};
  const k=music.writtenKey.k;
  if(k!==0){
   const sign=GLYPHS[signName(Math.sign(k))],pos=sigPositions[music.clef][k>0?"sharp":"flat"];
@@ -561,26 +586,31 @@ function rowBounds(music,from,to,withLyrics=false){
  for(let i=from;i<to;i++){
   const bar=music.bars[i],layout=layoutBar(bar,music.clef,beatFor(music,i));
   for(const e of bar){
-   if(e.s===null)continue;
+   if(e.s===null){if(slurs.has(e)){const r=GLYPHS[restName(e)];noteLimit(e,24+r.y,24+r.y+r.h);}continue;}
    const y=yOf(e,music.clef);
-   min=Math.min(min,y-8);max=Math.max(max,y+8);
-   if(e.tie){min=Math.min(min,y-22);max=Math.max(max,y+22);}
-   if(e.sign!==null){const symbol=GLYPHS[signName(e.sign)];min=Math.min(min,y+symbol.y);max=Math.max(max,y+symbol.y+symbol.h);}
+   min=Math.min(min,y-8);max=Math.max(max,y+8);noteLimit(e,y-8,y+8);
+   if(e.tie){min=Math.min(min,y-22);max=Math.max(max,y+22);noteLimit(e,y-22,y+22);}
+   if(e.sign!==null){const symbol=GLYPHS[signName(e.sign)];min=Math.min(min,y+symbol.y);max=Math.max(max,y+symbol.y+symbol.h);noteLimit(e,y+symbol.y,y+symbol.y+symbol.h);}
   }
   for(const {items,dir} of shapeGroups(bar,music.clef,beatFor(music,i))){
    if(items.length===1){
     const e=bar[items[0]],tip=singleTip(yOf(e,music.clef),dir,e);
-    min=Math.min(min,tip-2);max=Math.max(max,tip+2);
-    if(e.t<4){const f=GLYPHS[flagName(e,dir)];min=Math.min(min,tip+f.y);max=Math.max(max,tip+f.y+f.h);}
+    min=Math.min(min,tip-2);max=Math.max(max,tip+2);noteLimit(e,tip-2,tip+2);
+    if(e.t<4){const f=GLYPHS[flagName(e,dir)];min=Math.min(min,tip+f.y);max=Math.max(max,tip+f.y+f.h);noteLimit(e,tip+f.y,tip+f.y+f.h);}
    }else{
     const b=beamGeometry(items,bar,layout.anchors,0,music.clef,dir);
     // Reserve covers actual slope even after the measure is horizontally stretched.
     const ends=b.xs.map(x=>b.yAt(x));
     min=Math.min(min,...ends.map(y=>y-6));max=Math.max(max,...ends.map(y=>y+6));
+    for(const j of items)noteLimit(bar[j],Math.min(...ends)-9,Math.max(...ends)+9);
    }
   }
  }
- if(music.bars.slice(from,to).flat().some(e=>e.breath||e.slurStart||e.slurEnd))min-=23;
+ // Reserve breathing-mark room independently of the slurs. Reserve arc
+ // space only on their chosen side, including continued system segments.
+ const breathMin=music.bars.slice(from,to).flat().some(e=>e.breath)?min-23:min;
+ for(const [e,b] of slurLimits){if(slurs.get(e).side===-1)min=Math.min(min,b.lo-22);else max=Math.max(max,b.hi+22);}
+ min=Math.min(min,breathMin);
  const lyricY=max+17;
  if(withLyrics)max+=27;
  return {top:-min+8,bottom:max+8,height:max-min+16,lyricY};
@@ -674,22 +704,26 @@ function doLayout(music,w,h,zoom=1){
 function drawBarContents(music,info,x,width,top,placed=null,planned=null){
  const bar=info.bar,extra=Math.max(0,width-info.min);
  const positions=[],duration=bar.reduce((a,e)=>a+e.t,0);
- let elapsed=0,ledger="",notes="",stems="",beams="";
+ let elapsed=0,ledger="",notes="",stems="",beams="";const drawn=[];
+ const box=(item,x1,x2,y1,y2,kind)=>{if(item)item.boxes.push({l:Math.min(x1,x2),r:Math.max(x1,x2),t:Math.min(y1,y2),b:Math.max(y1,y2),kind});};
  if(info.meter){notes+=glyphCenteredScaled("time"+info.meter[0],x+15,top+12,.94)+glyphCenteredScaled("time"+info.meter[1],x+15,top+36,.94);}
  for(let i=0;i<bar.length;i++){
   const e=bar[i],p=planned?planned[i]:x+(info.meterW||0)+info.anchors[i]+extra*(.18+.68*elapsed/duration);
   positions[i]=p;elapsed+=e.t;
   const y=top+yOf(e,music.clef);
-  if(placed)placed.push({e,p,y});
-  if(e.s===null){notes+=glyphCentered(restName(e),p,y);if(dotted(e))notes+=glyph("dot",p+widthOf(restName(e))/2+5,y-STEP);continue;}
-  const half=headHalf(e);
+  if(placed){const a={e,p,y,dir:0,boxes:[]};placed.push(a);drawn[i]=a;}
+  const a=drawn[i];
+  if(e.s===null){const r=GLYPHS[restName(e)];box(a,p-r.w/2,p+r.w/2,y+r.y,y+r.y+r.h,"rest");notes+=glyphCentered(restName(e),p,y);if(dotted(e))notes+=glyph("dot",p+widthOf(restName(e))/2+5,y-STEP);continue;}
+  const half=headHalf(e),head=GLYPHS[headName(e)];
+  box(a,p-half,p+half,y+head.y,y+head.y+head.h,"head");
+  if(e.sign!==null){const g=GLYPHS[signName(e.sign)];box(a,p-half-5-g.w,p-half-5,y+g.y,y+g.y+g.h,"accidental");}
   for(let yy=top-SPACE;yy>=y-.01;yy-=SPACE)ledger+=line(p-half-3.5,yy,p+half+3.5,yy,1.65);
   for(let yy=top+STAFF+SPACE;yy<=y+.01;yy+=SPACE)ledger+=line(p-half-3.5,yy,p+half+3.5,yy,1.65);
   if(e.sign!==null)notes+=signGlyph(e.sign,p-half-5-widthOf(signName(e.sign)),y);
   notes+=glyphCentered(headName(e),p,y);
   if(dotted(e)){
    const yy=mod(Math.round((y-top)/STEP),2)===0?y-STEP:y;
-   notes+=glyph("dot",p+half+5.4,yy);
+   notes+=glyph("dot",p+half+5.4,yy);const d=GLYPHS.dot;box(a,p+half+5.4+d.x,p+half+5.4+d.x+d.w,yy+d.y,yy+d.y+d.h,"dot");
   }
  }
  for(const {items,dir} of shapeGroups(bar,music.clef,info.beat)){
@@ -697,7 +731,9 @@ function drawBarContents(music,info,x,width,top,placed=null,planned=null){
    const i=items[0],e=bar[i],sy=top+yOf(e,music.clef),sx=stemX(e,positions[i],dir),tip=singleTip(sy,dir,e);
    // Hals beginnt im Kopf, an dessen jeweiliger Außenkante.
    stems+=line(sx,sy-dir*1.9,sx,tip,STEM);
-   if(e.t<4)stems+=glyph(flagName(e,dir),sx-STEM/2,tip);
+   if(drawn[i])drawn[i].dir=dir;
+   box(drawn[i],sx-STEM/2,sx+STEM/2,sy,tip,"stem");
+   if(e.t<4){const f=GLYPHS[flagName(e,dir)];stems+=glyph(flagName(e,dir),sx-STEM/2,tip);box(drawn[i],sx-STEM/2+f.x,sx-STEM/2+f.x+f.w,tip+f.y,tip+f.y+f.h,"flag");}
    continue;
   }
   const {xs,ys,yAt}=beamGeometry(items,bar,positions,top,music.clef,dir);
@@ -707,7 +743,14 @@ function drawBarContents(music,info,x,width,top,placed=null,planned=null){
   };
   // Die Balken enden exakt an den Außenkanten der Hälse.
   beams+=beam(xs[0]-STEM/2,xs.at(-1)+STEM/2);
-  for(let j=0;j<items.length;j++)stems+=line(xs[j],ys[j]-dir*1.9,xs[j],yAt(xs[j]),STEM);
+  for(let j=0;j<items.length;j++){
+   stems+=line(xs[j],ys[j]-dir*1.9,xs[j],yAt(xs[j]),STEM);const a=drawn[items[j]];
+   if(a)a.dir=dir;box(a,xs[j]-STEM/2,xs[j]+STEM/2,ys[j],yAt(xs[j]),"stem");
+  }
+  for(let j=0;j<items.length-1;j++){
+   const l=xs[j]-STEM/2,r=xs[j+1]+STEM/2,ys2=[yAt(l),yAt(r),yAt(l)+dir*(2*BEAM+BEAM_GAP),yAt(r)+dir*(2*BEAM+BEAM_GAP)];
+   for(const a of [drawn[items[j]],drawn[items[j+1]]])box(a,l,r,Math.min(...ys2),Math.max(...ys2),"beam");
+  }
   for(let j=0;j<items.length;){
    if(bar[items[j]].t!==1){j++;continue;}
    let end=j;while(end+1<items.length&&bar[items[end+1]].t===1)end++;
@@ -797,13 +840,58 @@ function layoutLyrics(music,layout,vw){
  });
  return {planned,size:size.toFixed(1),hs,total:hs.reduce((a,b)=>a+b.height,0)+(cuts.length-1)*7+12};
 }
+// Smooth, pitch-following articulation slur: in an outward coordinate the
+// concave hull clears the real glyph boxes. Interpolating with shared
+// tangents on the outer side of that hull keeps the bow smooth and clear.
+function articulationCurve(group,segment,firstNoteX,right){
+ const side=group.side,notes=segment.filter(a=>a.e.s!==null);if(!notes.length)return null;
+ const a=notes[0],b=notes.at(-1),continued=a.e!==group.first,continues=b.e!==group.last;
+ let x1=continued?Math.max(firstNoteX,a.p-headHalf(a.e)-4):a.p+1.5;
+ let x2=continues?right-2:b.p-1.5;
+ if(!continued&&a.dir!==0&&a.dir!==side&&a.dir===1)x1=a.p+headHalf(a.e)+2.5;
+ if(!continues&&b.dir!==0&&b.dir!==side&&b.dir===-1)x2=b.p-headHalf(b.e)-2.5;
+ if(x2<x1+3){x1=continued?firstNoteX:a.p;x2=continues?right-2:b.p;}
+ if(x2<=x1+2)return null;
+ const span=x2-x1,clearance=3.0;
+ let u1=side*a.y+10.5,u2=side*b.y+10.5;const points=[];
+ // A continuation at the margin may join the outer contour directly;
+ // only the true beginning and end belong right next to their noteheads.
+ const outward=box=>side*(side>0?box.b:box.t)+clearance;
+ if(continued)for(const box of a.boxes)u1=Math.max(u1,outward(box));
+ if(continues)for(const box of b.boxes)u2=Math.max(u2,outward(box));
+ for(const note of segment)for(const box of note.boxes){
+  const l=Math.max(x1,box.l-.8),r=Math.min(x2,box.r+.8);if(l>r)continue;
+  const u=side*(side>0?box.b:box.t)+clearance;
+  if(l<=x1+.00001)u1=Math.max(u1,u);else points.push({x:l,u});
+  if(r>=x2-.00001)u2=Math.max(u2,u);else points.push({x:r,u});
+ }
+ // Prefer a conventional single cubic with a natural rounded crest.
+ // When the pitch contour or mixed stems demand more room, use the
+ // safeguarded smooth hull below rather than a disproportionately tall bow.
+ const natural=Math.min(14,Math.max(7,span*.115));let depth=natural/0.75;
+ for(const p of points){const t=(p.x-x1)/span;if(t>1e-8&&t<1-1e-8)depth=Math.max(depth,(p.u-((1-t)*u1+t*u2))/(3*t*(1-t)));}
+ const peakT=Math.max(0,Math.min(1,(u2-u1+3*depth)/(6*depth))),peak=(1-peakT)*u1+peakT*u2+3*peakT*(1-peakT)*depth;
+ if(depth<=25&&peak<=Math.max(u1,u2,...points.map(p=>p.u))+15){
+  const d=`M ${x1} ${side*u1} C ${x1+span/3} ${side*(u1+(u2-u1)/3+depth)} ${x2-span/3} ${side*(u1+2*(u2-u1)/3+depth)} ${x2} ${side*u2}`;
+  return {d,side,x1,x2,y1:side*u1,y2:side*u2,outer:side*peak,continued,continues};
+ }
+ points.push({x:x1,u:u1},{x:x2,u:u2},{x:(x1+x2)/2,u:(u1+u2)/2+natural});
+ points.sort((a,b)=>a.x-b.x||b.u-a.u);
+ const unique=[];for(const p of points){if(unique.length&&Math.abs(p.x-unique.at(-1).x)<1e-6)unique.at(-1).u=Math.max(unique.at(-1).u,p.u);else unique.push({...p});}
+ const slope=(a,b)=>(b.u-a.u)/(b.x-a.x),hull=[];
+ for(const p of unique){while(hull.length>=2&&slope(hull.at(-2),hull.at(-1))<=slope(hull.at(-1),p)+1e-8)hull.pop();hull.push(p);}
+ const m=hull.map((p,i)=>{if(i===0)return slope(p,hull[1]);if(i===hull.length-1)return slope(hull[i-1],p);const l=slope(hull[i-1],p),r=slope(p,hull[i+1]);return l>=0&&r<=0?0:Math.abs(l)<Math.abs(r)?l:r;});
+ let d=`M ${hull[0].x} ${side*hull[0].u}`;
+ for(let i=0;i<hull.length-1;i++){const p=hull[i],q=hull[i+1],dx=(q.x-p.x)/3;d+=` C ${p.x+dx} ${side*(p.u+m[i]*dx)} ${q.x-dx} ${side*(q.u-m[i+1]*dx)} ${q.x} ${side*q.u}`;}
+ return {d,side,x1,x2,y1:side*u1,y2:side*u2,outer:side*Math.max(...hull.map(p=>p.u)),continued,continues};
+}
 function engrave(music,w,h,zoom=1){
  const layout=doLayout(music,Math.max(150,w),Math.max(160,h),zoom);
  const {scale,cuts,bs,margin}=layout,vw=Math.max(150,w)/scale;
  const lyrics=music.showLyrics?layoutLyrics(music,layout,vw):null;
  const hs=lyrics?lyrics.hs:layout.hs,total=lyrics?lyrics.total:layout.total,vh=music.showLyrics?total+12:zoom>1?Math.max(total+12,Math.max(160,h)/scale):Math.max(160,h)/scale;
  let s="",start=0,yy=music.showLyrics?6:Math.max(4,(vh-total)/2);
- let pendingTie=null,pendingSlur=false;
+ let pendingTie=null;const slurGroups=slursFor(music).groups;
  const lyricRows=[];
  cuts.forEach((end,row)=>{
   const top=yy+hs[row].top,right=vw-margin;const placed=[];
@@ -827,33 +915,28 @@ function engrave(music,w,h,zoom=1){
     return X("path",{d:"M "+x1+" "+y+" Q "+((x1+x2)/2)+" "+(y+depth*1.6)+" "+x2+" "+y,fill:"none",stroke:"currentColor","stroke-width":1.65,"data-tie":"true"});
   };
   if(pendingTie&&placed[0]&&placed[0].e.s!==null){
-    const b=placed[0];s+=tieCurve(firstNoteX,b.p-headHalf(b.e)+1,b.y+pendingTie.side*8,pendingTie.side);
+    const b=placed[0],x2=b.p-headHalf(b.e)+1,y=b.y+pendingTie.side*8,edge=y+pendingTie.side*10;s+=tieCurve(firstNoteX,x2,y,pendingTie.side);b.boxes.push({l:firstNoteX,r:x2,t:Math.min(y,edge),b:Math.max(y,edge),kind:"tie"});
   }
   pendingTie=null;
   for(let i=0;i<placed.length;i++){
     const a=placed[i];if(!a.e.tie||a.e.s===null)continue;
     const side=stemDirection(yOf(a.e,music.clef)),x1=a.p+headHalf(a.e)-1,y=a.y+side*8,b=placed[i+1];
-    if(b&&b.e.midi===a.e.midi)s+=tieCurve(x1,b.p-headHalf(b.e)+1,y,side);
-    else if(!b){s+=tieCurve(x1,right-2,y,side);pendingTie={side};}
+    if(b&&b.e.midi===a.e.midi){const x2=b.p-headHalf(b.e)+1;s+=tieCurve(x1,x2,y,side);const edge=y+side*10;a.boxes.push({l:x1,r:x2,t:Math.min(y,edge),b:Math.max(y,edge),kind:"tie"});}
+    else if(!b){s+=tieCurve(x1,right-2,y,side);pendingTie={side};const edge=y+side*10;a.boxes.push({l:x1,r:right-2,t:Math.min(y,edge),b:Math.max(y,edge),kind:"tie"});}
   }
   // Atemzeichen und Melismen: eigene editorische Spielhinweise.
-  // Position above the entire staff's content, clear of stems and flags.
   const markY=yy+15;
-  const arc=(x1,x2)=>x2>x1+3?X("path",{d:"M "+x1+" "+(markY+7)+" Q "+((x1+x2)/2)+" "+(markY-5)+" "+x2+" "+(markY+7),fill:"none",stroke:"currentColor","stroke-width":1.55,"data-slur":"true"}):"";
-  let slurX=pendingSlur?firstNoteX:null;
+  const segments=new Map();for(const a of placed){const group=slurGroups.get(a.e);if(group){if(!segments.has(group))segments.set(group,[]);segments.get(group).push(a);}}
+  for(const [group,segment] of segments){const bow=articulationCurve(group,segment,firstNoteX,right);if(bow)s+=X("path",{d:bow.d,fill:"none",stroke:"currentColor","stroke-width":1.65,"stroke-linecap":"round","data-slur":"true","data-slur-side":bow.side===1?"below":"above"});}
   if(music.showLyrics){
     const items=placed.filter(a=>a.e.lyric).map(a=>({x:a.p,word:a.e.lyric}));
     if(items.length)lyricRows.push({items,y:top+hs[row].lyricY});
   }
   for(let j=0;j<placed.length;j++){
     const a=placed[j],e=a.e;
-    if(e.slurStart)slurX=a.p;
-    if(e.slurEnd&&slurX!==null){s+=arc(slurX,a.p);slurX=null;}
     if(e.breath){const next=placed[j+1];const x=next?Math.min(next.p-7,a.p+15):Math.min(right-7,a.p+15);const breathY=Math.min(top-10,a.y-(stemDirection(yOf(e,music.clef))===1?46:10));s+=X("text",{x,y:Math.max(markY+4,breathY),"font-size":25,"font-family":"Georgia,serif","font-weight":"bold","data-breath":"true"},",");}
 
   }
-  if(slurX!==null)s+=arc(slurX,right-2);
-  pendingSlur=slurX!==null;
   yy+=hs[row].height+7;start=end;
  });
  // The font is maximised for the entire piece at the current zoom level.
