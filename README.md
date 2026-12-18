@@ -1,4 +1,4 @@
-# Weihnachtsnoten – Testversion 1.20
+# Weihnachtsnoten – Testversion 1.21
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -22,7 +22,7 @@ Es ist keine Kompilierung erforderlich. Unter GitHub Free sind öffentliche Repo
 - **Windows:** Edge oder Chrome, Website öffnen und über das App-/Installationssymbol in der Adressleiste bzw. das Browsermenü installieren.
 - **macOS:** Moderner Browser; in geeigneten Safari-Versionen über *Zum Dock hinzufügen*.
 
-Beim ersten Online-Start wird über einen Service Worker das gesamte Programm inklusive der Melodien lokal zwischengespeichert. Sobald „Offline verfügbar“ angezeigt wird, lässt sich die App im Flugmodus erneut öffnen. Lied, klingende Tonart, Transposition, Schlüssel und Oktavlage werden nach jeder Änderung lokal gespeichert und beim Neustart wiederhergestellt. Das Löschen des Browser-Speichers oder bestimmte System-Bereinigungsmaßnahmen können die Offline-Kopie oder Einstellungen entfernen; nach Aktualisierung der Website bei bestehender Verbindung kann die Offline-Kopie wieder geladen werden.
+Beim ersten Online-Start wird über einen Service Worker das gesamte Programm inklusive der Melodien lokal zwischengespeichert. Sobald „Offline verfügbar“ angezeigt wird, lässt sich die App im Flugmodus erneut öffnen. Lied, klingende Tonart, Transposition und Schlüssel werden nach jeder Änderung lokal gespeichert und beim Neustart wiederhergestellt. Die Oktavlage beginnt bei jedem Aufruf der Notenansicht automatisch; manuelle Änderungen gelten nur bis zur Rückkehr zur Auswahl. Das Löschen des Browser-Speichers oder bestimmte System-Bereinigungsmaßnahmen können die Offline-Kopie oder Einstellungen entfernen; nach Aktualisierung der Website bei bestehender Verbindung kann die Offline-Kopie wieder geladen werden.
 
 ## Funktionen und musikalische Festlegungen
 
@@ -36,7 +36,7 @@ Beim ersten Online-Start wird über einen Service Worker das gesamte Programm in
 - Beispiele: F notiert eine reine Quinte höher (moderne Hornnotation, auch im Bassschlüssel), C notiert klingend, B notiert einen Ganzton höher. Die Standardoktave liegt bei Cis/Des und D oberhalb, bei Es bis H (bzw. Ces) unterhalb des klingenden C; für anders oktavierende Instrumente kann die Oktavlage geändert werden.
 - Der notierte Tonumfang verwendet die deutsche Oktavbezeichnung (z. B. c′, a′, c″; großes C, kleines c).
 - Vier Notenschlüssel: Violin-, Bass-, Alt- und Tenorschlüssel. Der Altschlüssel markiert das c′ auf der dritten Linie, der Tenorschlüssel das c′ auf der vierten Linie (von unten).
-- Die automatische Lage orientiert sich am jeweiligen Schlüssel; Bass liegt standardmäßig eine Oktave tiefer als Violine, Alt und Tenor verwenden eine dazwischenliegende Lage. Mit der Oktavwahl und den 8↑/8↓-Tasten kann man die Lage um bis zu zwei Oktaven ändern. Diese Tasten verschieben auch den klingenden Tonumfang.
+- Die automatische Lage orientiert sich am jeweiligen Schlüssel; Bass liegt standardmäßig eine Oktave tiefer als Violine, Alt und Tenor verwenden eine dazwischenliegende Lage. Mit den 8↑/8↓-Tasten in der Notenansicht kann man die Lage um bis zu zwei Oktaven ändern. Diese Tasten verschieben auch den klingenden Tonumfang.
 - Die Notendarstellung berücksichtigt Takt, Notenwerte, Balken, Vorzeichnungen, chromatische Abweichungen, Auflösungszeichen, Hilfslinien, Haltebögen und Pausen. Die Schlüssel, Notenköpfe, Taktziffern, Vorzeichen, Fähnchen und Pausen sind eingebettete Vektor-Glyphen aus der frei lizenzierten Musikschrift **Leland** (SIL Open Font License 1.1). Eine zusätzliche Schriftinstallation oder ein Webfont-Download sind nicht nötig. Lizenz und Copyright stehen in `Leland-OFL.txt` sowie im HTML selbst.
 - Nach „Noten anzeigen“ wird Vollbild angefordert. Falls der Browser dies nicht unterstützt (insbesondere einige Apple-Geräte), bleibt das Notenblatt so groß wie möglich im Browser. Installierte Web-Apps sind auch dort ohne die normale Browsernavigation nutzbar.
 - Größen und Zeilenumbrüche werden an den aktuellen Bildschirm angepasst, auch nach Drehen des Geräts. Wo die Screen-Wake-Lock-Schnittstelle verfügbar ist, wird der Bildschirm während der Notenansicht wach gehalten.
@@ -113,3 +113,8 @@ Zehn neue Titel (insgesamt 78). Historische Texte und Melodien, eigene Spielatem
 ### Version 1.20 – Einheitliche Liedtextgröße
 
 Alle gesungenen Silben eines Liedes verwenden eine gemeinsame, an den engsten Notenabstand angepasste Schriftgröße (maximal 16 SVG-Einheiten). Die tatsächliche Schriftbreite wird gemessen; die Notenzeilen bleiben beim Ein- und Ausblenden des Textes gleich. Silben werden nicht horizontal gestaucht.
+
+
+### Version 1.21 – Aufgeräumte Startseite
+
+Die Oktavwahl auf der Startseite entfällt; jedes Öffnen der Notenansicht beginnt in der bisherigen automatischen Lage. Die Oktavtasten bleiben in der Notenansicht verfügbar. Die Autorenzeile steht rechts neben der Offline-Anzeige.

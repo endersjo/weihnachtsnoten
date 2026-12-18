@@ -26,7 +26,7 @@ h1{font-size:clamp(29px,4.4vw,47px);font-weight:730;letter-spacing:-.04em;margin
 .sub{color:var(--muted);font-size:15px;margin-top:8px;line-height:1.35}
 .panel{background:#fff;border:1px solid #e4e6df;border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 7px 28px #193b3510}
 .field{margin-bottom:20px;min-width:0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 19px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 19px}
 label.label,.label{display:block;color:#354b42;font-size:14px;font-weight:720;margin-bottom:8px}
 select{display:block;width:100%;min-height:58px;background:#fcfcf8;color:#183c35;border:1px solid #cbd4cb;border-radius:11px;padding:10px 12px;font-size:18px;font-weight:620;cursor:pointer}
 .choice{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;border:1px solid #cbd4cb;border-radius:12px;padding:4px;background:#f4f6f1}
@@ -38,7 +38,7 @@ select{display:block;width:100%;min-height:58px;background:#fcfcf8;color:#183c35
 .primary{width:100%;border:0;border-radius:13px;font-size:20px;font-weight:700;color:white;background:var(--green);padding:16px;min-height:60px;display:flex;align-items:center;justify-content:center;gap:12px}
 .primary:active{background:#285548}
 .summary{margin:-3px 0 18px;font-size:14px;color:var(--muted);line-height:1.45}
-.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:15px 3px;color:var(--muted);font-size:13px}
+.foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,max-content);align-items:baseline;gap:8px 10px;margin:15px 3px;color:var(--muted);font-size:13px}.foot .credit{text-align:right}.foot .install{grid-column:1/-1;justify-self:start}
 .install{border:1px solid #cad4cc;background:transparent;color:var(--green);border-radius:8px;padding:7px 11px;font-weight:650}
 .score{height:100vh;height:100dvh;width:100%;display:flex;flex-direction:column;background:var(--paper);overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .toolbar{display:flex;align-items:center;gap:12px;flex-shrink:0;min-height:54px;padding:7px 12px;background:#f1f3eb;border-bottom:1px solid #e0e4da}
@@ -117,8 +117,8 @@ select{display:block;width:100%;min-height:58px;background:#fcfcf8;color:#183c35
 @media(max-width:540px){.home::after{inset:6px;border-radius:17px}.festive-ornaments{transform:scale(.45);right:12px;opacity:.43}.home h1{letter-spacing:-.045em}}
 @media(orientation:landscape) and (max-height:650px){.home::after{inset:6px;border-radius:13px}.festive-ornaments{transform:scale(.57);right:15px;opacity:.55}}
 @media(max-width:700px){.toolbar{gap:7px}.score-key label{font-size:11px}.score-key select{min-width:92px;font-size:14px}.back{padding:0 7px}.back .backword{display:none}.bar-button{min-width:39px;min-height:39px}.oct button{min-width:39px}}
-@media(max-width:540px){.home{padding:20px 14px}.grid{gap:0 12px}.panel{padding:19px 16px}.field{margin-bottom:17px}.choice span{font-size:14px}.toolbar{gap:6px;padding:5px 6px;flex-wrap:wrap}.score-name{flex:1 1 calc(100% - 50px)}.score-key{flex:1}.score-key select{flex:1;min-height:38px}.bar-button{min-width:38px;min-height:38px}.oct button{min-width:38px}.oct-number{display:none}.score-name p{font-size:11px}#notation{padding:3px}}
-@media(orientation:landscape) and (max-height:650px){.home{padding:12px 20px;align-items:flex-start}.home-inner{max-width:920px}header.start{margin:0 0 10px}.logo{width:40px;height:40px;font-size:26px;border-radius:10px}.sub{display:none}h1{font-size:29px}.panel{padding:15px 20px;border-radius:15px}.field{margin-bottom:12px}.grid{grid-template-columns:1.1fr 1fr 1fr;gap:0 13px}.label,label.label{margin-bottom:5px}select{min-height:50px}.choice span{min-height:40px}.summary{margin-bottom:8px}.primary{min-height:46px;padding:10px;font-size:17px}.foot{margin:8px 3px}}
+@media(max-width:540px){.home{padding:20px 14px}.grid{grid-template-columns:1fr 1fr;gap:0 12px}.grid>.field:last-child{grid-column:1/-1}.panel{padding:19px 16px}.field{margin-bottom:17px}.choice span{font-size:14px}.toolbar{gap:6px;padding:5px 6px;flex-wrap:wrap}.score-name{flex:1 1 calc(100% - 50px)}.score-key{flex:1}.score-key select{flex:1;min-height:38px}.bar-button{min-width:38px;min-height:38px}.oct button{min-width:38px}.oct-number{display:none}.score-name p{font-size:11px}#notation{padding:3px}}
+@media(orientation:landscape) and (max-height:650px){.home{padding:12px 20px;align-items:flex-start}.home-inner{max-width:920px}header.start{margin:0 0 10px}.logo{width:40px;height:40px;font-size:26px;border-radius:10px}.sub{display:none}h1{font-size:29px}.panel{padding:15px 20px;border-radius:15px}.field{margin-bottom:12px}.grid{grid-template-columns:1.1fr 1fr 1fr;gap:0 13px}.grid>.field:last-child{grid-column:auto}.label,label.label{margin-bottom:5px}select{min-height:50px}.choice span{min-height:40px}.summary{margin-bottom:8px}.primary{min-height:46px;padding:10px;font-size:17px}.foot{margin:8px 3px}}
 @media print{.home,.toolbar{display:none!important}.score{height:auto;overflow:visible}.score[hidden]{display:none!important}#notation{height:calc(95vw * .7);padding:0;overflow:visible}}
 </style>
 </head>
@@ -136,9 +136,6 @@ select{display:block;width:100%;min-height:58px;background:#fcfcf8;color:#183c35
     <div class="field"><label class="label" for="key">Klingende Tonart</label><select id="key"></select></div>
     <div class="field"><label class="label" for="instrument">Transposition</label><select id="instrument"></select></div>
     <div class="field"><label class="label" for="clef">Notenschlüssel</label><select id="clef"></select></div>
-    <div class="field"><label class="label" for="octave">Oktavlage</label>
-     <select id="octave"><option value="-2">2 Oktaven tiefer</option><option value="-1">1 Oktave tiefer</option><option value="0" selected>Automatisch</option><option value="1">1 Oktave höher</option><option value="2">2 Oktaven höher</option></select>
-    </div>
    </div>
    <p class="summary" id="summary" aria-live="polite"></p>
    <button id="show-notes" class="primary" type="button">Noten anzeigen <span aria-hidden="true">→</span></button>
@@ -147,6 +144,7 @@ select{display:block;width:100%;min-height:58px;background:#fcfcf8;color:#183c35
   </form>
   <div class="foot">
    <span id="connection">Lokale Testversion</span>
+   <span class="credit" id="credit">by Jörg Enders (Dezember 2026)</span>
    <button id="install" type="button" class="install" hidden>App installieren</button>
   </div>
  </div>
@@ -714,9 +712,9 @@ function engrave(music,w,h){
 
 if(typeof document!=="undefined"){
  const $=id=>document.getElementById(id);
- const home=$("home"),score=$("score"),form=$("form"),songSel=$("song"),keySel=$("key"),instSel=$("instrument"),clefSel=$("clef"),octSel=$("octave"),notation=$("notation");
+ const home=$("home"),score=$("score"),form=$("form"),songSel=$("song"),keySel=$("key"),instSel=$("instrument"),clefSel=$("clef"),notation=$("notation");
  let current=null,shown=false,installEvent=null,wakeLock=null;
- let scoreZoom=100,showLyrics=false;
+ let scoreZoom=100,showLyrics=false,octaveOffset=0;
  const ZOOM_LEVELS=[50,60,70,80,90,100];
  const selectOption=(s,v,label)=>s.add(new Option(label,v));
  SONGS.forEach(s=>selectOption(songSel,s.id,s.title));
@@ -741,18 +739,17 @@ if(typeof document!=="undefined"){
    refreshKeyOptions(p.key||"C");
    if(KEYS.some(k=>k.id===p.inst))instSel.value=p.inst;
    if(Object.hasOwn(CLEFS,p.clef))clefSel.value=p.clef;
-   if([-2,-1,0,1,2].includes(p.oct))octSel.value=String(p.oct);
    if(ZOOM_LEVELS.includes(p.zoom))scoreZoom=p.zoom;
    showLyrics=p.showLyrics===true;
   }catch{}
  }
  function settings(){
-  return {song:songSel.value,key:keySel.value,inst:instSel.value,clef:clefSel.value,oct:Number(octSel.value),zoom:scoreZoom,showLyrics};
+  return {song:songSel.value,key:keySel.value,inst:instSel.value,clef:clefSel.value,zoom:scoreZoom,showLyrics};
  }
  function save(){try{localStorage.setItem("weihnachtsnoten-v1",JSON.stringify(settings()));}catch{}}
  function musicFromSettings(){
   const p=settings();
-  const song=SONGS.find(s=>s.id===p.song);return makeMusic(song,keysFor(song).find(k=>k.id===p.key),p.inst,p.clef,p.oct);
+  const song=SONGS.find(s=>s.id===p.song);return makeMusic(song,keysFor(song).find(k=>k.id===p.key),p.inst,p.clef,octaveOffset);
  }
  function summarize(){
   const m=musicFromSettings();
@@ -838,7 +835,7 @@ if(typeof document!=="undefined"){
   try{
    // Zuerst eine sichtbare Notenansicht erstellen. Vollbild ist optional,
    // eine verweigerte Browserfreigabe darf die Noten niemals verhindern.
-   shown=true;home.hidden=true;score.hidden=false;notation.scrollTop=0;
+   octaveOffset=0;shown=true;home.hidden=true;score.hidden=false;notation.scrollTop=0;
    updateScore();renderNow();enterFullscreen();keepAwake();
   }catch(err){
    shown=false;score.hidden=true;home.hidden=false;
@@ -850,7 +847,7 @@ if(typeof document!=="undefined"){
  $("show-notes").addEventListener("click",startScore);
  form.addEventListener("submit",startScore);
  $("back").addEventListener("click",()=>{
-  shown=false;score.hidden=true;home.hidden=false;summarize();exitFullscreen();
+  octaveOffset=0;shown=false;score.hidden=true;home.hidden=false;summarize();exitFullscreen();
   if(wakeLock){try{wakeLock.release();}catch{}wakeLock=null;}
  });
  $("fullscreen").addEventListener("click",()=>{
@@ -860,7 +857,7 @@ if(typeof document!=="undefined"){
   keySel.value=$("live-key").value;
   try{updateScore();renderNow();}catch(e){console.error(e);render();}
  });
- const changeOct=d=>{const val=Math.max(-2,Math.min(2,Number(octSel.value)+d));octSel.value=String(val);updateScore();};
+ const changeOct=d=>{octaveOffset=Math.max(-2,Math.min(2,octaveOffset+d));updateScore();};
  $("lower").addEventListener("click",()=>changeOct(-1));$("raise").addEventListener("click",()=>changeOct(1));
  if("ResizeObserver" in window)new ResizeObserver(render).observe(notation);
  window.addEventListener("resize",render);
