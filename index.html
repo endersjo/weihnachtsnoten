@@ -81,10 +81,11 @@ select{display:block;width:100%;min-height:58px;background:#fcfcf8;color:#183c35
 .zoom .zoom-value:active{background:#e2ebe2}
 /* The two groups only wrap when their actual combined widths exceed the toolbar. */
 @media(orientation:portrait){
- .score-heading{flex-basis:100%;gap:10px}.score-name{width:auto}
+ .score-heading{gap:10px}
  .score-key select{max-width:180px}
- .score-tools{flex-basis:100%;gap:10px}
+ .score-tools{gap:10px}
 }
+@media(orientation:portrait) and (min-width:701px) and (max-width:900px){.toolbar{gap:7px;padding-inline:8px}.score-heading,.score-tools{gap:7px}}
 @media(max-width:540px){.zoom{padding:0;gap:2px}.zoom .bar-button{min-width:34px}.zoom .zoom-value{min-height:38px}.score-key select{min-width:80px}}
 #notation{flex:1;min-height:0;min-width:0;display:grid;place-items:center;overflow:hidden;scrollbar-gutter:stable;padding:5px 10px 9px;color:#141414}
 .lyric-toggle{font-size:16px;font-weight:760;padding:0 7px;min-width:53px}

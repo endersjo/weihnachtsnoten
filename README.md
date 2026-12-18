@@ -1,4 +1,4 @@
-# Weihnachtsnoten – Testversion 1.27
+# Weihnachtsnoten – Testversion 1.28
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -152,3 +152,8 @@ Oktave: zwei Pfeiltasten ohne Zahlenanzeige. Im Hochformat und bei schmalen Quer
 ### Version 1.27 – Flexible Werkzeugleiste
 
 Im Querformat werden Liedtitel, Tonartwahl und Werkzeuge automatisch in einer Zeile angeordnet, wenn sie in die verfügbare Breite passen. Ansonsten wird die Werkzeuggruppe als Ganzes in eine zweite Zeile umgebrochen. Die Texte Auswahl und Klingend entfallen; die Prozentanzeige ist kompakter. Im Hochformat bleibt die zweizeilige Anordnung bestehen.
+
+
+### Version 1.28 – Flexible Werkzeugleiste auch im Hochformat
+
+Auch im Hochformat passen sich die beiden Gruppen an die verfügbare Breite an. Wenn sie gemeinsam in eine Zeile passen, stehen sie nebeneinander; andernfalls bleibt die zweite Zeile zentriert.
