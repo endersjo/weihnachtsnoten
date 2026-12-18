@@ -1,4 +1,4 @@
-# Weihnachtsnoten – Testversion 1.32
+# Weihnachtsnoten – Testversion 1.33
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -177,3 +177,8 @@ Die Notengröße lässt sich bis 150 Prozent in 10-Prozent-Schritten vergrößer
 ### Version 1.32 – Artikulationsbögen
 
 Artikulationsbögen folgen jetzt den tatsächlichen Notenköpfen und Halsrichtungen einschließlich verbalkter Noten. Bei gemischten Halsrichtungen wird eine geeignete gemeinsame Bogenseite gewählt. Die Kurve berücksichtigt Notenköpfe, Hälse, Balken, Fähnchen und Vorzeichen; Fortsetzungen am Zeilenumbruch erhalten dieselbe Richtung. Liedtexte erhalten genügend vertikalen Abstand.
+
+
+### Version 1.33 – Liedbezogene Oktavlage
+
+Die manuelle Oktavverschiebung wird für jedes Lied getrennt im lokalen Browserspeicher gespeichert. Bei einem erstmals gewählten Lied wird die automatische Oktavlage verwendet; beim erneuten Aufrufen eines Liedes wird seine zuletzt gewählte Verschiebung wiederhergestellt.

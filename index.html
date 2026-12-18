@@ -953,6 +953,8 @@ if(typeof document!=="undefined"){
  const home=$("home"),score=$("score"),form=$("form"),songSel=$("song"),keySel=$("key"),instSel=$("instrument"),clefSel=$("clef"),notation=$("notation");
  let current=null,shown=false,installEvent=null,wakeLock=null;
  let scoreZoom=100,showLyrics=false,octaveOffset=0;
+ const octaveBySong=Object.create(null);
+ const savedOctave=id=>Number.isInteger(octaveBySong[id])&&Math.abs(octaveBySong[id])<=2?octaveBySong[id]:0;
  const ZOOM_LEVELS=[50,60,70,80,90,100,110,120,130,140,150];
  const selectOption=(s,v,label)=>s.add(new Option(label,v));
  SONGS.forEach(s=>selectOption(songSel,s.id,s.title));
@@ -966,7 +968,7 @@ if(typeof document!=="undefined"){
   keySel.value=selected.id;$("live-key").value=selected.id;
  }
  refreshKeyOptions("C");
- songSel.addEventListener("change",()=>refreshKeyOptions());
+ songSel.addEventListener("change",()=>{octaveOffset=savedOctave(songSel.value);refreshKeyOptions();});
  instSel.value="F";
  Object.entries(CLEFS).forEach(([id,c])=>selectOption(clefSel,id,c.label));
  clefSel.value="treble";
@@ -979,10 +981,14 @@ if(typeof document!=="undefined"){
    if(Object.hasOwn(CLEFS,p.clef))clefSel.value=p.clef;
    if(ZOOM_LEVELS.includes(p.zoom))scoreZoom=p.zoom;
    showLyrics=p.showLyrics===true;
+   if(p.octaveBySong&&typeof p.octaveBySong==="object")for(const song of SONGS){
+    const n=p.octaveBySong[song.id];if(Number.isInteger(n)&&Math.abs(n)<=2)octaveBySong[song.id]=n;
+   }
+   octaveOffset=savedOctave(songSel.value);
   }catch{}
  }
  function settings(){
-  return {song:songSel.value,key:keySel.value,inst:instSel.value,clef:clefSel.value,zoom:scoreZoom,showLyrics};
+  return {song:songSel.value,key:keySel.value,inst:instSel.value,clef:clefSel.value,zoom:scoreZoom,showLyrics,octaveBySong};
  }
  function save(){try{localStorage.setItem("weihnachtsnoten-v1",JSON.stringify(settings()));}catch{}}
  function musicFromSettings(){
@@ -1076,7 +1082,7 @@ if(typeof document!=="undefined"){
   try{
    // Zuerst eine sichtbare Notenansicht erstellen. Vollbild ist optional,
    // eine verweigerte Browserfreigabe darf die Noten niemals verhindern.
-   octaveOffset=0;shown=true;home.hidden=true;score.hidden=false;notation.scrollTop=0;
+   shown=true;home.hidden=true;score.hidden=false;notation.scrollTop=0;
    updateScore();renderNow();enterFullscreen();keepAwake();
   }catch(err){
    shown=false;score.hidden=true;home.hidden=false;
@@ -1088,7 +1094,7 @@ if(typeof document!=="undefined"){
  $("show-notes").addEventListener("click",startScore);
  form.addEventListener("submit",startScore);
  $("back").addEventListener("click",()=>{
-  octaveOffset=0;shown=false;score.hidden=true;home.hidden=false;summarize();exitFullscreen();
+  shown=false;score.hidden=true;home.hidden=false;summarize();exitFullscreen();
   if(wakeLock){try{wakeLock.release();}catch{}wakeLock=null;}
  });
  $("fullscreen").addEventListener("click",()=>{
@@ -1098,7 +1104,7 @@ if(typeof document!=="undefined"){
   keySel.value=$("live-key").value;
   try{updateScore();renderNow();}catch(e){console.error(e);render();}
  });
- const changeOct=d=>{octaveOffset=Math.max(-2,Math.min(2,octaveOffset+d));updateScore();};
+ const changeOct=d=>{octaveOffset=Math.max(-2,Math.min(2,octaveOffset+d));octaveBySong[songSel.value]=octaveOffset;updateScore();};
  $("lower").addEventListener("click",()=>changeOct(-1));$("raise").addEventListener("click",()=>changeOct(1));
  if("ResizeObserver" in window)new ResizeObserver(render).observe(notation);
  window.addEventListener("resize",render);
