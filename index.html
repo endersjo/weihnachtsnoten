@@ -663,13 +663,13 @@ function doLayout(music,w,h,zoom=1){
  if(music.showLyrics){let from=0;best.hs=best.cuts.map(to=>{const bounds=rowBounds(music,from,to,true);from=to;return bounds;});best.total=best.hs.reduce((sum,b)=>sum+b.height,0)+(best.cuts.length-1)*7+12;}
  return best;
 }
-function drawBarContents(music,info,x,width,top,placed=null){
+function drawBarContents(music,info,x,width,top,placed=null,planned=null){
  const bar=info.bar,extra=Math.max(0,width-info.min);
  const positions=[],duration=bar.reduce((a,e)=>a+e.t,0);
  let elapsed=0,ledger="",notes="",stems="",beams="";
  if(info.meter){notes+=glyphCenteredScaled("time"+info.meter[0],x+15,top+12,.94)+glyphCenteredScaled("time"+info.meter[1],x+15,top+36,.94);}
  for(let i=0;i<bar.length;i++){
-  const e=bar[i],p=x+(info.meterW||0)+info.anchors[i]+extra*(.18+.68*elapsed/duration);
+  const e=bar[i],p=planned?planned[i]:x+(info.meterW||0)+info.anchors[i]+extra*(.18+.68*elapsed/duration);
   positions[i]=p;elapsed+=e.t;
   const y=top+yOf(e,music.clef);
   if(placed)placed.push({e,p,y});
@@ -716,27 +716,87 @@ function drawBarContents(music,info,x,width,top,placed=null){
  }
  return ledger+stems+beams+notes;
 }
+// Lyric-aware horizontal justification. A single font size is shared by the
+// entire song, chosen anew from the actual available width at every zoom level.
+// Measure syllables in the same font that the SVG uses. Neither individual font
+// scaling nor changing the precomputed system breaks is necessary.
+function layoutLyrics(music,layout,vw){
+ const {cuts,bs,margin}=layout,GAP=Math.max(4,2/layout.scale),MEASURE=100;
+ const ctx=typeof document!=="undefined"?document.createElement("canvas").getContext("2d"):null;
+ if(ctx){ctx.font=`${MEASURE}px Georgia,serif`;ctx.textAlign="center";}
+ const metrics=new Map();let ascent=.78,descent=.22;
+ function extent(word){
+  if(word==="_")return {left:0,right:0,fixed:5};
+  if(metrics.has(word))return metrics.get(word);
+  let left,right;
+  if(ctx){
+   const m=ctx.measureText(word),half=m.width/2;
+   left=Math.max(half,m.actualBoundingBoxLeft||0)/MEASURE;
+   right=Math.max(half,m.actualBoundingBoxRight||0)/MEASURE;
+   ascent=Math.max(ascent,(m.actualBoundingBoxAscent||0)/MEASURE);
+   descent=Math.max(descent,(m.actualBoundingBoxDescent||0)/MEASURE);
+  }else{left=right=word.length*.32;}
+  const result={left,right,fixed:0};metrics.set(word,result);return result;
+ }
+ let from=0;
+ const rows=cuts.map((to,r)=>{
+  const row={x:margin+prefixWidth(music,r===0),right:vw-margin,infos:bs.slice(from,to).map(info=>({info,words:info.bar.map(e=>e.lyric?extent(e.lyric):null)}))};
+  from=to;return row;
+ });
+ // Earliest feasible event and bar-line coordinates. Besides the usual note
+ // extents, constrain every pair of successive syllables (even across bars).
+ // This uses the free horizontal space where the words actually need it.
+ function solve(row,size,collect=false){
+  let x=row.x,lastWord=null;const bars=[];
+  for(const {info,words} of row.infos){
+   let px=x;const positions=[];
+   for(let i=0;i<info.bar.length;i++){
+    px=i?px+info.anchors[i]-info.anchors[i-1]:x+(info.meterW||0)+info.anchors[i];
+    const word=words[i];
+    if(word){
+     px=Math.max(px,margin+GAP/2+word.fixed+size*word.left);
+     if(lastWord)px=Math.max(px,lastWord.x+GAP+lastWord.fixed+word.fixed+size*(lastWord.right+word.left));
+     lastWord={...word,x:px};
+    }
+    if(collect)positions.push(px);
+   }
+   const end=px+info.min-(info.meterW||0)-info.anchors.at(-1);
+   if(collect)bars.push({x,end,positions});
+   x=end;
+  }
+  // The actual bar line is three units beyond the final measure's usable area.
+  // Reserve the right-hand syllable margin and keep even the tight 100% layout
+  // feasible with the same minimum widths as the normal music layout.
+  if(lastWord)x=Math.max(x,lastWord.x+lastWord.fixed+size*lastWord.right+GAP/2-3);
+  if(!collect)return x<=row.right-3+1e-7;
+  const stretch=Math.max(1,(row.right-3-row.x)/Math.max(1e-9,x-row.x));
+  const stretchX=v=>row.x+(v-row.x)*stretch;
+  return bars.map((b,i)=>({x:stretchX(b.x),width:(i===bars.length-1?row.right-3:stretchX(b.end))-stretchX(b.x),positions:b.positions.map(stretchX)}));
+ }
+ const fits=size=>rows.every(row=>solve(row,size));
+ let lo=0,hi=Math.max(16,vw);
+ // A song always has many lyrics. If a custom future song has just one very
+ // short syllable, enlarge the finite search limit until its measured width wins.
+ if(metrics.size){while(fits(hi)&&hi<vw*64)hi*=2;for(let i=0;i<24;i++){const mid=(lo+hi)/2;if(fits(mid))lo=mid;else hi=mid;}}
+ const size=Math.max(.1,Math.floor(lo*10)/10);
+ const planned=rows.map(row=>solve(row,size,true));
+ // The actual measured font height determines space below each staff. The
+ // baseline clears the lowest musical mark, and descenders clear the next row.
+ const lyricAscent=size*ascent,lyricDescent=size*descent;
+ const hs=layout.hs.map((b,r)=>{
+  const extra=rows[r].infos.some(v=>v.words.some(Boolean))?6+lyricAscent+lyricDescent+3:0;
+  return {...b,lyricY:b.lyricY-17+6+lyricAscent,height:b.height-27+extra,bottom:b.bottom-27+extra};
+ });
+ return {planned,size:size.toFixed(1),hs,total:hs.reduce((a,b)=>a+b.height,0)+(cuts.length-1)*7+12};
+}
 function engrave(music,w,h,zoom=1){
  const layout=doLayout(music,Math.max(150,w),Math.max(160,h),zoom);
- const {scale,cuts,hs,total,bs,margin}=layout,vw=Math.max(150,w)/scale,vh=music.showLyrics?total+12:Math.max(160,h)/scale;
+ const {scale,cuts,bs,margin}=layout,vw=Math.max(150,w)/scale;
+ const lyrics=music.showLyrics?layoutLyrics(music,layout,vw):null;
+ const hs=lyrics?lyrics.hs:layout.hs,total=lyrics?lyrics.total:layout.total,vh=music.showLyrics?total+12:Math.max(160,h)/scale;
  let s="",start=0,yy=music.showLyrics?6:Math.max(4,(vh-total)/2);
  let pendingTie=null,pendingSlur=false;
- const lyCtx=music.showLyrics&&typeof document!=="undefined"?document.createElement("canvas").getContext("2d"):null;
- // Eine gemeinsame Schriftgröße für das gesamte Lied, einschließlich aller Notenzeilen.
- const LYRIC_MAX=16,LYRIC_GAP=4,LYRIC_MEASURE=100;
- const lyricRows=[],lyricMetrics=new Map();
- if(lyCtx){lyCtx.font=`${LYRIC_MEASURE}px Georgia,serif`;lyCtx.textAlign="center";}
- function lyricExtent(word){
-   if(word==="_")return {left:0,right:0,fixed:5};
-   if(lyricMetrics.has(word))return lyricMetrics.get(word);
-   let left,right;
-   if(lyCtx){
-     const m=lyCtx.measureText(word),half=m.width/2;
-     left=Math.max(half,m.actualBoundingBoxLeft||0)/LYRIC_MEASURE;
-     right=Math.max(half,m.actualBoundingBoxRight||0)/LYRIC_MEASURE;
-   }else{left=right=word.length*.32;}
-   const extent={left,right,fixed:0};lyricMetrics.set(word,extent);return extent;
- }
+ const lyricRows=[];
  cuts.forEach((end,row)=>{
   const top=yy+hs[row].top,right=vw-margin;const placed=[];
   let xx=margin+prefixWidth(music,row===0);
@@ -745,8 +805,10 @@ function engrave(music,w,h,zoom=1){
   for(let j=0;j<=4;j++)s+=line(margin,top+j*SPACE,right,top+j*SPACE,1.25);
   s+=drawPrefix(music,margin,top,row===0);
   for(let i=start;i<end;i++){
-   const width=available*bs[i].min/totalMin;
-   s+=drawBarContents(music,bs[i],xx,width,top,placed);xx+=width;
+   const plan=lyrics?lyrics.planned[row][i-start]:null;
+   const width=plan?plan.width:available*bs[i].min/totalMin;
+   if(plan)xx=plan.x;
+   s+=drawBarContents(music,bs[i],xx,width,top,placed,plan?.positions);xx+=width;
    if(i===bs.length-1){s+=line(right-6.3,top,right-6.3,top+STAFF,1.5)+line(right-1.6,top,right-1.6,top+STAFF,3.8);}
    else{const bx=i===end-1?right:xx;s+=line(bx,top,bx,top+STAFF,1.4);}
   }
@@ -772,8 +834,8 @@ function engrave(music,w,h,zoom=1){
   const arc=(x1,x2)=>x2>x1+3?X("path",{d:"M "+x1+" "+(markY+7)+" Q "+((x1+x2)/2)+" "+(markY-5)+" "+x2+" "+(markY+7),fill:"none",stroke:"currentColor","stroke-width":1.55,"data-slur":"true"}):"";
   let slurX=pendingSlur?firstNoteX:null;
   if(music.showLyrics){
-    const items=placed.filter(a=>a.e.lyric).map(a=>({x:a.p,word:a.e.lyric,...lyricExtent(a.e.lyric)}));
-    if(items.length)lyricRows.push({items,y:top+hs[row].lyricY,left:margin,right});
+    const items=placed.filter(a=>a.e.lyric).map(a=>({x:a.p,word:a.e.lyric}));
+    if(items.length)lyricRows.push({items,y:top+hs[row].lyricY});
   }
   for(let j=0;j<placed.length;j++){
     const a=placed[j],e=a.e;
@@ -786,28 +848,11 @@ function engrave(music,w,h,zoom=1){
   pendingSlur=slurX!==null;
   yy+=hs[row].height+7;start=end;
  });
- // Die Engstelle bestimmt die größte gemeinsame Schriftgröße in allen Zeilen.
- // Benachbarte Silben dürfen ihren Zwischenraum gemeinsam ausschöpfen; keine
- // individuelle Verkleinerung, kein textLength und keine Glyphenstauchung.
- if(lyricRows.length){
-   let size=LYRIC_MAX;
-   const limit=(available,extent)=>{if(extent>0)size=Math.min(size,available/extent);};
-   for(const row of lyricRows){
-     const items=row.items,first=items[0],last=items.at(-1);
-     limit(first.x-row.left-LYRIC_GAP/2-first.fixed,first.left);
-     limit(row.right-last.x-LYRIC_GAP/2-last.fixed,last.right);
-     for(let i=1;i<items.length;i++){
-       const a=items[i-1],b=items[i];
-       limit(b.x-a.x-LYRIC_GAP-a.fixed-b.fixed,a.right+b.left);
-     }
-   }
-   // Abrunden statt Aufrunden: auch an der engsten Stelle bleibt Luft.
-   const uniformSize=Math.max(.1,Math.floor(size*10)/10).toFixed(1);
-   for(const row of lyricRows)for(const a of row.items){
-     if(a.word==="_"){s+=line(a.x-a.fixed,row.y+1,a.x+a.fixed,row.y+1,1);continue;}
-     const attrs={x:a.x,y:row.y,"text-anchor":"middle","font-size":uniformSize,"font-family":"Georgia,serif","data-lyric":"true"};
-     s+=X("text",attrs,a.word.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"));
-   }
+ // The font is maximised for the entire piece at the current zoom level.
+ if(lyrics)for(const row of lyricRows)for(const a of row.items){
+   if(a.word==="_"){s+=line(a.x-5,row.y+1,a.x+5,row.y+1,1);continue;}
+   const attrs={x:a.x,y:row.y,"text-anchor":"middle","font-size":lyrics.size,"font-family":"Georgia,serif","text-rendering":"geometricPrecision","data-lyric":"true"};
+   s+=X("text",attrs,a.word.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"));
  }
  return `<svg xmlns="${NS}" viewBox="0 0 ${vw.toFixed(2)} ${vh.toFixed(2)}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Notenblatt">${s}</svg>`;
 }

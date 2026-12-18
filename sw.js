@@ -1,6 +1,6 @@
 // © 2026 Jörg Enders. Nutzung gemäß LICENSE.txt bzw. den in der App angezeigten Nutzungsbedingungen. Gemeinfreie Inhalte und Drittanbieterlizenzen bleiben unberührt.
 // Version bei späteren Veröffentlichungen erhöhen, damit die alte Version entfernt wird.
-const CACHE = "weihnachtsnoten-v1.29.0";
+const CACHE = "weihnachtsnoten-v1.30.0";
 const CORE = ["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));

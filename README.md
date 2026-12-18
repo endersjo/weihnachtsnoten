@@ -1,4 +1,4 @@
-# Weihnachtsnoten – Testversion 1.29
+# Weihnachtsnoten – Testversion 1.30
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -162,3 +162,8 @@ Auch im Hochformat passen sich die beiden Gruppen an die verfügbare Breite an. 
 ### Version 1.29 – Zoom mit dynamischem Notensatz
 
 Die Zoomstufen von 50 bis 100 Prozent beziehen sich auf die automatisch eingepasste Notengröße. Die Notensysteme nutzen weiterhin die verfügbare Breite; die Takte werden bei jeder Zoomstufe neu auf die möglichst wenigen passenden Zeilen verteilt. Die Zeilenumbrüche bleiben beim Ein- und Ausblenden des Liedtextes unverändert.
+
+
+### Version 1.30 – Optimale Liedtextgröße
+
+Die einheitliche Schriftgröße der unterlegten Silben wird bei jeder Zoomstufe anhand ihrer tatsächlich gemessenen Breite maximiert. Freier Platz in den Notensystemen wird für den Text genutzt, ohne Taktumbrüche zu ändern. Die vertikalen Abstände richten sich nach der gewählten Schriftgröße.
