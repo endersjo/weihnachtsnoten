@@ -1,0 +1,11 @@
+Weihnachtsnoten – Nutzungsbedingungen
+
+© 2026 Jörg Enders. Alle Rechte vorbehalten, soweit urheberrechtlicher Schutz besteht und nachfolgend keine Rechte eingeräumt werden.
+
+Die Nutzung der Web-App ist für private, gemeinschaftliche und öffentliche musikalische Zwecke kostenlos gestattet. Dies umfasst die bestimmungsgemäße Nutzung im Browser, die Installation auf eigenen Geräten und die Offline-Nutzung einschließlich der dazu erforderlichen Kopien. Die Weitergabe des Links zur App ist ausdrücklich erlaubt.
+
+Die darüber hinausgehende Vervielfältigung, eigenständige Weiterverbreitung, Bearbeitung oder Weiterentwicklung, erneute Veröffentlichung oder der Verkauf der geschützten Bestandteile der Anwendung bedürfen der vorherigen Zustimmung des jeweiligen Rechteinhabers, sofern keine gesetzliche oder anderweitige Erlaubnis besteht.
+
+Gesetzlich eingeräumte Rechte und die durch die Nutzungsbedingungen von GitHub eingeräumten Rechte, insbesondere das Einsehen und Forken öffentlicher Repositories innerhalb von GitHub, bleiben unberührt.
+
+Gemeinfreie Melodien und gemeinfreie Liedtexte sind von diesen Einschränkungen ausgenommen. Für Drittanbieterbestandteile gelten ausschließlich deren jeweilige Lizenzen und Rechte. Insbesondere bleibt die SIL Open Font License 1.1 der Notenschrift Leland (Leland-OFL.txt) unberührt. Weitere Quellen- und Rechtehinweise stehen in QUELLEN_UND_RECHTE.md.

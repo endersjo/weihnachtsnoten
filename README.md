@@ -1,6 +1,10 @@
-# Weihnachtsnoten – Testversion 1.21
+# Weihnachtsnoten – Testversion 1.22
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
+
+## Nutzungsbedingungen
+
+© Jörg Enders (Dezember 2026) · Kostenlose Nutzung. Die Nutzungsrechte sind in [LICENSE.txt](LICENSE.txt) und in der App beschrieben. Keine allgemeine Open-Source-Freigabe; gemeinfreie Inhalte, gesetzliche Rechte, GitHub-Nutzungsbedingungen und Drittanbieterlizenzen bleiben unberührt. Die Notenschrift Leland steht unter der [SIL Open Font License 1.1](Leland-OFL.txt). Weitere Nachweise: [QUELLEN_UND_RECHTE.md](QUELLEN_UND_RECHTE.md).
 
 ## Direkt testen
 
@@ -118,3 +122,8 @@ Alle gesungenen Silben eines Liedes verwenden eine gemeinsame, an den engsten No
 ### Version 1.21 – Aufgeräumte Startseite
 
 Die Oktavwahl auf der Startseite entfällt; jedes Öffnen der Notenansicht beginnt in der bisherigen automatischen Lage. Die Oktavtasten bleiben in der Notenansicht verfügbar. Die Autorenzeile steht rechts neben der Offline-Anzeige.
+
+
+### Version 1.22 – Copyright und Nutzungsbedingungen
+
+Die Startseite enthält einen Copyright-Hinweis und einen direkt öffnenden Dialog mit den Nutzungsbedingungen. Der identische Text steht in LICENSE.txt; die Drittanbieter- und Quellenhinweise bleiben unverändert.

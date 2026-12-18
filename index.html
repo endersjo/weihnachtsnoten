@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- © 2026 Jörg Enders. Nutzung gemäß LICENSE.txt bzw. den in der App angezeigten Nutzungsbedingungen. Gemeinfreie Inhalte und Drittanbieterlizenzen bleiben unberührt. -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -38,7 +39,19 @@ select{display:block;width:100%;min-height:58px;background:#fcfcf8;color:#183c35
 .primary{width:100%;border:0;border-radius:13px;font-size:20px;font-weight:700;color:white;background:var(--green);padding:16px;min-height:60px;display:flex;align-items:center;justify-content:center;gap:12px}
 .primary:active{background:#285548}
 .summary{margin:-3px 0 18px;font-size:14px;color:var(--muted);line-height:1.45}
-.foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,max-content);align-items:baseline;gap:8px 10px;margin:15px 3px;color:var(--muted);font-size:13px}.foot .credit{text-align:right}.foot .install{grid-column:1/-1;justify-self:start}
+.foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,max-content);align-items:baseline;gap:8px 10px;margin:15px 3px;color:var(--muted);font-size:13px}.foot .credit{text-align:right;min-width:0;line-height:1.45}
+.foot .credit-line{display:block}
+.foot .terms-link{font:inherit;color:inherit;background:transparent;border:0;padding:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.foot .terms-link:hover{color:#fff4db}
+@media(max-width:540px){.foot{grid-template-columns:minmax(92px,1fr) minmax(0,max-content);font-size:12px}.foot .free-use{display:block}.foot .credit-separator{display:none}}
+.terms-dialog{width:min(640px,calc(100vw - 32px));max-width:100%;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;border:1px solid #d5c49b;border-radius:20px;padding:clamp(20px,4vw,32px);background:#fffaf0;color:#203530;box-shadow:0 18px 65px #061b1555}
+.terms-dialog::backdrop{background:#102b26b8}
+.terms-dialog[open]{display:flex;flex-direction:column;overflow:hidden}.terms-dialog h2,.terms-dialog .terms-close{flex-shrink:0}.terms-dialog .terms-copy{min-height:0;overflow:auto;overscroll-behavior:contain;padding-right:4px}
+.terms-dialog h2{margin:0 0 16px;font-family:Georgia,"Times New Roman",serif;color:#183c35;font-size:clamp(22px,4vw,29px);line-height:1.18}
+.terms-dialog p{font-size:15px;line-height:1.55;margin:0 0 14px}
+.terms-dialog .terms-copyright{font-weight:650}
+.terms-dialog .terms-close{display:block;margin:20px 0 0 auto;padding:10px 20px;min-height:44px;border:1px solid #aa6b64;border-radius:10px;color:#fff7ec;background:#843740;font-weight:650}
+@media print{.terms-dialog{display:none!important}}.foot .install{grid-column:1/-1;justify-self:start}
 .install{border:1px solid #cad4cc;background:transparent;color:var(--green);border-radius:8px;padding:7px 11px;font-weight:650}
 .score{height:100vh;height:100dvh;width:100%;display:flex;flex-direction:column;background:var(--paper);overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .toolbar{display:flex;align-items:center;gap:12px;flex-shrink:0;min-height:54px;padding:7px 12px;background:#f1f3eb;border-bottom:1px solid #e0e4da}
@@ -144,11 +157,25 @@ select{display:block;width:100%;min-height:58px;background:#fcfcf8;color:#183c35
   </form>
   <div class="foot">
    <span id="connection">Lokale Testversion</span>
-   <span class="credit" id="credit">by Jörg Enders (Dezember 2026)</span>
+   <div class="credit" id="credit">
+    <span class="credit-line">© Jörg Enders (Dezember 2026)<span class="credit-separator"> · </span><span class="free-use">Kostenlose Nutzung</span></span>
+    <button id="terms-link" class="terms-link" type="button" aria-haspopup="dialog" aria-controls="terms-dialog">Nutzungsbedingungen</button>
+   </div>
    <button id="install" type="button" class="install" hidden>App installieren</button>
   </div>
  </div>
 </main>
+<dialog id="terms-dialog" class="terms-dialog" aria-labelledby="terms-title">
+ <h2 id="terms-title" tabindex="-1">Weihnachtsnoten – Nutzungsbedingungen</h2>
+ <div class="terms-copy">
+ <p class="terms-copyright">© 2026 Jörg Enders. Alle Rechte vorbehalten, soweit urheberrechtlicher Schutz besteht und nachfolgend keine Rechte eingeräumt werden.</p>
+ <p>Die Nutzung der Web-App ist für private, gemeinschaftliche und öffentliche musikalische Zwecke kostenlos gestattet. Dies umfasst die bestimmungsgemäße Nutzung im Browser, die Installation auf eigenen Geräten und die Offline-Nutzung einschließlich der dazu erforderlichen Kopien. Die Weitergabe des Links zur App ist ausdrücklich erlaubt.</p>
+ <p>Die darüber hinausgehende Vervielfältigung, eigenständige Weiterverbreitung, Bearbeitung oder Weiterentwicklung, erneute Veröffentlichung oder der Verkauf der geschützten Bestandteile der Anwendung bedürfen der vorherigen Zustimmung des jeweiligen Rechteinhabers, sofern keine gesetzliche oder anderweitige Erlaubnis besteht.</p>
+ <p>Gesetzlich eingeräumte Rechte und die durch die Nutzungsbedingungen von GitHub eingeräumten Rechte, insbesondere das Einsehen und Forken öffentlicher Repositories innerhalb von GitHub, bleiben unberührt.</p>
+ <p>Gemeinfreie Melodien und gemeinfreie Liedtexte sind von diesen Einschränkungen ausgenommen. Für Drittanbieterbestandteile gelten ausschließlich deren jeweilige Lizenzen und Rechte. Insbesondere bleibt die SIL Open Font License 1.1 der Notenschrift Leland (Leland-OFL.txt) unberührt. Weitere Quellen- und Rechtehinweise stehen in QUELLEN_UND_RECHTE.md.</p>
+ </div>
+ <button id="terms-close" class="terms-close" type="button">Schließen</button>
+</dialog>
 <main id="score" class="score" hidden>
  <div class="toolbar">
   <button class="bar-button back" id="back" type="button" aria-label="Zurück zur Auswahl">← <span class="backword">Auswahl</span></button>
@@ -865,6 +892,17 @@ if(typeof document!=="undefined"){
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&shown)keepAwake();});
  if(!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen))$("fullscreen").hidden=true;
  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvent=e;$("install").hidden=false;});
+ const termsDialog=$("terms-dialog"),termsLink=$("terms-link");
+ termsLink.addEventListener("click",()=>{
+  if(typeof termsDialog.showModal==="function")termsDialog.showModal();
+  else termsDialog.setAttribute("open","");
+  $("terms-title").focus({preventScroll:true});termsDialog.querySelector(".terms-copy").scrollTop=0;
+ });
+ $("terms-close").addEventListener("click",()=>{
+  if(typeof termsDialog.close==="function")termsDialog.close();else termsDialog.removeAttribute("open");
+  termsLink.focus();
+ });
+ termsDialog.addEventListener("close",()=>termsLink.focus());
  $("install").addEventListener("click",async()=>{if(installEvent){await installEvent.prompt();installEvent=null;$("install").hidden=true;}});
  window.addEventListener("appinstalled",()=>{$("install").hidden=true;});
  if(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1"){
