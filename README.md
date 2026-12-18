@@ -1,4 +1,4 @@
-# Weihnachtsnoten – Testversion 1.22
+# Weihnachtsnoten – Testversion 1.24
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -127,3 +127,13 @@ Die Oktavwahl auf der Startseite entfällt; jedes Öffnen der Notenansicht begin
 ### Version 1.22 – Copyright und Nutzungsbedingungen
 
 Die Startseite enthält einen Copyright-Hinweis und einen direkt öffnenden Dialog mit den Nutzungsbedingungen. Der identische Text steht in LICENSE.txt; die Drittanbieter- und Quellenhinweise bleiben unverändert.
+
+
+### Version 1.23 – Untertitel und Titelzeile
+
+Neuer Untertitel auf der Startseite. Zeichenunterlängen in der Liedtitelzeile bleiben sichtbar, ohne die Metazeile nach unten zu verschieben.
+
+
+### Version 1.24 – Werkzeugleiste
+
+Größere, einheitliche Symbole für Zurück, Oktavverschiebung, Zoom und Vollbild; kräftigere Text- und Prozentanzeigen, optisch gruppierte Oktav- und Zoomtasten. Unveränderte Funktionen und möglichst unveränderter Platzbedarf.

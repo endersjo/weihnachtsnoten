@@ -55,28 +55,35 @@ select{display:block;width:100%;min-height:58px;background:#fcfcf8;color:#183c35
 .install{border:1px solid #cad4cc;background:transparent;color:var(--green);border-radius:8px;padding:7px 11px;font-weight:650}
 .score{height:100vh;height:100dvh;width:100%;display:flex;flex-direction:column;background:var(--paper);overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .toolbar{display:flex;align-items:center;gap:12px;flex-shrink:0;min-height:54px;padding:7px 12px;background:#f1f3eb;border-bottom:1px solid #e0e4da}
-.bar-button{display:grid;place-items:center;min-height:40px;min-width:43px;border:1px solid #d4dacf;background:white;border-radius:9px;color:var(--green);font-size:19px;font-weight:680;line-height:1}
+.bar-button{display:grid;place-items:center;min-height:40px;min-width:43px;padding:0 2px;border:1px solid #bdcbbf;background:white;border-radius:9px;color:var(--green);font-size:19px;font-weight:680;line-height:1}
+.tool-icon{display:block;width:24px;height:24px;flex-shrink:0;pointer-events:none}
+.oct-icon{display:inline-flex;align-items:center;justify-content:center;gap:1px;font-size:22px;font-weight:760;line-height:1}
+.oct-icon svg{display:block;width:13px;height:23px}
+#fullscreen .collapse-icon{display:none}
+#fullscreen[aria-pressed="true"] .expand-icon{display:none}
+#fullscreen[aria-pressed="true"] .collapse-icon{display:block}
+@media(hover:hover){.bar-button:hover:not(:disabled){background:#e8f0e8;border-color:#9bb2a0}.lyric-toggle[aria-pressed="true"]:hover{background:#1b4935;color:white}}
 .bar-button:active{background:#e2ebe2}
 .bar-button:disabled{opacity:.42;cursor:default}
-.back{padding:0 12px;display:flex;align-items:center;gap:6px;font-size:14px}
+.back{padding:0 6px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:14px}
 .score-name{min-width:0;flex:1}
-.score-name h2{color:#193931;font-size:clamp(17px,2.4vw,25px);line-height:1.05;letter-spacing:-.025em;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score-name h2{color:#193931;font-size:clamp(17px,2.4vw,25px);line-height:1.05;letter-spacing:-.025em;margin:0 0 -.24em;padding-bottom:.24em;position:relative;z-index:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .score-name p{color:#637069;font-size:12px;line-height:1.25;margin:4px 0 0}
 .score-key{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .score-key label{color:#51665a;font-size:12px;font-weight:700;white-space:nowrap}
 .score-key select{min-height:40px;width:auto;min-width:102px;padding:6px 8px;font-size:15px;background:#fff;border-radius:9px}
-.oct{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.oct{display:flex;align-items:center;gap:4px;flex-shrink:0;background:#e4ebe0;box-shadow:inset 0 0 0 1px #dce5d8;border-radius:10px}
 .oct button{font-size:14px;min-width:43px}
-.oct-number{font-size:12px;min-width:22px;color:#51665a;text-align:center;font-weight:650}
-.zoom{display:flex;align-items:center;gap:3px;flex-shrink:0;padding:0 3px;border-radius:10px}
+.oct-number{font-size:14px;min-width:22px;color:#365144;text-align:center;font-weight:720;font-variant-numeric:tabular-nums}
+.zoom{display:flex;align-items:center;gap:3px;flex-shrink:0;padding:0 3px;border-radius:10px;background:#e4ebe0;box-shadow:inset 0 0 0 1px #dce5d8}
 .zoom .bar-button{min-width:40px;font-size:21px}
-.zoom .zoom-value{min-width:48px;min-height:40px;border:0;border-radius:8px;background:transparent;color:#51665a;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;padding:0}
+.zoom .zoom-value{min-width:48px;min-height:40px;border:0;border-radius:8px;background:transparent;color:#183c35;font-size:14px;font-weight:760;font-variant-numeric:tabular-nums;padding:0}
 .zoom .zoom-value:active{background:#e2ebe2}
 @media(max-width:850px){.toolbar{flex-wrap:wrap}.score-name{flex:1 1 calc(100% - 115px)}.score-key{flex:1}.score-key select{max-width:180px}}
 @media(max-width:540px){.zoom{padding:0;gap:2px}.zoom .bar-button{min-width:34px}.zoom .zoom-value{min-width:42px;min-height:38px}.score-key label{display:none}.score-key select{min-width:80px}}
 @media(max-width:355px){.zoom .bar-button{min-width:31px}.zoom .zoom-value{min-width:39px}}
 #notation{flex:1;min-height:0;min-width:0;display:grid;place-items:center;overflow:hidden;scrollbar-gutter:stable;padding:5px 10px 9px;color:#141414}
-.lyric-toggle{font-size:14px;padding:0 12px;min-width:50px}
+.lyric-toggle{font-size:16px;font-weight:760;padding:0 7px;min-width:53px}
 .lyric-toggle[aria-pressed="true"]{background:#24503c;color:white;border-color:#24503c}
 #notation.with-lyrics{display:block;overflow:auto;overscroll-behavior:contain}
 #notation.with-lyrics svg{width:calc(100% * var(--score-zoom,1));height:auto;transform:none;margin:0 auto}
@@ -129,7 +136,7 @@ select{display:block;width:100%;min-height:58px;background:#fcfcf8;color:#183c35
 @media(max-width:950px){.festive-ornaments{transform:scale(.77);transform-origin:top right;opacity:.68}}
 @media(max-width:540px){.home::after{inset:6px;border-radius:17px}.festive-ornaments{transform:scale(.45);right:12px;opacity:.43}.home h1{letter-spacing:-.045em}}
 @media(orientation:landscape) and (max-height:650px){.home::after{inset:6px;border-radius:13px}.festive-ornaments{transform:scale(.57);right:15px;opacity:.55}}
-@media(max-width:700px){.toolbar{gap:7px}.score-key label{font-size:11px}.score-key select{min-width:92px;font-size:14px}.back{padding:0 7px}.back .backword{display:none}.bar-button{min-width:39px;min-height:39px}.oct button{min-width:39px}}
+@media(max-width:700px){.toolbar{gap:7px}.score-key label{font-size:11px}.score-key select{min-width:92px;font-size:14px}.back{padding:0 6px}.back .backword{display:none}.bar-button{min-width:39px;min-height:39px}.oct button{min-width:39px}}
 @media(max-width:540px){.home{padding:20px 14px}.grid{grid-template-columns:1fr 1fr;gap:0 12px}.grid>.field:last-child{grid-column:1/-1}.panel{padding:19px 16px}.field{margin-bottom:17px}.choice span{font-size:14px}.toolbar{gap:6px;padding:5px 6px;flex-wrap:wrap}.score-name{flex:1 1 calc(100% - 50px)}.score-key{flex:1}.score-key select{flex:1;min-height:38px}.bar-button{min-width:38px;min-height:38px}.oct button{min-width:38px}.oct-number{display:none}.score-name p{font-size:11px}#notation{padding:3px}}
 @media(orientation:landscape) and (max-height:650px){.home{padding:12px 20px;align-items:flex-start}.home-inner{max-width:920px}header.start{margin:0 0 10px}.logo{width:40px;height:40px;font-size:26px;border-radius:10px}.sub{display:none}h1{font-size:29px}.panel{padding:15px 20px;border-radius:15px}.field{margin-bottom:12px}.grid{grid-template-columns:1.1fr 1fr 1fr;gap:0 13px}.grid>.field:last-child{grid-column:auto}.label,label.label{margin-bottom:5px}select{min-height:50px}.choice span{min-height:40px}.summary{margin-bottom:8px}.primary{min-height:46px;padding:10px;font-size:17px}.foot{margin:8px 3px}}
 @media print{.home,.toolbar{display:none!important}.score{height:auto;overflow:visible}.score[hidden]{display:none!important}#notation{height:calc(95vw * .7);padding:0;overflow:visible}}
@@ -178,21 +185,21 @@ select{display:block;width:100%;min-height:58px;background:#fcfcf8;color:#183c35
 </dialog>
 <main id="score" class="score" hidden>
  <div class="toolbar">
-  <button class="bar-button back" id="back" type="button" aria-label="Zurück zur Auswahl">← <span class="backword">Auswahl</span></button>
+  <button class="bar-button back" id="back" type="button" aria-label="Zurück zur Auswahl"><svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 12H4.5 M11 5.5 4.5 12l6.5 6.5"/></svg><span class="backword">Auswahl</span></button>
   <div class="score-name"><h2 id="scoretitle"></h2><p id="scoremeta"></p></div>
   <div class="score-key"><label for="live-key">Klingend</label><select id="live-key" aria-label="Klingende Tonart ändern"></select></div>
   <div class="oct" role="group" aria-label="Oktavlage">
-   <button class="bar-button" id="lower" type="button" title="Eine Oktave tiefer" aria-label="Eine Oktave tiefer">8↓</button>
+   <button class="bar-button" id="lower" type="button" title="Eine Oktave tiefer" aria-label="Eine Oktave tiefer"><span class="oct-icon" aria-hidden="true"><span>8</span><svg viewBox="0 0 14 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 3v18 M2 16l5 5 5-5"/></svg></span></button>
    <span class="oct-number" id="octtext">0</span>
-   <button class="bar-button" id="raise" type="button" title="Eine Oktave höher" aria-label="Eine Oktave höher">8↑</button>
+   <button class="bar-button" id="raise" type="button" title="Eine Oktave höher" aria-label="Eine Oktave höher"><span class="oct-icon" aria-hidden="true"><span>8</span><svg viewBox="0 0 14 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 21V3 M2 8l5-5 5 5"/></svg></span></button>
   </div>
   <button class="bar-button lyric-toggle" id="toggle-lyrics" type="button" aria-pressed="false" title="Liedtext ein- oder ausblenden">Text</button>
   <div class="zoom" role="group" aria-label="Notengröße">
-   <button class="bar-button" id="zoom-out" type="button" title="Notengröße verkleinern" aria-label="Notengröße verkleinern">−</button>
+   <button class="bar-button" id="zoom-out" type="button" title="Notengröße verkleinern" aria-label="Notengröße verkleinern"><svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.1" cy="10.1" r="6.8"/><path d="m15.1 15.1 5.6 5.6M6.9 10.1h6.4"/></svg></button>
    <button class="zoom-value" id="zoom-reset" type="button" title="Auf 100 % zurücksetzen" aria-label="Notengröße auf 100 Prozent zurücksetzen">100%</button>
-   <button class="bar-button" id="zoom-in" type="button" title="Notengröße vergrößern" aria-label="Notengröße vergrößern">+</button>
+   <button class="bar-button" id="zoom-in" type="button" title="Notengröße vergrößern" aria-label="Notengröße vergrößern"><svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.1" cy="10.1" r="6.8"/><path d="m15.1 15.1 5.6 5.6M6.9 10.1h6.4 M10.1 6.9v6.4"/></svg></button>
   </div>
-  <button class="bar-button" id="fullscreen" type="button" title="Vollbild" aria-label="Vollbild umschalten">⛶</button>
+  <button class="bar-button" id="fullscreen" type="button" title="Vollbild einschalten" aria-label="Vollbild umschalten" aria-pressed="false"><svg class="tool-icon expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4H4v5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"/></svg><svg class="tool-icon collapse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9h5V4 M20 9h-5V4 M15 20v-5h5 M9 20v-5H4"/></svg></button>
  </div>
  <div id="notation" aria-live="polite"></div>
 </main>
@@ -888,7 +895,13 @@ if(typeof document!=="undefined"){
  $("lower").addEventListener("click",()=>changeOct(-1));$("raise").addEventListener("click",()=>changeOct(1));
  if("ResizeObserver" in window)new ResizeObserver(render).observe(notation);
  window.addEventListener("resize",render);
- document.addEventListener("fullscreenchange",render);document.addEventListener("webkitfullscreenchange",render);
+ function updateFullscreenButton(){
+  const active=!!(document.fullscreenElement||document.webkitFullscreenElement);
+  $("fullscreen").setAttribute("aria-pressed",String(active));
+  $("fullscreen").title=active?"Vollbild verlassen":"Vollbild einschalten";
+  render();
+ }
+ document.addEventListener("fullscreenchange",updateFullscreenButton);document.addEventListener("webkitfullscreenchange",updateFullscreenButton);
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&shown)keepAwake();});
  if(!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen))$("fullscreen").hidden=true;
  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvent=e;$("install").hidden=false;});
