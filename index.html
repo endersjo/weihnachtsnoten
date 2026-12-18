@@ -25,6 +25,7 @@ header.start{margin:0 0 25px;display:flex;align-items:center;gap:14px}
 .logo{width:53px;height:53px;display:grid;place-items:center;background:var(--green);border-radius:15px;flex-shrink:0;color:#e5c27b;font-family:Georgia,serif;font-size:33px}
 h1{font-size:clamp(29px,4.4vw,47px);font-weight:730;letter-spacing:-.04em;margin:0;color:var(--green);line-height:1.04}
 .sub{color:var(--muted);font-size:15px;margin-top:8px;line-height:1.35}
+@media(orientation:landscape){.start-copy{display:flex;align-items:center;gap:clamp(16px,3vw,28px);flex:1;min-width:0}.start-copy h1{flex-shrink:0}.start-copy .sub{margin-top:0;font-size:clamp(12px,1.8vw,15px);line-height:1.3;min-width:0}.start-copy .sub-line{display:block}}
 .panel{background:#fff;border:1px solid #e4e6df;border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 7px 28px #193b3510}
 .field{margin-bottom:20px;min-width:0}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 19px}
@@ -138,7 +139,7 @@ select{display:block;width:100%;min-height:58px;background:#fcfcf8;color:#183c35
 @media(orientation:landscape) and (max-height:650px){.home::after{inset:6px;border-radius:13px}.festive-ornaments{transform:scale(.57);right:15px;opacity:.55}}
 @media(max-width:700px){.toolbar{gap:7px}.score-key label{font-size:11px}.score-key select{min-width:92px;font-size:14px}.back{padding:0 6px}.back .backword{display:none}.bar-button{min-width:39px;min-height:39px}.oct button{min-width:39px}}
 @media(max-width:540px){.home{padding:20px 14px}.grid{grid-template-columns:1fr 1fr;gap:0 12px}.grid>.field:last-child{grid-column:1/-1}.panel{padding:19px 16px}.field{margin-bottom:17px}.choice span{font-size:14px}.toolbar{gap:6px;padding:5px 6px;flex-wrap:wrap}.score-name{flex:1 1 calc(100% - 50px)}.score-key{flex:1}.score-key select{flex:1;min-height:38px}.bar-button{min-width:38px;min-height:38px}.oct button{min-width:38px}.oct-number{display:none}.score-name p{font-size:11px}#notation{padding:3px}}
-@media(orientation:landscape) and (max-height:650px){.home{padding:12px 20px;align-items:flex-start}.home-inner{max-width:920px}header.start{margin:0 0 10px}.logo{width:40px;height:40px;font-size:26px;border-radius:10px}.sub{display:none}h1{font-size:29px}.panel{padding:15px 20px;border-radius:15px}.field{margin-bottom:12px}.grid{grid-template-columns:1.1fr 1fr 1fr;gap:0 13px}.grid>.field:last-child{grid-column:auto}.label,label.label{margin-bottom:5px}select{min-height:50px}.choice span{min-height:40px}.summary{margin-bottom:8px}.primary{min-height:46px;padding:10px;font-size:17px}.foot{margin:8px 3px}}
+@media(orientation:landscape) and (max-height:650px){.home{padding:12px 20px;align-items:flex-start}.home-inner{max-width:920px}header.start{margin:0 0 10px}.logo{width:40px;height:40px;font-size:26px;border-radius:10px}h1{font-size:clamp(22px,4.4vw,29px)}.panel{padding:15px 20px;border-radius:15px}.field{margin-bottom:12px}.grid{grid-template-columns:1.1fr 1fr 1fr;gap:0 13px}.grid>.field:last-child{grid-column:auto}.label,label.label{margin-bottom:5px}select{min-height:50px}.choice span{min-height:40px}.summary{margin-bottom:8px}.primary{min-height:46px;padding:10px;font-size:17px}.foot{margin:8px 3px}}
 @media print{.home,.toolbar{display:none!important}.score{height:auto;overflow:visible}.score[hidden]{display:none!important}#notation{height:calc(95vw * .7);padding:0;overflow:visible}}
 </style>
 </head>
@@ -148,7 +149,7 @@ select{display:block;width:100%;min-height:58px;background:#fcfcf8;color:#183c35
  <div class="home-inner">
   <header class="start">
    <div class="logo" aria-hidden="true">♫</div>
-   <div><h1>Weihnachtsnoten</h1><div class="sub">Lied, Tonart und Transposition wählen – und losspielen!</div></div>
+   <div class="start-copy"><h1>Weihnachtsnoten</h1><div class="sub"><span class="sub-line">Lied, Tonart und Transposition</span> <span class="sub-line">wählen – und losspielen!</span></div></div>
   </header>
   <form id="form" class="panel">
    <div class="field"><label class="label" for="song">Weihnachtslied</label><select id="song"></select></div>

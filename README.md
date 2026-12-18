@@ -1,4 +1,4 @@
-# Weihnachtsnoten – Testversion 1.24
+# Weihnachtsnoten – Testversion 1.25
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -137,3 +137,8 @@ Neuer Untertitel auf der Startseite. Zeichenunterlängen in der Liedtitelzeile b
 ### Version 1.24 – Werkzeugleiste
 
 Größere, einheitliche Symbole für Zurück, Oktavverschiebung, Zoom und Vollbild; kräftigere Text- und Prozentanzeigen, optisch gruppierte Oktav- und Zoomtasten. Unveränderte Funktionen und möglichst unveränderter Platzbedarf.
+
+
+### Version 1.25 – Untertitel im Querformat
+
+Der Untertitel steht im Querformat kompakt neben der Überschrift, im Hochformat unverändert darunter.
