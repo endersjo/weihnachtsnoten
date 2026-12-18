@@ -185,3 +185,9 @@ Die neuen Notendaten sind einstimmig neu gesetzt; keine fremden Notenbilder, Ton
 
 Nach §§ [64](https://www.gesetze-im-internet.de/urhg/__64.html), [69](https://www.gesetze-im-internet.de/urhg/__69.html) UrhG sind die genannten historischen Werke nach den dokumentierten Entstehungs- und Lebensdaten in Deutschland gemeinfrei. Die verwendeten historischen Drucke wurden vor 1927 veröffentlicht. Moderne Bearbeitungen, Übersetzungen und spätere Textneufassungen sind nicht Teil dieses Releases. Die Dokumentation ist keine verbindliche Rechtsberatung und keine weltweite Freigabegarantie.
 
+
+
+### Version 1.19 – Adeste fideles
+
+- „Herbei, o ihr Gläubigen“ und „O Come, All Ye Faithful“: Melodie, Taktwerte und Textunterlegung an der gängigen historischen Choralmelodie ausgerichtet. Atemzeichen nun an den Phrasenenden, nicht innerhalb von Wörtern oder Melismen.
+- Vergleich: [Liederprojekt: Herbei, o ihr Gläubigen (Notenbild)](https://www.liederprojekt.org/medien/Notenbilder_2019/PNG_8c_1200px/31678.png). Eigenständiger Notensatz der historischen Melodie, keine Übernahme des modernen Notenbildes oder der Begleitung. Atemzeichen sind redaktionelle Vorschläge für Bläser.

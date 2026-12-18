@@ -1,4 +1,4 @@
-# Weihnachtsnoten – Testversion 1.18
+# Weihnachtsnoten – Testversion 1.20
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -102,3 +102,14 @@ We Wish You a Merry Christmas: Korrektur der letzten Melodiewendung nach mehrere
 ### Version 1.18
 
 Zehn neue Titel (insgesamt 78). Historische Texte und Melodien, eigene Spielatemzeichen und Melismen. Bei The Twelve Days of Christmas ist die vollständige zwölfte Strophe unterlegt, darunter die Strophen 1–11; bei Es ist für uns eine Zeit angekommen die Dreikönigsfassung aus Gassmann 1906 ohne jüngere geschützte Wintertexte. Die bisherigen 68 Titel bleiben unverändert.
+
+
+### Version 1.19 – Adeste fideles
+
+- „Herbei, o ihr Gläubigen“ und „O Come, All Ye Faithful“: Melodie, Taktwerte und Textunterlegung an der gängigen historischen Choralmelodie ausgerichtet. Atemzeichen nun an den Phrasenenden, nicht innerhalb von Wörtern oder Melismen.
+- Vergleich: [Liederprojekt: Herbei, o ihr Gläubigen (Notenbild)](https://www.liederprojekt.org/medien/Notenbilder_2019/PNG_8c_1200px/31678.png). Eigenständiger Notensatz der historischen Melodie, keine Übernahme des modernen Notenbildes oder der Begleitung. Atemzeichen sind redaktionelle Vorschläge für Bläser.
+
+
+### Version 1.20 – Einheitliche Liedtextgröße
+
+Alle gesungenen Silben eines Liedes verwenden eine gemeinsame, an den engsten Notenabstand angepasste Schriftgröße (maximal 16 SVG-Einheiten). Die tatsächliche Schriftbreite wird gemessen; die Notenzeilen bleiben beim Ein- und Ausblenden des Textes gleich. Silben werden nicht horizontal gestaucht.
