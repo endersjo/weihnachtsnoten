@@ -1,4 +1,4 @@
-# Weihnachtsnoten – Testversion 1.30
+# Weihnachtsnoten – Testversion 1.31
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -34,7 +34,7 @@ Beim ersten Online-Start wird über einen Service Worker das gesamte Programm in
 
 - 78 alphabetisch sortierte Liedtitel aus 63 traditionellen Melodiefamilien. Alternativtitel nutzen die jeweils zugehörige Melodie, bei In dulci jubilo auch eine sprachspezifische historische Fassung.
 - 15 klingende Tonarten einschließlich enharmonischer Varianten für das jeweilige Tongeschlecht (Dur/Moll) bzw. den dorischen Modus mit korrekten Vorzeichnungen.
-- In der Notenansicht kann die Notengröße mit − und + zwischen 50 % und 100 % des automatisch eingepassten Notenblatts verändert werden. Ein Klick auf die Prozentanzeige setzt auf 100 % zurück. Die Zoomstufe wird gespeichert. Ohne Liedtext wird die komplette Melodie eingepasst; mit Liedtext kann gescrollt werden. Die Oktavlage ändert sich nicht.
+- In der Notenansicht kann die Notengröße mit − und + zwischen 50 % und 150 % des automatisch eingepassten Notenblatts verändert werden. Ein Klick auf die Prozentanzeige setzt auf 100 % zurück. Die Zoomstufe wird gespeichert. Bis 100 % wird die komplette Melodie ohne Liedtext eingepasst; oberhalb von 100 % und mit Liedtext kann bei Bedarf gescrollt werden. Sehr breite Einzeltakte begrenzen die Vergrößerung, damit sie am Stück auf die verfügbare Breite passen. Die Oktavlage ändert sich nicht.
 - Die klingende Tonart kann auch direkt im Dropdown in der Notenansicht geändert werden. Instrument, Schlüssel und Oktavlage bleiben erhalten.
 - Die Transposition kann für alle 15 Tonbezeichnungen einschließlich enharmonischer Varianten ausgewählt werden. Die Auswahl gibt den klingenden Ton für ein notiertes C an. Die klingende Tonart bleibt beim Wechsel der Transposition unverändert.
 - Beispiele: F notiert eine reine Quinte höher (moderne Hornnotation, auch im Bassschlüssel), C notiert klingend, B notiert einen Ganzton höher. Die Standardoktave liegt bei Cis/Des und D oberhalb, bei Es bis H (bzw. Ces) unterhalb des klingenden C; für anders oktavierende Instrumente kann die Oktavlage geändert werden.
@@ -167,3 +167,8 @@ Die Zoomstufen von 50 bis 100 Prozent beziehen sich auf die automatisch eingepas
 ### Version 1.30 – Optimale Liedtextgröße
 
 Die einheitliche Schriftgröße der unterlegten Silben wird bei jeder Zoomstufe anhand ihrer tatsächlich gemessenen Breite maximiert. Freier Platz in den Notensystemen wird für den Text genutzt, ohne Taktumbrüche zu ändern. Die vertikalen Abstände richten sich nach der gewählten Schriftgröße.
+
+
+### Version 1.31 – Zoom bis 150 % und Moll-Tonarten
+
+Die Notengröße lässt sich bis 150 Prozent in 10-Prozent-Schritten vergrößern. Die Takte werden neu verteilt; zusätzliche Notenzeilen sind vertikal scrollbar. Der Liedtext wird wie bisher optimal eingepasst. Moll-Tonarten werden überall mit kleingeschriebenem Grundton angezeigt (a-Moll, fis-Moll usw.).
