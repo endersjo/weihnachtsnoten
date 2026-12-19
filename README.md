@@ -197,3 +197,7 @@ Die manuelle Oktavverschiebung wird für jedes Lied getrennt im lokalen Browsers
 Korrektur V.2.0: Jingle Bells in der vertrauten Fassung mit vollständiger Strophe und zweimaligem Refrain; 32 Takte im 2/4-Takt, beide Schlusswendungen, korrigierte Texte und Atemzeichen. Quellen siehe QUELLEN_UND_RECHTE.md.
 
 Korrektur V.2.0: Lasst uns froh und munter sein, Takt 6 (Refrainmelodie „tralalalala“) in üblicher Fassung.
+
+V.2.0: Takt 6 von Lasst uns froh und munter sein auf Wunsch des Autors in C-Dur G–A–G–A–G, vier Achtel und eine Halbe.
+
+V.2.0: Jingle Bells, Takt 13 auf Wunsch des Autors in C-Dur A–f–e–d, vier Achtel.

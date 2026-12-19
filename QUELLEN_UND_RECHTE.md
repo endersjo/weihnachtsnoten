@@ -206,3 +206,7 @@ Strophe und beide Refrainenden anhand der oben verlinkten traditionellen Fassung
 ### V.2.0: Lasst uns froh und munter sein – Takt 6
 
 Die bekannte Melodie bei „tralalalala“ lautet in C-Dur G–E–F–E–D (vier Achtel und eine Halbe in der gewählten 4/4-Fassung). Abgleich: [Kinder wollen singen](https://www.kinder-wollen-singen.de/song/pdf/lasst-uns-froh-und-munter-sein-de.pdf), [Ebersberger Liedersammlung](https://wiki.jurtenland.eu/images/2/2c/Lasst_uns_froh_und_munter_sein.pdf), [Pfarrgemeinschaft Dank, Notensatz als Public Domain freigegeben](https://pg-dank.de/images/downloads/Lasst_uns_froh_und_munter_sein_D.pdf). Bei einigen Fassungen wird der letzte Ton als Viertel mit Viertelpause notiert; die Halbe wurde im bestehenden Notensatz beibehalten.
+
+Auf ausdrücklichen Wunsch des App-Autors verwendet V.2.0 nun stattdessen G–A–G–A–G in C-Dur (vier Achtel und eine Halbe); die oben dokumentierte Vergleichsfassung wird an dieser Stelle bewusst abgewandelt.
+
+V.2.0: Auf ausdrücklichen Wunsch des App-Autors wird Jingle Bells, Takt 13, in C-Dur mit A–f–e–d (vier Achtel, A unterhalb des Grundtons) gesetzt; die vorhandene Textunterlegung und alle übrigen Takte bleiben unverändert.
