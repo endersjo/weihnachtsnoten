@@ -210,3 +210,21 @@ Die bekannte Melodie bei „tralalalala“ lautet in C-Dur G–E–F–E–D (vi
 Auf ausdrücklichen Wunsch des App-Autors verwendet V.2.0 nun stattdessen G–A–G–A–G in C-Dur (vier Achtel und eine Halbe); die oben dokumentierte Vergleichsfassung wird an dieser Stelle bewusst abgewandelt.
 
 V.2.0: Auf ausdrücklichen Wunsch des App-Autors wird Jingle Bells, Takt 13, in C-Dur mit A–f–e–d (vier Achtel, A unterhalb des Grundtons) gesetzt; die vorhandene Textunterlegung und alle übrigen Takte bleiben unverändert.
+
+
+## V.3.0 – Akkorde für alle 78 Weihnachtslieder (Dezember 2026)
+
+C7-Button in der Notenansicht: Akkordsymbole ein- und ausblenden. Die Akkorde sind immer klingend, unabhängig von Transposition, Schlüssel und Oktavlage. Bei Moll- und dorischen Liedern werden die jeweiligen Skalen berücksichtigt. Deutscher Notenname H und B; dim = verminderter Dreiklang. Im Tempo-Menü lässt sich die synthetische, leise klavierartige Begleitung unabhängig von der Anzeige einschalten. Die fünf freigegebenen Pilot-Harmonisierungen bleiben unverändert. Identische Melodien haben identische Akkorde. Alle übrigen Sätze sind eigenständige traditionelle, möglichst gut spielbare Begleitharmonien: takt- und notengenau mit harmonischer Prüfung der Melodietöne und individuellen Kadenzen. Harmonische Varianten sind möglich; kein Anspruch auf Wiedergabe eines bestimmten historischen oder modernen Satzes. Es wurden keine fremden Notengrafiken, Begleitstimmen oder Musikaufnahmen übernommen. Melodie, Atemzeichen, Liedtext und übrige Funktionen der V.2.0 bleiben unverändert.
+
+Vergleichsmaterial: 
+- Singen im Advent (https://www.kinder-wollen-singen.de/sites/default/files/cc-weihnachtslieder.pdf; historische Melodien und CC0-Harmonisierungen).
+- David Stone, Christmas Carol Song Sheets (https://www.chem.utoronto.ca/dstone/Carols/; als Vergleich, keine Übernahme seiner Blätter).
+- Jürg Hochweber, 45 Weihnachtslieder mit Gitarrenakkorden (https://www.hochweber.ch/christmas/Weihnacht-Akkorde-gitarrenmelodie.pdf; als Vergleich, keine Übernahme seines Satzes).
+- Hymnary, Greensleeves (https://hymnary.org/tune/greensleeves; historische Melodie).
+- O Holy Night, historische Ballade von Adolphe Adam, Vergleich traditioneller Harmonieverläufe (https://guitarscribble.com/chord-sheets/o-holy-night).
+- I Heard the Bells on Christmas Day, Waltham von J. B. Calkin (https://www.smallchurchmusic.com/2016/Score/IHeardTheBells-Waltham-Chords.pdf; Vergleich der historischen Harmoniefunktionen).
+- Evangelische Choraltradition: O Heiland, reiß die Himmel auf und Es kommt ein Schiff, geladen (https://www.zentrum-verkuendigung.de/fileadmin/zentrum-verkuendigung/Downloaddatenbank/TEXTE_und_T%C3%96NE/T%C3%96NE-Reihe/T%C3%96NE_5_Kirchenlieder_im_Bass-Schl%C3%BCssel_Advent_und_Weihnachten.pdf; Melodievergleich).
+
+Die Akkorddaten können in index.html unter const HARMONIES je Lied-ID bearbeitet werden. Pro Takt enthalten die Einträge [Notenereignisindex (ab 0), diatonische Stufe (0 bis 6), Akkordqualität, optionale chromatische Alteration in Halbtönen]. Akkorddarstellung und Wiedergabe greifen auf dieselben Daten zu.
+
+Versionsregel von Jörg Enders: Nach V.3.0 bei jeder Änderung V.3.1, V.3.2 usw.; erst auf ausdrücklichen Wunsch zu V.4.0 wechseln. Bei jeder Änderung auch den Service-Worker-Cache-Namen aktualisieren.

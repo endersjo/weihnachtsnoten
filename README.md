@@ -201,3 +201,24 @@ Korrektur V.2.0: Lasst uns froh und munter sein, Takt 6 (Refrainmelodie „trala
 V.2.0: Takt 6 von Lasst uns froh und munter sein auf Wunsch des Autors in C-Dur G–A–G–A–G, vier Achtel und eine Halbe.
 
 V.2.0: Jingle Bells, Takt 13 auf Wunsch des Autors in C-Dur A–f–e–d, vier Achtel.
+
+
+## V.3.0 – Akkorde für alle 78 Weihnachtslieder (Dezember 2026)
+
+C7-Button in der Notenansicht: Akkordsymbole ein- und ausblenden. Die Akkorde sind immer klingend, unabhängig von Transposition, Schlüssel und Oktavlage. Bei Moll- und dorischen Liedern werden die jeweiligen Skalen berücksichtigt. Deutscher Notenname H und B; dim = verminderter Dreiklang. Im Tempo-Menü lässt sich die synthetische, leise klavierartige Begleitung unabhängig von der Anzeige einschalten. Die fünf freigegebenen Pilot-Harmonisierungen bleiben unverändert. Identische Melodien haben identische Akkorde. Alle übrigen Sätze sind eigenständige traditionelle, möglichst gut spielbare Begleitharmonien: takt- und notengenau mit harmonischer Prüfung der Melodietöne und individuellen Kadenzen. Harmonische Varianten sind möglich; kein Anspruch auf Wiedergabe eines bestimmten historischen oder modernen Satzes. Es wurden keine fremden Notengrafiken, Begleitstimmen oder Musikaufnahmen übernommen. Melodie, Atemzeichen, Liedtext und übrige Funktionen der V.2.0 bleiben unverändert.
+
+Vergleichsmaterial: 
+- Singen im Advent (https://www.kinder-wollen-singen.de/sites/default/files/cc-weihnachtslieder.pdf; historische Melodien und CC0-Harmonisierungen).
+- David Stone, Christmas Carol Song Sheets (https://www.chem.utoronto.ca/dstone/Carols/; als Vergleich, keine Übernahme seiner Blätter).
+- Jürg Hochweber, 45 Weihnachtslieder mit Gitarrenakkorden (https://www.hochweber.ch/christmas/Weihnacht-Akkorde-gitarrenmelodie.pdf; als Vergleich, keine Übernahme seines Satzes).
+- Hymnary, Greensleeves (https://hymnary.org/tune/greensleeves; historische Melodie).
+- O Holy Night, historische Ballade von Adolphe Adam, Vergleich traditioneller Harmonieverläufe (https://guitarscribble.com/chord-sheets/o-holy-night).
+- I Heard the Bells on Christmas Day, Waltham von J. B. Calkin (https://www.smallchurchmusic.com/2016/Score/IHeardTheBells-Waltham-Chords.pdf; Vergleich der historischen Harmoniefunktionen).
+- Evangelische Choraltradition: O Heiland, reiß die Himmel auf und Es kommt ein Schiff, geladen (https://www.zentrum-verkuendigung.de/fileadmin/zentrum-verkuendigung/Downloaddatenbank/TEXTE_und_T%C3%96NE/T%C3%96NE-Reihe/T%C3%96NE_5_Kirchenlieder_im_Bass-Schl%C3%BCssel_Advent_und_Weihnachten.pdf; Melodievergleich).
+
+Die Akkorddaten können in index.html unter const HARMONIES je Lied-ID bearbeitet werden. Pro Takt enthalten die Einträge [Notenereignisindex (ab 0), diatonische Stufe (0 bis 6), Akkordqualität, optionale chromatische Alteration in Halbtönen]. Akkorddarstellung und Wiedergabe greifen auf dieselben Daten zu.
+
+Versionsregel von Jörg Enders: Nach V.3.0 bei jeder Änderung V.3.1, V.3.2 usw.; erst auf ausdrücklichen Wunsch zu V.4.0 wechseln. Bei jeder Änderung auch den Service-Worker-Cache-Namen aktualisieren.
+
+## V.3.1 – Versionsanzeige und Aktualisierung
+Die Versionsnummer entspricht der tatsächlich geladenen HTML-Fassung. Build-Aufgabe: Versionsnummer im HTML-Metafeld, sichtbaren statischen Label, VERSION.txt und Service-Worker-Cache gemeinsam aus derselben Release-Konstante erzeugen. Bei jeder Online-Navigation wird die HTTP-Cache-Kopie umgangen; der Service Worker prüft auf Aktualisierungen, auch wenn die App erneut sichtbar wird. Eine neue aktive Version wird auf der Startseite automatisch geladen; beim Spielen erst beim Zurückgehen zur Startseite. Offline bleibt die bereits installierte Fassung verfügbar. Bei einer älteren Installation gegebenenfalls einmal manuell neu laden.
