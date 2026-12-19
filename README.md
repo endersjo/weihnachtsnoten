@@ -192,3 +192,8 @@ Die manuelle Oktavverschiebung wird für jedes Lied getrennt im lokalen Browsers
 - Bordeauxrot-goldene Markierung der aktuellen Note oder Pause, synchron zur Audio-Uhr; Haltebögen werden als zusammenhängender Ton gespielt.
 - Automatisches Mitscrollen zum aktuellen Notensystem bei vergrößerter oder längerer Ansicht.
 - Die 78 Liedfassungen, Notenschlüssel, Transpositionen, bisherigen Notensatzfunktionen und Nutzungsrechte bleiben erhalten.
+
+
+Korrektur V.2.0: Jingle Bells in der vertrauten Fassung mit vollständiger Strophe und zweimaligem Refrain; 32 Takte im 2/4-Takt, beide Schlusswendungen, korrigierte Texte und Atemzeichen. Quellen siehe QUELLEN_UND_RECHTE.md.
+
+Korrektur V.2.0: Lasst uns froh und munter sein, Takt 6 (Refrainmelodie „tralalalala“) in üblicher Fassung.

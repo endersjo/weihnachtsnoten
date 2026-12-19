@@ -16,7 +16,7 @@ Stand: 17.12.2026. Diese Dokumentation gilt für die 52 Melodiefamilien (67 Tite
 | Deck the Halls | Traditionelle walisische Melodie Nos Galan; historischer Druck u. a. 1884, englischer Text Thomas Oliphant († 1873) | [Historischer Nachweis und CC0-Notensatz](https://www.kinder-wollen-singen.de/lieder/deck-the-halls/) |
 | Herbei, o ihr Gläubigen / O Come, All Ye Faithful | Adeste fideles; John Francis Wade († 1786), frühe Fassung 1743; historische Drucke des 19. Jahrhunderts; deutsche Übertragung Friedrich Heinrich Ranke († 1876) | [Historischer Nachweis und CC0-Notensatz](https://www.kinder-wollen-singen.de/lieder/adeste-fideles-herbei-o-ihr-glaeubigen/) |
 | Ihr Kinderlein, kommet / O Come, Little Children | Johann Abraham Peter Schulz († 1800), Melodie 1794; Text Christoph von Schmid († 1854) | [Historischer Nachweis und CC0-Notensatz](https://www.kinder-wollen-singen.de/lieder/ihr-kinderlein-kommet/) |
-| Jingle Bells | James Lord Pierpont († 1893), The One Horse Open Sleigh 1857. Die weithin bekannte Refrainmelodie unterscheidet sich vom Originalrefrain, ist aber u. a. im The Blue Book of Favorite Songs (Chicago 1928, S. 120) historisch dokumentiert. | [Historischer Nachweis und CC0-Notensatz](https://www.kinder-wollen-singen.de/lieder/jingle-bells/); [Nachweis des 1928er Drucks und der Fassungen](https://piano323.com/en/songs/jingle-bells) |
+| Jingle Bells | James Lord Pierpont († 1893), The One Horse Open Sleigh 1857. Die heute vertraute Strophen- und Refrainmelodie ist u. a. im historischen Liederbuch Songs of Service (1918), Nr. 139, dokumentiert. Eigener Notensatz, keine fremden Begleitstimmen oder Notengrafiken. | [Songs of Service, 1918, S. 227](https://www.hymnary.org/hymn/SoS1918/page/227); [Gemeinfreie Lieder (2/4, G-Dur)](https://www.gemeinfreie-lieder.de/lieder/j/jingle-bells/); [Mobile Hymns (Public Domain)](https://mobilehymns.org/PDF/Jingle_Bells.pdf); [Vergleich der verbreiteten ABC-Melodie](https://www.folktunefinder.com/tunes/167943) |
 | Kling, Glöckchen, klingelingeling | Überlieferte Melodie, historischer Druck 1873, Text Karl Enslin († 1875) | [Historischer Nachweis und CC0-Notensatz](https://www.kinder-wollen-singen.de/lieder/kling-gloeckchen-klingelingeling/) |
 | Leise rieselt der Schnee | Eduard Ebel († 1905), Melodie historischer Druck 1909 in Der Türmer (Melodieautor nicht zweifelsfrei nachgewiesen) | [Historischer Nachweis und CC0-Notensatz](https://www.kinder-wollen-singen.de/lieder/leise-rieselt-der-schnee/) |
 | Morgen kommt der Weihnachtsmann | Alte französische Volksmelodie Ah! vous dirai-je, maman aus dem 18. Jahrhundert; deutsche Weihnachtsliedfassung historisch gedruckt; Text Hoffmann von Fallersleben († 1874) | [Historischer Nachweis und CC0-Notensatz](https://www.kinder-wollen-singen.de/lieder/morgen-kommt-der-weihnachtsmann/) |
@@ -196,3 +196,13 @@ Nach §§ [64](https://www.gesetze-im-internet.de/urhg/__64.html), [69](https://
 ## Waldhornaufnahmen (V.2.0)
 
 Die sechs eingebetteten Waldhorn-Einzeltonaufnahmen stammen aus Versilian Studios Chamber Orchestra 2 Community Edition (aufbereitet im Winds Studio French Horn Sample-Pack v1 von AEmotionStudio). Sie stehen unter CC0 1.0 und sind von den Einschränkungen der Nutzungsbedingungen der App ausgenommen. Siehe WALDHORN-SAMPLES-CC0.txt. Weitere Quellen-, Datei- und Lizenznachweise: [WALDHORN-SAMPLES-CC0.txt](WALDHORN-SAMPLES-CC0.txt). Die eingefügten Einzeltöne werden erst zur Laufzeit zu den gemeinfreien Melodien zusammengesetzt.
+
+
+### V.2.0: Melodieabgleich Jingle Bells
+
+Strophe und beide Refrainenden anhand der oben verlinkten traditionellen Fassungen abgeglichen. Eigener 2/4-Notensatz (32 volle Takte), korrigierte Tonfolgen und Textunterlegung, punktierte Rhythmen und Phrasenatemzeichen; kein vorzeitiges Atemzeichen innerhalb eines Wortes. Bei kleinen rhythmischen Varianten wurde eine gebräuchliche singbare Fassung gewählt.
+
+
+### V.2.0: Lasst uns froh und munter sein – Takt 6
+
+Die bekannte Melodie bei „tralalalala“ lautet in C-Dur G–E–F–E–D (vier Achtel und eine Halbe in der gewählten 4/4-Fassung). Abgleich: [Kinder wollen singen](https://www.kinder-wollen-singen.de/song/pdf/lasst-uns-froh-und-munter-sein-de.pdf), [Ebersberger Liedersammlung](https://wiki.jurtenland.eu/images/2/2c/Lasst_uns_froh_und_munter_sein.pdf), [Pfarrgemeinschaft Dank, Notensatz als Public Domain freigegeben](https://pg-dank.de/images/downloads/Lasst_uns_froh_und_munter_sein_D.pdf). Bei einigen Fassungen wird der letzte Ton als Viertel mit Viertelpause notiert; die Halbe wurde im bestehenden Notensatz beibehalten.
