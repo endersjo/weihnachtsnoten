@@ -3,7 +3,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="3.1">
+<meta name="application-version" content="3.2">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#183c35">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -185,7 +185,48 @@ select{display:block;width:100%;min-height:58px;background:#fcfcf8;color:#183c35
 #notation.with-chords{display:block;overflow:auto;overscroll-behavior:contain}#notation.with-chords svg{height:auto;width:100%;margin:0 auto}#notation [data-chord]{fill:#183c35}
 #harmony-option{display:flex;gap:8px;align-items:center;margin-top:12px;padding:10px 0 0;border-top:1px solid #dfe4db;color:#183c35;font-weight:650;font-size:14px;cursor:pointer}#harmony-option input{width:18px;height:18px;accent-color:#24503c}#horn-tempo-panel{max-height:calc(100dvh - 16px);overflow:auto}
 @media(max-width:700px){#toggle-chords{padding-inline:5px}}
-@media(max-width:540px){.score.has-harmony .score-tools{max-width:100%;flex-wrap:wrap;justify-content:center;flex-shrink:1}.score.has-harmony .score-tools{gap:3px}.score.has-harmony #toggle-chords{min-width:32px;padding:0 3px;font-size:19px}.score.has-harmony .oct-label{padding-inline:3px}}
+
+
+/* Responsive grouped score controls (V.3.2). Measure actual available width, not device orientation. */
+.toolbar{--tw:43px;--th:40px;--gap:9px;--inset:10px;--keyw:106px;--zw:38px;--zvalue:44px;--textw:48px;--chordw:43px;--icon:24px;--olab:14px;--opad:7px;display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:5px var(--gap);padding:5px var(--inset);min-height:0;align-items:center}
+.toolbar[data-density="compact"]{--tw:38px;--th:38px;--gap:5px;--inset:6px;--keyw:96px;--zw:34px;--zvalue:40px;--textw:43px;--chordw:38px;--icon:22px;--olab:13px;--opad:5px}
+.toolbar[data-density="tight"],.toolbar[data-density="overflow"]{--tw:33px;--th:38px;--gap:4px;--inset:5px;--keyw:88px;--zw:30px;--zvalue:38px;--textw:39px;--chordw:33px;--icon:21px;--olab:12px;--opad:4px}
+.toolbar[data-density="overflow"]{--gap:3px;--tw:32px;--inset:4px}
+.toolbar[data-rows="two"]{grid-template-columns:minmax(0,1fr)}
+.toolbar .score-heading{width:100%;min-width:0;gap:var(--gap);flex-wrap:nowrap}
+.toolbar .score-name{min-width:0;flex:1 1 0;width:auto}
+.toolbar .score-name h2{font-size:clamp(17px,2.4vw,25px)}
+.toolbar .score-name p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(11px,1.3vw,12px);margin-top:3px}
+.toolbar .score-tools{width:max-content;max-width:none;min-width:0;flex-wrap:nowrap;flex-shrink:0;gap:var(--gap);margin:0;justify-self:end;align-items:center}
+.toolbar[data-rows="two"] .score-tools{justify-self:center}
+.toolbar .score-key{flex:0 0 auto;gap:0}
+.toolbar .score-key select{width:var(--keyw);min-width:var(--keyw);max-width:var(--keyw);min-height:calc(var(--th) + 2px);height:calc(var(--th) + 2px);font-size:14px;padding:4px 3px;border-radius:9px}
+.toolbar[data-density="wide"] .score-key select{font-size:15px;padding-inline:6px}
+.toolbar .bar-button{min-width:var(--tw);width:var(--tw);min-height:var(--th);height:var(--th);flex-shrink:0;padding:0 2px}
+.toolbar .tool-icon{width:var(--icon);height:var(--icon)}
+.toolbar .horn-controls,.toolbar .oct,.toolbar .display-controls,.toolbar .zoom{display:flex;flex:0 0 auto;align-items:center;gap:0;padding:0;border:1px solid #bdcbbf;border-radius:9px;overflow:hidden;background:#e4ebe0;box-shadow:none}
+.toolbar .horn-controls{background:#fff}
+.toolbar .horn-controls>button,.toolbar .oct>button,.toolbar .display-controls>button,.toolbar .zoom>button{margin:0;border:0;border-radius:0;box-shadow:none}
+.toolbar .horn-controls>button+button,.toolbar .oct>button,.toolbar .display-controls>button+button,.toolbar .zoom>button+button{border-left:1px solid #bdcbbf}
+.toolbar .bar-button:focus-visible,.toolbar .zoom-value:focus-visible{outline-offset:-3px;position:relative;z-index:2}
+.toolbar .oct-label{padding:0 var(--opad);font-size:var(--olab)}
+.toolbar .oct-short{display:none}
+.toolbar .display-controls #toggle-lyrics{width:var(--textw);min-width:var(--textw);font-size:14px;padding:0 2px}
+.toolbar .display-controls #toggle-chords{width:var(--chordw);min-width:var(--chordw);padding:0 2px;font-size:19px;border-left:1px solid #bdcbbf}
+.toolbar .zoom #zoom-out,.toolbar .zoom #zoom-in{width:var(--zw);min-width:var(--zw);font-size:24px;font-weight:600;line-height:1}
+.toolbar .zoom #zoom-reset{width:var(--zvalue);min-width:var(--zvalue);height:var(--th);min-height:var(--th);font-size:13px;padding:0;border-left:1px solid #bdcbbf}
+.toolbar #more-tools{display:none;font-size:22px;padding:0;line-height:1}
+.toolbar[data-density="overflow"] #horn-tempo,.toolbar[data-density="overflow"] #fullscreen{display:none!important}
+.toolbar[data-density="overflow"] #more-tools{display:grid;border-left:1px solid #bdcbbf}
+.toolbar[data-density="overflow"] .oct-long{display:none}.toolbar[data-density="overflow"] .oct-short{display:inline}
+.toolbar #more-tools[aria-expanded="true"],.toolbar #more-tools[data-modified="true"]{background:#dcebdd}
+#more-tools-panel{position:fixed;z-index:21;min-width:170px;max-width:calc(100vw - 12px);padding:5px;border:1px solid #bdcbbf;border-radius:11px;background:white;box-shadow:0 6px 24px #16392f30;color:#183c35}
+#more-tools-panel button{display:flex;align-items:center;gap:10px;text-align:left;width:100%;min-height:42px;border:0;border-radius:7px;background:#fff;color:#183c35;padding:7px 10px;font-size:14px;font-weight:650}
+#more-tools-panel button:hover,#more-tools-panel button:focus-visible{background:#e8f0e8}
+#more-tools-panel .tool-icon{width:22px;height:22px}
+@media(max-width:285px){.toolbar[data-density="overflow"]{--inset:3px;--gap:2px;--zw:28px;--zvalue:37px}}
+@media(max-width:270px){.toolbar[data-rows="two"] .score-tools{max-width:100%;overflow-x:auto;justify-content:flex-start;justify-self:start}}
+
 </style>
 </head>
 <body>
@@ -209,7 +250,7 @@ select{display:block;width:100%;min-height:58px;background:#fcfcf8;color:#183c35
    <noscript><p class="error">JavaScript ist deaktiviert. Bitte öffne diese HTML-Datei in Chrome, Edge oder Safari mit aktiviertem JavaScript.</p></noscript>
   </form>
   <div class="foot">
-   <div class="connection-info"><span id="connection">Lokale Testversion</span><br><span id="app-version">V.3.1</span></div>
+   <div class="connection-info"><span id="connection">Lokale Testversion</span><br><span id="app-version">V.3.2</span></div>
    <div class="credit" id="credit">
     <span class="credit-line">© Jörg Enders (Dezember 2026)<span class="credit-separator"> · </span><span class="free-use">Kostenlose Nutzung</span></span>
     <button id="terms-link" class="terms-link" type="button" aria-haspopup="dialog" aria-controls="terms-dialog">Nutzungsbedingungen</button>
@@ -230,29 +271,30 @@ select{display:block;width:100%;min-height:58px;background:#fcfcf8;color:#183c35
  <button id="terms-close" class="terms-close" type="button">Schließen</button>
 </dialog>
 <main id="score" class="score" hidden>
- <div class="toolbar">
+ <div class="toolbar" data-density="wide" data-rows="one">
   <div class="score-heading">
    <button class="bar-button back" id="back" type="button" aria-label="Zurück zur Auswahl"><svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 12H4.5 M11 5.5 4.5 12l6.5 6.5"/></svg></button>
   <div class="score-name"><h2 id="scoretitle"></h2><p id="scoremeta"></p></div>
-  <div class="horn-controls"><button class="bar-button" id="horn-sound" type="button" title="Waldhorn anhören" aria-label="Waldhorn anhören" aria-pressed="false" data-state="idle"><svg class="tool-icon horn-speaker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z M16 9a4 4 0 0 1 0 6 M19 6a8 8 0 0 1 0 12"/></svg><svg class="tool-icon horn-stop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5.5" y="5.5" width="13" height="13" rx="1.7"/></svg></button><button class="bar-button" id="horn-tempo" type="button" title="Tempo ändern" aria-label="Tempo ändern" aria-haspopup="true" aria-expanded="false" aria-controls="horn-tempo-panel" data-modified="false"><svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4l5 18H5L10 3Z M9 17l7-10 M10 15l4 2"/><path d="M4 21h16"/></svg></button></div>
+  <div class="horn-controls"><button class="bar-button" id="horn-sound" type="button" title="Waldhorn anhören" aria-label="Waldhorn anhören" aria-pressed="false" data-state="idle"><svg class="tool-icon horn-speaker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z M16 9a4 4 0 0 1 0 6 M19 6a8 8 0 0 1 0 12"/></svg><svg class="tool-icon horn-stop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5.5" y="5.5" width="13" height="13" rx="1.7"/></svg></button><button class="bar-button" id="horn-tempo" type="button" title="Tempo ändern" aria-label="Tempo ändern" aria-haspopup="true" aria-expanded="false" aria-controls="horn-tempo-panel" data-modified="false"><svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4l5 18H5L10 3Z M9 17l7-10 M10 15l4 2"/><path d="M4 21h16"/></svg></button><button class="bar-button" id="more-tools" type="button" title="Weitere Optionen" aria-label="Weitere Optionen: Tempo und Vollbild" aria-expanded="false" aria-controls="more-tools-panel"><span aria-hidden="true">⋯</span></button></div>
   <div class="score-key"><select id="live-key" aria-label="Klingende Tonart ändern"></select></div>
   </div>
   <div class="score-tools">
    <div class="oct" role="group" aria-label="Oktavlage">
-    <span class="oct-label">Oktave:</span>
+    <span class="oct-label"><span class="oct-long">Oktave:</span><span class="oct-short">Okt.</span></span>
     <button class="bar-button" id="raise" type="button" title="Eine Oktave höher" aria-label="Eine Oktave höher"><svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4 M6 10l6-6 6 6"/></svg></button>
     <button class="bar-button" id="lower" type="button" title="Eine Oktave tiefer" aria-label="Eine Oktave tiefer"><svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v16 M6 14l6 6 6-6"/></svg></button>
    </div>
-  <button class="bar-button lyric-toggle" id="toggle-lyrics" type="button" aria-pressed="false" title="Liedtext ein- oder ausblenden">Text</button>
-   <button id="toggle-chords" class="bar-button" type="button" title="Klingende Akkorde ein- oder ausblenden (deutsche Benennung H und B)" aria-label="Klingende Akkorde ein- oder ausblenden" aria-pressed="false" hidden><span aria-hidden="true">C<sup>7</sup></span></button>
+  <div class="display-controls" role="group" aria-label="Notenanzeige"><button class="bar-button lyric-toggle" id="toggle-lyrics" type="button" aria-pressed="false" title="Liedtext ein- oder ausblenden">Text</button>
+   <button id="toggle-chords" class="bar-button" type="button" title="Klingende Akkorde ein- oder ausblenden (deutsche Benennung H und B)" aria-label="Klingende Akkorde ein- oder ausblenden" aria-pressed="false" hidden><span aria-hidden="true">C<sup>7</sup></span></button></div>
   <div class="zoom" role="group" aria-label="Notengröße">
-   <button class="bar-button" id="zoom-out" type="button" title="Notengröße verkleinern" aria-label="Notengröße verkleinern"><svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.1" cy="10.1" r="6.8"/><path d="m15.1 15.1 5.6 5.6M6.9 10.1h6.4"/></svg></button>
+   <button class="bar-button" id="zoom-out" type="button" title="Notengröße verkleinern" aria-label="Notengröße verkleinern"><span aria-hidden="true">−</span></button>
    <button class="zoom-value" id="zoom-reset" type="button" title="Auf 100 % zurücksetzen" aria-label="Notengröße auf 100 Prozent zurücksetzen">100%</button>
-   <button class="bar-button" id="zoom-in" type="button" title="Notengröße vergrößern" aria-label="Notengröße vergrößern"><svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.1" cy="10.1" r="6.8"/><path d="m15.1 15.1 5.6 5.6M6.9 10.1h6.4 M10.1 6.9v6.4"/></svg></button>
+   <button class="bar-button" id="zoom-in" type="button" title="Notengröße vergrößern" aria-label="Notengröße vergrößern"><span aria-hidden="true">+</span></button>
   </div>
   <button class="bar-button" id="fullscreen" type="button" title="Vollbild einschalten" aria-label="Vollbild umschalten" aria-pressed="false"><svg class="tool-icon expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4H4v5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"/></svg><svg class="tool-icon collapse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9h5V4 M20 9h-5V4 M15 20v-5h5 M9 20v-5H4"/></svg></button>
   </div>
  </div>
+ <div id="more-tools-panel" role="group" aria-label="Weitere Optionen" hidden><button type="button" id="more-tempo"><svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4l5 18H5L10 3Z M9 17l7-10 M10 15l4 2"/><path d="M4 21h16"/></svg><span>Tempo / Begleitung</span></button><button type="button" id="more-fullscreen"><svg class="tool-icon expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4H4v5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"/></svg><span id="more-fullscreen-label">Vollbild einschalten</span></button></div>
  <input id="horn-files" type="file" accept=".zip,.wav,audio/wav,application/zip" multiple hidden><div id="horn-notice" role="status" aria-live="polite" hidden></div>
  <div id="horn-tempo-panel" role="group" aria-label="Wiedergabetempo" hidden>
  <div class="tempo-head"><div><strong>Tempo</strong><span id="horn-tempo-bpm"></span></div><button id="horn-tempo-close" type="button" aria-label="Tempoauswahl schließen" title="Schließen">×</button></div>
@@ -1326,20 +1368,20 @@ function scheduleHarmony(ctx,bus,music,start,speed,base,register){
   hornTempoRange.setAttribute("aria-valuetext",percent+" Prozent; "+Math.round(base*percent/100/factor)+" Schläge pro Minute");
   $("horn-tempo-down").disabled=percent===50;$("horn-tempo-up").disabled=percent===150;
   for(const p of hornTempoPanel.querySelectorAll("[data-tempo]"))p.setAttribute("aria-pressed",String(Number(p.dataset.tempo)===percent));
-  hornTempoButton.dataset.modified=String(percent!==100);
+  hornTempoButton.dataset.modified=String(percent!==100);$("more-tools").dataset.modified=String(percent!==100);
   hornTempoButton.title="Tempo: "+percent+" % ("+beat+Math.round(base*percent/100/factor)+")";
   hornTempoButton.setAttribute("aria-label",hornTempoButton.title+"; Tempo ändern");
  }
  function hornTempoPosition(){
   if(hornTempoPanel.hidden)return;
-  const r=hornTempoButton.getBoundingClientRect(),width=hornTempoPanel.offsetWidth,height=hornTempoPanel.offsetHeight;
+  const r=tempoAnchor().getBoundingClientRect(),width=hornTempoPanel.offsetWidth,height=hornTempoPanel.offsetHeight;
   const left=Math.max(8,Math.min(window.innerWidth-width-8,r.left+r.width/2-width/2));
   const top=(r.bottom+height+13<=window.innerHeight||r.top<height+10)?r.bottom+5:r.top-height-5;
   hornTempoPanel.style.left=left+"px";hornTempoPanel.style.top=Math.max(5,Math.min(top,window.innerHeight-height-5))+"px";
  }
  function hornTempoClose(returnFocus=false){
   hornTempoPanel.hidden=true;hornTempoButton.setAttribute("aria-expanded","false");
-  if(returnFocus&&shown)hornTempoButton.focus({preventScroll:true});
+  if(returnFocus&&shown)tempoAnchor().focus({preventScroll:true});
  }
  function hornPosition(){
   if(!hornTransport||!hornCtx)return 0;
@@ -1614,6 +1656,41 @@ function scheduleHarmony(ctx,bus,music,start,speed,base,register){
    try{renderNow();}catch(e){notation.textContent="";const msg=document.createElement("p");msg.className="error";msg.textContent="Die Notendarstellung konnte nicht erstellt werden: "+e.message;notation.append(msg);console.error(e);}
   });
  }
+ 
+ const toolbar=score.querySelector(".toolbar"),scoreTools=toolbar.querySelector(".score-tools"),scoreHeading=toolbar.querySelector(".score-heading");
+ const moreTools=$("more-tools"),morePanel=$("more-tools-panel");
+ function moreToolsClose(returnFocus=false){morePanel.hidden=true;moreTools.setAttribute("aria-expanded","false");if(returnFocus&&shown&&toolbar.dataset.density==="overflow")moreTools.focus({preventScroll:true});}
+ function moreToolsPosition(){if(morePanel.hidden)return;const r=moreTools.getBoundingClientRect();morePanel.style.left=Math.max(6,Math.min(innerWidth-morePanel.offsetWidth-6,r.right-morePanel.offsetWidth))+"px";morePanel.style.top=Math.max(5,Math.min(innerHeight-morePanel.offsetHeight-5,r.bottom+5))+"px";}
+ moreTools.addEventListener("click",()=>{if(!morePanel.hidden){moreToolsClose();return;}hornTempoClose();$("more-fullscreen").hidden=$("fullscreen").hidden;$("more-fullscreen-label").textContent=$("fullscreen").title;morePanel.hidden=false;moreTools.setAttribute("aria-expanded","true");moreToolsPosition();});
+ $("more-tempo").addEventListener("click",()=>{moreToolsClose();hornTempoButton.click();});
+ $("more-fullscreen").addEventListener("click",()=>{moreToolsClose(true);$("fullscreen").click();});
+ document.addEventListener("pointerdown",e=>{if(!morePanel.hidden&&!moreTools.contains(e.target)&&!morePanel.contains(e.target))moreToolsClose();});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!morePanel.hidden){e.preventDefault();moreToolsClose(true);}});
+ function tempoAnchor(){return toolbar.dataset.density==="overflow"?moreTools:hornTempoButton;}
+ function arrangeToolbar(){
+  if(!shown||!toolbar.clientWidth)return;
+  const previous=toolbar.dataset.density,previousRows=toolbar.dataset.rows;
+  const landscape=score.clientWidth>score.clientHeight;
+  const titleStyle=getComputedStyle($("scoretitle")),measureText=document.createElement("canvas").getContext("2d");
+  measureText.font=titleStyle.fontWeight+" "+titleStyle.fontSize+" "+titleStyle.fontFamily;
+  const mainTitle=$("scoretitle").textContent.split(" (")[0],titleWidth=measureText.measureText(mainTitle).width;
+  const sizes=[['wide',Math.max(155,Math.min(235,titleWidth))],['compact',Math.max(110,Math.min(170,titleWidth))],['tight',85]];
+  if(landscape)sizes.push(['overflow',75]);
+  function measure(density,rows){
+   toolbar.dataset.density=density;toolbar.dataset.rows=rows;
+   const cs=getComputedStyle(toolbar),available=toolbar.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+   const gap=parseFloat(cs.columnGap)||0,headingGap=parseFloat(getComputedStyle(scoreHeading).columnGap)||0;
+   const fixed=$("back").getBoundingClientRect().width+toolbar.querySelector(".horn-controls").getBoundingClientRect().width+toolbar.querySelector(".score-key").getBoundingClientRect().width+3*headingGap;
+   return {available,fixed,tools:scoreTools.getBoundingClientRect().width,gap};
+  }
+  let found=false;
+  for(const [density,minName] of sizes){const m=measure(density,'one');if(m.fixed+minName+m.tools+m.gap<=m.available+.1){found=true;break;}}
+  if(!found){for(const [density,minName] of [['wide',90],['compact',80],['tight',65],['overflow',55]]){const m=measure(density,'two');if(m.tools<=m.available+.1&&m.fixed+minName<=m.available+.1){found=true;break;}}}
+  if(!found)measure('overflow','two');
+  if(previous!==toolbar.dataset.density||previousRows!==toolbar.dataset.rows){if(toolbar.dataset.density!=="overflow")moreToolsClose();}
+  moreToolsPosition();hornTempoPosition();
+ }
+
  function updateScore(){
   current=musicFromSettings();hornTempoDisplay();
   current.showLyrics=showLyrics&&current.song.lyricsAvailable===true;
@@ -1623,6 +1700,7 @@ function scheduleHarmony(ctx,bus,music,start,speed,base,register){
   $("scoretitle").textContent=current.song.title;
   $("scoremeta").textContent=`Notiert ${keyLabel(current.writtenKey)} · ${current.inst} · ${CLEFS[current.clef].short} · ${noteName(current.low)}–${noteName(current.high)}`;
 
+  $("scoretitle").title=$("scoretitle").textContent;$("scoremeta").title=$("scoremeta").textContent;arrangeToolbar();
   $("lower").disabled=current.octave<=-2;
   $("raise").disabled=current.octave>=2;
   render();save();
@@ -1655,7 +1733,7 @@ function scheduleHarmony(ctx,bus,music,start,speed,base,register){
  $("show-notes").addEventListener("click",startScore);
  form.addEventListener("submit",startScore);
  $("back").addEventListener("click",()=>{
-  hornTempoClose();hornStop();shown=false;score.hidden=true;home.hidden=false;summarize();exitFullscreen();
+  moreToolsClose();hornTempoClose();hornStop();shown=false;score.hidden=true;home.hidden=false;summarize();exitFullscreen();
   if(wakeLock){try{wakeLock.release();}catch{}wakeLock=null;}
   if(refreshWhenHome)location.reload();
  });
@@ -1669,7 +1747,9 @@ function scheduleHarmony(ctx,bus,music,start,speed,base,register){
  const changeOct=d=>{hornStop();octaveOffset=Math.max(-2,Math.min(2,octaveOffset+d));octaveBySong[songSel.value]=octaveOffset;updateScore();};
  $("lower").addEventListener("click",()=>changeOct(-1));$("raise").addEventListener("click",()=>changeOct(1));
  if("ResizeObserver" in window)new ResizeObserver(render).observe(notation);
- window.addEventListener("resize",render);
+ let measuredScoreWidth=0;
+ if(window.ResizeObserver)new ResizeObserver(()=>{if(shown&&score.clientWidth!==measuredScoreWidth){measuredScoreWidth=score.clientWidth;arrangeToolbar();}}).observe(score);
+ window.addEventListener("resize",()=>{arrangeToolbar();render();});
  function updateFullscreenButton(){
   const active=!!(document.fullscreenElement||document.webkitFullscreenElement);
   $("fullscreen").setAttribute("aria-pressed",String(active));

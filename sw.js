@@ -1,6 +1,6 @@
 // © 2026 Jörg Enders. Nutzung gemäß LICENSE.txt bzw. den in der App angezeigten Nutzungsbedingungen. Gemeinfreie Inhalte und Drittanbieterlizenzen bleiben unberührt.
 // Release version generated from the same constant as the HTML label.
-const APP_VERSION = "3.1";
+const APP_VERSION = "3.2";
 const CACHE_PREFIX = "weihnachtsnoten-"+self.registration.scope+"-v";
 const CACHE = CACHE_PREFIX+APP_VERSION;
 const CORE = ["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"];

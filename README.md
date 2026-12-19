@@ -222,3 +222,6 @@ Versionsregel von Jörg Enders: Nach V.3.0 bei jeder Änderung V.3.1, V.3.2 usw.
 
 ## V.3.1 – Versionsanzeige und Aktualisierung
 Die Versionsnummer entspricht der tatsächlich geladenen HTML-Fassung. Build-Aufgabe: Versionsnummer im HTML-Metafeld, sichtbaren statischen Label, VERSION.txt und Service-Worker-Cache gemeinsam aus derselben Release-Konstante erzeugen. Bei jeder Online-Navigation wird die HTTP-Cache-Kopie umgangen; der Service Worker prüft auf Aktualisierungen, auch wenn die App erneut sichtbar wird. Eine neue aktive Version wird auf der Startseite automatisch geladen; beim Spielen erst beim Zurückgehen zur Startseite. Offline bleibt die bereits installierte Fassung verfügbar. Bei einer älteren Installation gegebenenfalls einmal manuell neu laden.
+
+## V.3.2 - Kompakte Werkzeugleiste
+Zusammengehörige Funktionen sind gruppiert. Die Anordnung richtet sich nach der tatsächlich verfügbaren Breite: eine Zeile, wo möglich, sonst zwei. Bei sehr schmalen Ansichten bleiben Tempo und Vollbild im Zusatzmenü erreichbar. Die Melodie-, Akkord- und Audiodaten sind unverändert.
