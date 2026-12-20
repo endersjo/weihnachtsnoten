@@ -1,4 +1,4 @@
-# Weihnachtsnoten - V.3.7
+# Weihnachtsnoten - V.3.8
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -244,3 +244,7 @@ Bei installierter App wird zuerst die gespeicherte HTML-Datei geladen. Der Servi
 ## V.3.7 - Süßer die Glocken nie klingen
 
 Die V.3.5/V.3.6-Fassung enthielt trotz früheren Abgleichs noch Abweichungen zur tatsächlich im Browser dargestellten Notengrafik. Die C-Dur-Fassung von Beth’s Notes (16 Takte im 6/8-Takt; im Browser angezeigte Bilddatei 731 × 521 Pixel) ist nun ton- und rhythmusgetreu neu gesetzt: punktierte erste und gleichmäßige zweite Achtelgruppe, tiefer Grundton am Ende der Takte 5 und 13 mit folgendem Oktavsprung, punktierte Viertelpausen in 4, 8 und 16. Eigener Notensatz, eigene Akkorde, keine Übernahme fremder Notengrafiken, Begleitsätze oder moderner Übersetzungen. Alle anderen Melodien, App-Funktionen und Klangdaten sind unverändert.
+
+## V.3.8 - Android-Liedauswahl und präzises App-Symbol
+
+Android verwendet für die Liedauswahl eine eigene Liste mit festem, bündigem Textbereich, getrennten Favoritengruppen und Markierung des ausgewählten Lieds rechts. Der separate Favoritenstern bleibt auf der Startseite. Lange Liedtitel dürfen ohne wechselnde Einrückung umbrechen. Unter Windows und anderen nicht-Android-Browsern bleibt das gewohnte native Dropdown erhalten. Das App-Icon besteht nun aus einer einzigen zusammenhängenden Silhouette mit einem horizontalen Balken und stufenlos verbundenen Notenköpfen und Hälsen. Beide neuen PNG-Icons und die Startseite verwenden exakt dieselbe Kontur; die Übernahme des Startbildes kann beim installierten Android-WebAPK zeitverzögert erfolgen. Alle Melodien, Akkorde, Klangdaten und Einstellungen bleiben unverändert.

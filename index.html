@@ -3,15 +3,15 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="3.7">
+<meta name="application-version" content="3.8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#183c35">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Weihnachtsnoten</title>
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon-192-v36.png">
-<link rel="apple-touch-icon" href="./icon-192-v36.png">
+<link rel="icon" href="./icon-192-v38.png">
+<link rel="apple-touch-icon" href="./icon-192-v38.png">
 <style>
 :root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#203530;background:#f4f3ed;color-scheme:light;--green:#183c35;--muted:#65716c;--line:#d6dcd5;--paper:#fffefa;}
 *{box-sizing:border-box}
@@ -241,6 +241,29 @@ select{display:block;width:100%;min-height:58px;background:#fcfcf8;color:#183c35
 
 /* Identical vector glyph on all operating systems, no music font fallback. */
 .logo .logo-notes{display:block;width:100%;height:100%;pointer-events:none}.home .logo{background:#183c35;color:#e5c27b}
+
+/* Use a predictable, accessible list on Android; the desktop native select stays intact. */
+.song-picker .mobile-song-picker{display:grid;grid-template-columns:minmax(0,1fr) 13px;gap:12px;align-items:center;width:100%;min-width:0;min-height:58px;padding:10px 12px;border:1px solid #cdd0bf;border-radius:11px;background:#fffdf8;color:#183c35;text-align:left;font-size:18px;font-weight:620;line-height:1.24}
+.mobile-song-picker #mobile-song-value{min-width:0;overflow-wrap:anywhere;hyphens:auto;text-align:left}
+.mobile-song-chevron{width:9px;height:9px;border:solid #183c35;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);justify-self:center}
+.song-dialog{box-sizing:border-box;width:min(530px,calc(100vw - 24px));max-width:100%;max-height:calc(100vh - 24px);max-height:min(720px,calc(100dvh - 24px));padding:0;border:1px solid #d5c49b;border-radius:18px;background:#fffdf8;color:#183c35;box-shadow:0 16px 54px #061b1555}
+.song-dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+.song-dialog::backdrop{background:#102b26b8}
+.song-dialog-header{display:flex;flex:none;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #e6e1d3}
+.song-dialog-header h2{margin:0;font:700 clamp(19px,4.7vw,23px)/1.2 system-ui,sans-serif}
+.song-dialog-close{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;border:1px solid #cdd0bf;border-radius:9px;color:#183c35;background:#fffdf8;font-size:27px;line-height:1}
+.song-dialog-list{overflow-y:auto;min-height:0;overscroll-behavior:contain;touch-action:pan-y;padding:0 8px 8px}
+.song-dialog-group+.song-dialog-group{border-top:1px solid #e2dfd2;margin-top:8px;padding-top:4px}
+.song-dialog-group-label{padding:10px 12px 6px;font-size:13px;font-weight:720;letter-spacing:.015em;color:#65716c}
+.song-dialog-group-label .group-star{color:#9a6515}
+.song-dialog-option{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:10px;align-items:center;min-height:48px;padding:11px 12px;border:0;border-bottom:1px solid #edeae2;border-radius:0;background:transparent;color:#183c35;text-align:left;font:570 16px/1.26 system-ui,sans-serif}
+.song-dialog-option-title{min-width:0;overflow-wrap:anywhere;hyphens:auto;text-align:left}
+.song-dialog-option[aria-selected="true"]{background:#e8f0e5;border-radius:9px;color:#183c35;font-weight:700}
+.song-dialog-option:active{background:#f1e7d2;border-radius:9px}
+.song-dialog-option-check{font-size:19px;color:#2e6a47;font-weight:750;text-align:center;visibility:hidden}
+.song-dialog-option[aria-selected="true"] .song-dialog-option-check{visibility:visible}
+@media(orientation:landscape) and (max-height:650px){.song-picker .mobile-song-picker{min-height:50px}.song-dialog-header{padding:6px 12px}.song-dialog-header h2{font-size:18px}.song-dialog-option{min-height:44px;padding-block:9px}}
+@media(orientation:portrait) and (max-width:360px){.home[data-custom-song-picker="true"] .start-copy{min-width:0}.home[data-custom-song-picker="true"] h1{font-size:clamp(20px,7vw,29px)}.song-picker .mobile-song-picker{font-size:16px}}
 </style>
 </head>
 <body>
@@ -248,11 +271,11 @@ select{display:block;width:100%;min-height:58px;background:#fcfcf8;color:#183c35
  <div class="festive-ornaments" aria-hidden="true"><span class="ornament-one"></span><span class="ornament-two"></span><span class="ornament-star">✧</span></div>
  <div class="home-inner">
   <header class="start">
-   <div class="logo" aria-hidden="true"><svg class="logo-notes" viewBox="0 0 100 100" focusable="false" aria-hidden="true"><g fill="currentColor"><ellipse cx="33.7" cy="66.4" rx="12" ry="8" transform="rotate(-26 33.7 66.4)"/><ellipse cx="64" cy="56.4" rx="12" ry="8" transform="rotate(-26 64 56.4)"/><path d="M40.9 31.9 L75.4 22.5 V53.2 H71.2 V31.15 L45.1 38.25 V63.2 H40.9 Z"/></g></svg></div>
+   <div class="logo" aria-hidden="true"><svg class="logo-notes" viewBox="0 0 100 100" focusable="false" aria-hidden="true"><g fill="currentColor"><path d="M40.5 25 H76 V60 C76 65.2 71.2 70.5 64.8 73.1 C58.2 75.8 52.5 74.4 52.5 69.7 C52.5 64.4 58 59.2 64.5 57.2 C67.1 56.4 69.8 56.3 72 56.9 V31.8 H44.5 V60 C44.5 65.2 39.7 70.5 33.3 73.1 C26.7 75.8 21 74.4 21 69.7 C21 64.4 26.5 59.2 33 57.2 C35.6 56.4 38.3 56.3 40.5 56.9 Z"/></g></svg></div>
    <div class="start-copy"><h1>Weihnachtsnoten</h1><div class="sub"><span class="sub-line">Lied, Tonart und Transposition</span> <span class="sub-line">wählen – und losspielen!</span></div></div>
   </header>
   <form id="form" class="panel">
-   <div class="field"><label class="label" for="song">Weihnachtslied</label><div class="song-picker"><select id="song"></select><button class="favorite-button" id="toggle-favorite" type="button" aria-label="Favorit" aria-pressed="false" title="Zu Favoriten hinzufügen"><span id="favorite-star" aria-hidden="true">☆</span></button></div></div>
+   <div class="field"><label class="label" id="song-label" for="song">Weihnachtslied</label><div class="song-picker"><select id="song"></select><button id="mobile-song-picker" class="mobile-song-picker" type="button" aria-haspopup="dialog" aria-controls="song-dialog" aria-expanded="false" aria-labelledby="song-label mobile-song-value" hidden><span id="mobile-song-value"></span><span class="mobile-song-chevron" aria-hidden="true"></span></button><button class="favorite-button" id="toggle-favorite" type="button" aria-label="Favorit" aria-pressed="false" title="Zu Favoriten hinzufügen"><span id="favorite-star" aria-hidden="true">☆</span></button></div></div>
    <div class="grid">
     <div class="field"><label class="label" for="key">Klingende Tonart</label><select id="key"></select></div>
     <div class="field"><label class="label" for="instrument">Transposition</label><select id="instrument"></select></div>
@@ -264,7 +287,7 @@ select{display:block;width:100%;min-height:58px;background:#fcfcf8;color:#183c35
    <noscript><p class="error">JavaScript ist deaktiviert. Bitte öffne diese HTML-Datei in Chrome, Edge oder Safari mit aktiviertem JavaScript.</p></noscript>
   </form>
   <div class="foot">
-   <div class="connection-info"><span id="connection">Lokale Testversion</span><br><span id="app-version">V.3.7</span></div>
+   <div class="connection-info"><span id="connection">Lokale Testversion</span><br><span id="app-version">V.3.8</span></div>
    <div class="credit" id="credit">
     <span class="credit-line">© Jörg Enders (Dezember 2026)<span class="credit-separator"> · </span><span class="free-use">Kostenlose Nutzung</span></span>
     <button id="terms-link" class="terms-link" type="button" aria-haspopup="dialog" aria-controls="terms-dialog">Nutzungsbedingungen</button>
@@ -273,6 +296,14 @@ select{display:block;width:100%;min-height:58px;background:#fcfcf8;color:#183c35
   </div>
  </div>
 </main>
+
+<dialog id="song-dialog" class="song-dialog" aria-labelledby="song-dialog-title">
+ <header class="song-dialog-header">
+  <h2 id="song-dialog-title">Weihnachtslied wählen</h2>
+  <button id="song-dialog-close" type="button" aria-label="Schließen" class="song-dialog-close">×</button>
+ </header>
+ <div id="song-dialog-list" role="listbox" aria-label="Weihnachtslieder" class="song-dialog-list"></div>
+</dialog>
 <dialog id="terms-dialog" class="terms-dialog" aria-labelledby="terms-title">
  <h2 id="terms-title" tabindex="-1">Weihnachtsnoten – Nutzungsbedingungen</h2>
  <div class="terms-copy">
@@ -1600,11 +1631,71 @@ function scheduleHarmony(ctx,bus,music,start,speed,base,register){
  }
  let favorites=new Set();
  try{favorites=parseFavorites(localStorage.getItem(favoriteStorageKey));}catch{}
+
+ const mobileSongPicker=$("mobile-song-picker"),mobileSongValue=$("mobile-song-value"),songLabel=$("song-label"),songDialog=$("song-dialog"),songDialogList=$("song-dialog-list"),songDialogClose=$("song-dialog-close");
+ // Android native option rendering varies by OS and browser; on Windows
+ // the user's current native select is deliberately untouched.
+ const isAndroid=navigator.userAgentData?.platform==="Android"||/Android/i.test(navigator.userAgent);
+ const customSongPicker=isAndroid&&typeof songDialog.showModal==="function";
+ if(customSongPicker){songSel.hidden=true;mobileSongPicker.hidden=false;songLabel.htmlFor=mobileSongPicker.id;home.dataset.customSongPicker="true";}
+ function updateMobileSongPicker(){
+  const song=SONGS.find(s=>s.id===songSel.value);
+  mobileSongValue.textContent=song?.title||"";
+ }
+ function populateSongDialog(){
+  const fav=SONGS.filter(s=>favorites.has(s.id)),rest=SONGS.filter(s=>!favorites.has(s.id));
+  const fragment=document.createDocumentFragment();
+  function addGroup(songs,label,isFavorite=false){
+   if(!songs.length)return;
+   const group=document.createElement("div");group.className="song-dialog-group";group.setAttribute("role","group");
+   if(label){group.setAttribute("aria-label",label);const heading=document.createElement("div");heading.className="song-dialog-group-label";heading.setAttribute("aria-hidden","true");if(isFavorite){const star=document.createElement("span");star.className="group-star";star.textContent="★ ";heading.append(star);}heading.append(document.createTextNode(label));group.append(heading);}
+   else group.setAttribute("aria-label","Alle Weihnachtslieder");
+   for(const song of songs){
+    const option=document.createElement("button");option.type="button";option.className="song-dialog-option";option.dataset.songId=song.id;
+    option.setAttribute("role","option");option.setAttribute("aria-selected",String(song.id===songSel.value));option.tabIndex=-1;
+    const title=document.createElement("span");title.className="song-dialog-option-title";title.textContent=song.title;
+    const check=document.createElement("span");check.className="song-dialog-option-check";check.textContent="✓";check.setAttribute("aria-hidden","true");
+    option.append(title,check);group.append(option);
+   }
+   fragment.append(group);
+  }
+  if(fav.length){addGroup(fav,"Favoriten",true);addGroup(rest,"Weitere Weihnachtslieder");}
+  else addGroup(rest,"");
+  songDialogList.replaceChildren(fragment);
+  const first=songDialogList.querySelector('[role="option"]');if(first)first.tabIndex=0;
+ }
+ function closeSongDialog(){if(songDialog.open)songDialog.close();}
+ mobileSongPicker.addEventListener("click",()=>{
+  if(!customSongPicker)return;
+  populateSongDialog();
+  songDialog.showModal();mobileSongPicker.setAttribute("aria-expanded","true");
+  songDialogList.scrollTop=0;songDialogClose.focus({preventScroll:true});
+ });
+ songDialogClose.addEventListener("click",closeSongDialog);
+ songDialog.addEventListener("close",()=>{mobileSongPicker.setAttribute("aria-expanded","false");mobileSongPicker.focus({preventScroll:true});});
+ songDialog.addEventListener("click",e=>{if(e.target===songDialog){const r=songDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeSongDialog();}});
+ songDialogList.addEventListener("click",e=>{
+  const option=e.target.closest("[data-song-id]");if(!option||!songIds.has(option.dataset.songId))return;
+  if(songSel.value!==option.dataset.songId){songSel.value=option.dataset.songId;songSel.dispatchEvent(new Event("change",{bubbles:true}));}
+  updateMobileSongPicker();closeSongDialog();
+ });
+ songDialogList.addEventListener("keydown",event=>{
+  const options=[...songDialogList.querySelectorAll('[role="option"]')];if(!options.length)return;
+  let index=options.indexOf(document.activeElement);
+  if(event.key==="ArrowDown")index=Math.min(options.length-1,Math.max(0,index+1));
+  else if(event.key==="ArrowUp")index=Math.max(0,index-1);
+  else if(event.key==="Home")index=0;
+  else if(event.key==="End")index=options.length-1;
+  else return;
+  event.preventDefault();options.forEach((op,i)=>op.tabIndex=i===index?0:-1);options[index].focus();
+ });
+
  function updateFavoriteButton(){
   const active=favorites.has(songSel.value);
   favoriteButton.setAttribute("aria-pressed",String(active));
   favoriteButton.title=active?"Aus Favoriten entfernen":"Zu Favoriten hinzufügen";
   favoriteStar.textContent=active?"★":"☆";
+  updateMobileSongPicker();
  }
  function rebuildSongOptions(selected=songSel.value){
   const fragment=document.createDocumentFragment(),fav=SONGS.filter(s=>favorites.has(s.id)),rest=SONGS.filter(s=>!favorites.has(s.id));
