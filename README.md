@@ -1,4 +1,4 @@
-# Weihnachtsnoten – V.2.0
+# Weihnachtsnoten - V.3.4
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -225,3 +225,10 @@ Die Versionsnummer entspricht der tatsächlich geladenen HTML-Fassung. Build-Auf
 
 ## V.3.2 - Kompakte Werkzeugleiste
 Zusammengehörige Funktionen sind gruppiert. Die Anordnung richtet sich nach der tatsächlich verfügbaren Breite: eine Zeile, wo möglich, sonst zwei. Bei sehr schmalen Ansichten bleiben Tempo und Vollbild im Zusatzmenü erreichbar. Die Melodie-, Akkord- und Audiodaten sind unverändert.
+
+## V.3.3 – Süßer die Glocken nie klingen
+Die traditionelle punktierte Volksweise im 6/8-Takt wurde anhand historischer Quellen und verbreiteter heutiger Melodiefassungen taktweise korrigiert. Die beiden Nacht-Phrasen sind ausgeschrieben; die charakteristische erniedrigte siebte Stufe bei „Engelein“ bzw. „heiligem“ ist berücksichtigt. Melodie, Atemzeichen, Textunterlegung, Akkorde und Wiedergabe stimmen überein. Alle übrigen Lieder bleiben unverändert.
+
+## V.3.4 - Favoriten
+
+Mit dem Stern rechts neben der Liedauswahl wird das ausgewählte Lied als Favorit gespeichert bzw. entfernt. Favoriten stehen in einer eigenen alphabetisch sortierten Gruppe vor den übrigen Liedern. Ohne Favoriten erscheint die bisherige alphabetische Liste. Die Liedauswahl und die übrigen Einstellungen bleiben beim Umsortieren erhalten. Die Favoriten werden geräte- und browserbezogen im lokalen Speicher abgelegt (auch offline und über App-Updates hinweg, sofern der Browser-Speicher nicht gelöscht wird). Keine Anmeldung oder Synchronisierung; sämtliche Noten und Begleitharmonien sind unverändert.

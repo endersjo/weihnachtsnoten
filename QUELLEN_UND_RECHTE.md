@@ -228,3 +228,12 @@ Vergleichsmaterial:
 Die Akkorddaten können in index.html unter const HARMONIES je Lied-ID bearbeitet werden. Pro Takt enthalten die Einträge [Notenereignisindex (ab 0), diatonische Stufe (0 bis 6), Akkordqualität, optionale chromatische Alteration in Halbtönen]. Akkorddarstellung und Wiedergabe greifen auf dieselben Daten zu.
 
 Versionsregel von Jörg Enders: Nach V.3.0 bei jeder Änderung V.3.1, V.3.2 usw.; erst auf ausdrücklichen Wunsch zu V.4.0 wechseln. Bei jeder Änderung auch den Service-Worker-Cache-Namen aktualisieren.
+
+## V.3.3 – Süßer die Glocken nie klingen
+Die traditionelle punktierte Volksweise im 6/8-Takt wurde anhand historischer Quellen und verbreiteter heutiger Melodiefassungen taktweise korrigiert. Die beiden Nacht-Phrasen sind ausgeschrieben; die charakteristische erniedrigte siebte Stufe bei „Engelein“ bzw. „heiligem“ ist berücksichtigt. Melodie, Atemzeichen, Textunterlegung, Akkorde und Wiedergabe stimmen überein. Alle übrigen Lieder bleiben unverändert.
+
+- Historischer Druck: Das Buch der Weihnachtslieder, Bremen 1896, Nr. 118, S. 106–107: https://commons.wikimedia.org/wiki/File:Das_Buch_der_Weihnachtslieder_(1896)_106.jpg
+- Historischer Druck: Fröhliche Weihnacht, 1914, Nr. 72: https://hymnary.org/page/fetch/FW1914/85/high/72
+- Frei lizenzierte Melodiefassung und Quellenhinweise: https://www.kinder-wollen-singen.de/lieder/suesser-die-glocken-nie-klingen/ (CC0)
+- Vergleich gebräuchlicher Melodiefassungen: https://www.lieder-archiv.de/suesser_die_glocken_nie_klingen-notenblatt_200080.html ; https://www.grafikzloebl.at/wp-content/uploads/2018/11/Osttiroler-Weihnacht-Band-1.pdf (S. 16); https://www.franzdorfer.com/Noten/S%C3%BC%C3%9Fer%20die%20Glocken-C.pdf.
+- Eigener einstimmiger Notensatz der historischen Volksweise, eigene Begleitharmonien; keine Übernahme fremder Notengrafiken oder moderner Begleitstimmen.
