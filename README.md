@@ -1,4 +1,4 @@
-# Weihnachtsnoten - V.3.5
+# Weihnachtsnoten - V.3.6
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -236,3 +236,7 @@ Mit dem Stern rechts neben der Liedauswahl wird das ausgewählte Lied als Favori
 ## V.3.5 - Süßer die Glocken nie klingen
 
 Die Fassung von V.3.3/V.3.4 enthielt falsche Melodietöne und wurde ersetzt. Die traditionelle Melodie in 16 Takten (6/8) entspricht nun der vom Nutzer angegebenen F-Dur-Fassung von Beth’s Notes; die Tonfolgen wurden außerdem mit dem gemeinfreien D-Dur-Notenblatt auf Wikimedia Commons abgeglichen. Eigener Notensatz, eigene Akkorde (I, IV, V7), keine Übernahme fremder Notengrafiken, Begleitsätze, Tonaufnahmen oder moderner Übersetzungen. Alle übrigen Lieder und Funktionen, einschließlich Favoriten, bleiben unverändert.
+
+## V.3.6 - Sofortiger Offline-Start und einheitliches App-Symbol
+
+Bei installierter App wird zuerst die gespeicherte HTML-Datei geladen. Der Service Worker aktualisiert die App im Hintergrund; bei einer neuen Version wird die Liedauswahl automatisch aktualisiert (beim Spielen erst nach Rückkehr zur Startseite). Die Waldhorn-Klangdatei wird separat offline zwischengespeichert und erst beim Abspielen in die App geladen. Dadurch ist die Startdatei wesentlich kleiner. Es gibt ein einheitliches geometrisches Achtelpaar als Logo, App-Icon und Startbild, ohne Abhängigkeit von Geräte-Schriften. Die Android-Systemanzeige kann das neue Icon erst nach Aktualisierung der installierten Web-App übernehmen. Alle Melodien, Akkorde, Favoriten und gespeicherten Einstellungen sind unverändert.
