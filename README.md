@@ -1,4 +1,4 @@
-# Weihnachtsnoten - V.3.9
+# Weihnachtsnoten - V.3.11
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -252,3 +252,11 @@ Android verwendet für die Liedauswahl eine eigene Liste mit festem, bündigem T
 ## V.3.9 - Einheitliches Logo
 
 Das freigegebene Logo mit zwei unterschiedlich hohen roten Notenkoepfen, goldenen Haelsen und goldenen Balken auf dunkelgruenem Grund wird an allen Markenpositionen verwendet: auf der Startseite, als Browser-Favicon, als Apple-Touch-Icon und in den Manifest-Icons fuer App-Symbol und systemseitigen Startbildschirm. Die Icon-Dateien stammen aus derselben SVG-Kontur; auch die bisherigen Icon-Dateinamen enthalten ausschliesslich das neue Logo. Die App erhaelt einen neuen Offline-Cache und zeigt V.3.9 an. Auf bereits installierten Apps kann das Betriebssystem das Startsymbol noch zwischenspeichern. Bei Bedarf App-Verknuepfung neu installieren. Alle Lieder, Akkorde, Klangdaten und Einstellungen bleiben unveraendert.
+
+## V.3.10 - Hört der Engel helle Lieder
+
+Historische französische Weihnachtsmelodie (18. Jh.), in F-Dur aus der in Originalgröße überprüften Notengrafik des Lieder-Archivs neu gesetzt: https://www.lieder-archiv.de/lieder/solo1_600/200001.png . Mit ausgeschriebenen Wiederholungen und beiden Refrain-Schlüssen. EG 54 ist die zugehörige Gesangbuchfassung; der vollständige Ton-für-Ton-Abgleich mit der angefragten PDF war technisch nicht möglich, deshalb wird keine exakte Identität mit EG 54 behauptet. Weitere Vergleichsquelle: https://www.liederkiste.com/index.php?a=hoert-der-engel-helle-lieder&l=de . Keine Übernahme des neueren deutschen Strophentexts, von Notengrafiken oder mehrstimmigem Satz. Eigene Begleitakkorde und Atemzeichen. Die übrigen Lieder bleiben unverändert.
+
+## V.3.11 - Gloria-Bindebögen
+
+Die beiden langen Gloria-Bögen in Hört der Engel helle Lieder werden je Notenzeile als einzige glatte kubische Bézier-Kurve mit adaptiver Hindernisfreiheit gesetzt. Die Melodie, Artikulation, Akkorde, Texte, übrige Lieder und Gestaltung bleiben unverändert.

@@ -251,3 +251,7 @@ Die V.3.5/V.3.6-Fassung enthielt trotz früheren Abgleichs noch Abweichungen zur
 - Referenz, direkt im Browser betrachtet: https://www.bethsnotesplus.com/wp-content/uploads/2018/09/Susser-die-Glocken-nie-Klingen-1.png
 - Liedseite: https://www.bethsnotesplus.com/2018/09/suser-die-glocken-nie-klingen.html
 - Historische Volksweise; Text: Friedrich Wilhelm Kritzinger (1816–1890).
+
+## V.3.10 - Hört der Engel helle Lieder
+
+Historische französische Weihnachtsmelodie (18. Jh.), in F-Dur aus der in Originalgröße überprüften Notengrafik des Lieder-Archivs neu gesetzt: https://www.lieder-archiv.de/lieder/solo1_600/200001.png . Mit ausgeschriebenen Wiederholungen und beiden Refrain-Schlüssen. EG 54 ist die zugehörige Gesangbuchfassung; der vollständige Ton-für-Ton-Abgleich mit der angefragten PDF war technisch nicht möglich, deshalb wird keine exakte Identität mit EG 54 behauptet. Weitere Vergleichsquelle: https://www.liederkiste.com/index.php?a=hoert-der-engel-helle-lieder&l=de . Keine Übernahme des neueren deutschen Strophentexts, von Notengrafiken oder mehrstimmigem Satz. Eigene Begleitakkorde und Atemzeichen. Die übrigen Lieder bleiben unverändert.
