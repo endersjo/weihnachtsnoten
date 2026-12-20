@@ -1,4 +1,4 @@
-# Weihnachtsnoten - V.3.11
+# Weihnachtsnoten - V.3.12
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -260,3 +260,7 @@ Historische französische Weihnachtsmelodie (18. Jh.), in F-Dur aus der in Origi
 ## V.3.11 - Gloria-Bindebögen
 
 Die beiden langen Gloria-Bögen in Hört der Engel helle Lieder werden je Notenzeile als einzige glatte kubische Bézier-Kurve mit adaptiver Hindernisfreiheit gesetzt. Die Melodie, Artikulation, Akkorde, Texte, übrige Lieder und Gestaltung bleiben unverändert.
+
+## V.3.12 - Morgen kommt der Weihnachtsmann
+
+In Takt 5 und 7 erklingt je eine halbe Taktdauer Tonika, gefolgt von einer halben Taktdauer Subdominante (in C-Dur C und F). In Takt 4 und 12 sind die beiden zuvor gebogenen gleichen Viertel in einer halben Note zusammengefasst. Die vorhandenen Harmonien dieser Takte und deren Einsatz auf der dritten Zählzeit bleiben erhalten. Alle übrigen Inhalte bleiben unverändert.
