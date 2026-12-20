@@ -1,4 +1,4 @@
-# Weihnachtsnoten - V.3.15
+# Weihnachtsnoten - V.3.16
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -276,3 +276,7 @@ Unter dem Liedtitel steht jetzt beispielsweise "in F" statt "F", entsprechend au
 ## V.3.15 - Morgen kommt der Weihnachtsmann
 
 In Takt 5 auf Schlag 1 wird die Tonika auch bei unveränderter Harmonie erneut angezeigt. Die Akkordbezeichnung folgt der notierten Tonart. Wiedergabe und sonstige Akkorde bleiben unverändert.
+
+## V.3.16 - O du fröhliche / O Thou Joyful
+
+Takt 4 entspricht in beiden Sprachfassungen in Tonhöhe, Rhythmus und Atemzeichen genau Takt 2. Die jeweilige Textverteilung und der Silbenbindebogen sind angepasst. Die Akkorde bleiben unverändert.
