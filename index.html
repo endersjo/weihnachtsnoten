@@ -3,15 +3,15 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="application-version" content="3.8">
+<meta name="application-version" content="3.9">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#183c35">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Weihnachtsnoten</title>
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon-192-v38.png">
-<link rel="apple-touch-icon" href="./icon-192-v38.png">
+<link rel="icon" href="./icon-192-v39.png">
+<link rel="apple-touch-icon" href="./icon-192-v39.png">
 <style>
 :root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#203530;background:#f4f3ed;color-scheme:light;--green:#183c35;--muted:#65716c;--line:#d6dcd5;--paper:#fffefa;}
 *{box-sizing:border-box}
@@ -240,7 +240,7 @@ select{display:block;width:100%;min-height:58px;background:#fcfcf8;color:#183c35
 
 
 /* Identical vector glyph on all operating systems, no music font fallback. */
-.logo .logo-notes{display:block;width:100%;height:100%;pointer-events:none}.home .logo{background:#183c35;color:#e5c27b}
+.logo{overflow:hidden}.logo .logo-notes{display:block;width:100%;height:100%;pointer-events:none}.home .logo{background:#183c35;color:#e5c27b}
 
 /* Use a predictable, accessible list on Android; the desktop native select stays intact. */
 .song-picker .mobile-song-picker{display:grid;grid-template-columns:minmax(0,1fr) 13px;gap:12px;align-items:center;width:100%;min-width:0;min-height:58px;padding:10px 12px;border:1px solid #cdd0bf;border-radius:11px;background:#fffdf8;color:#183c35;text-align:left;font-size:18px;font-weight:620;line-height:1.24}
@@ -271,7 +271,55 @@ select{display:block;width:100%;min-height:58px;background:#fcfcf8;color:#183c35
  <div class="festive-ornaments" aria-hidden="true"><span class="ornament-one"></span><span class="ornament-two"></span><span class="ornament-star">✧</span></div>
  <div class="home-inner">
   <header class="start">
-   <div class="logo" aria-hidden="true"><svg class="logo-notes" viewBox="0 0 100 100" focusable="false" aria-hidden="true"><g fill="currentColor"><path d="M40.5 25 H76 V60 C76 65.2 71.2 70.5 64.8 73.1 C58.2 75.8 52.5 74.4 52.5 69.7 C52.5 64.4 58 59.2 64.5 57.2 C67.1 56.4 69.8 56.3 72 56.9 V31.8 H44.5 V60 C44.5 65.2 39.7 70.5 33.3 73.1 C26.7 75.8 21 74.4 21 69.7 C21 64.4 26.5 59.2 33 57.2 C35.6 56.4 38.3 56.3 40.5 56.9 Z"/></g></svg></div>
+   <div class="logo" aria-hidden="true"><svg class="logo-notes" focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<defs><clipPath id="mark"><path d="
+    M39.6 33
+    Q39.6 31.7 40.9 31.32
+    L74.1 21.8
+    Q76 21.25 76 23.2
+    V51
+    C76 56.9 70.7 62.9 64 65.7
+    C57.6 68.4 52.3 66.7 52.7 61.6
+    C53.1 56.7 58.9 51.5 65 49.8
+    C67.1 49.2 69.1 49.25 70.6 49.6
+    Q71.3 49.78 71.3 48.95
+    V30.4
+    Q71.3 29.6 70.5 29.83
+    L45.15 37.09
+    Q44.4 37.3 44.4 38.1
+    V61.1
+    C44.4 67 39.1 73 32.4 75.8
+    C26 78.5 20.7 76.8 21.1 71.7
+    C21.5 66.8 27.3 61.6 33.4 59.9
+    C35.5 59.3 37.5 59.35 38.9 59.7
+    Q39.6 59.88 39.6 59.05
+    Z"/></clipPath></defs>
+<rect width="100" height="100" fill="#183c35"/>
+<path fill="#e5c27b" d="
+    M39.6 33
+    Q39.6 31.7 40.9 31.32
+    L74.1 21.8
+    Q76 21.25 76 23.2
+    V51
+    C76 56.9 70.7 62.9 64 65.7
+    C57.6 68.4 52.3 66.7 52.7 61.6
+    C53.1 56.7 58.9 51.5 65 49.8
+    C67.1 49.2 69.1 49.25 70.6 49.6
+    Q71.3 49.78 71.3 48.95
+    V30.4
+    Q71.3 29.6 70.5 29.83
+    L45.15 37.09
+    Q44.4 37.3 44.4 38.1
+    V61.1
+    C44.4 67 39.1 73 32.4 75.8
+    C26 78.5 20.7 76.8 21.1 71.7
+    C21.5 66.8 27.3 61.6 33.4 59.9
+    C35.5 59.3 37.5 59.35 38.9 59.7
+    Q39.6 59.88 39.6 59.05
+    Z"/>
+<path clip-path="url(#mark)" fill="#ae6a63" d="M0 56 H39.6 V59.05 C41.05 59.30 43.1 60.15 44.4 61.1 H46 V100 H0 Z"/>
+<path clip-path="url(#mark)" fill="#ae6a63" d="M50 46 H71.3 V48.95 C72.75 49.20 74.7 50.05 76 51 H78 V70 H50 Z"/>
+</svg></div>
    <div class="start-copy"><h1>Weihnachtsnoten</h1><div class="sub"><span class="sub-line">Lied, Tonart und Transposition</span> <span class="sub-line">wählen – und losspielen!</span></div></div>
   </header>
   <form id="form" class="panel">
@@ -287,7 +335,7 @@ select{display:block;width:100%;min-height:58px;background:#fcfcf8;color:#183c35
    <noscript><p class="error">JavaScript ist deaktiviert. Bitte öffne diese HTML-Datei in Chrome, Edge oder Safari mit aktiviertem JavaScript.</p></noscript>
   </form>
   <div class="foot">
-   <div class="connection-info"><span id="connection">Lokale Testversion</span><br><span id="app-version">V.3.8</span></div>
+   <div class="connection-info"><span id="connection">Lokale Testversion</span><br><span id="app-version">V.3.9</span></div>
    <div class="credit" id="credit">
     <span class="credit-line">© Jörg Enders (Dezember 2026)<span class="credit-separator"> · </span><span class="free-use">Kostenlose Nutzung</span></span>
     <button id="terms-link" class="terms-link" type="button" aria-haspopup="dialog" aria-controls="terms-dialog">Nutzungsbedingungen</button>

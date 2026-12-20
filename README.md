@@ -1,4 +1,4 @@
-# Weihnachtsnoten - V.3.8
+# Weihnachtsnoten - V.3.9
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -248,3 +248,7 @@ Die V.3.5/V.3.6-Fassung enthielt trotz früheren Abgleichs noch Abweichungen zur
 ## V.3.8 - Android-Liedauswahl und präzises App-Symbol
 
 Android verwendet für die Liedauswahl eine eigene Liste mit festem, bündigem Textbereich, getrennten Favoritengruppen und Markierung des ausgewählten Lieds rechts. Der separate Favoritenstern bleibt auf der Startseite. Lange Liedtitel dürfen ohne wechselnde Einrückung umbrechen. Unter Windows und anderen nicht-Android-Browsern bleibt das gewohnte native Dropdown erhalten. Das App-Icon besteht nun aus einer einzigen zusammenhängenden Silhouette mit einem horizontalen Balken und stufenlos verbundenen Notenköpfen und Hälsen. Beide neuen PNG-Icons und die Startseite verwenden exakt dieselbe Kontur; die Übernahme des Startbildes kann beim installierten Android-WebAPK zeitverzögert erfolgen. Alle Melodien, Akkorde, Klangdaten und Einstellungen bleiben unverändert.
+
+## V.3.9 - Einheitliches Logo
+
+Das freigegebene Logo mit zwei unterschiedlich hohen roten Notenkoepfen, goldenen Haelsen und goldenen Balken auf dunkelgruenem Grund wird an allen Markenpositionen verwendet: auf der Startseite, als Browser-Favicon, als Apple-Touch-Icon und in den Manifest-Icons fuer App-Symbol und systemseitigen Startbildschirm. Die Icon-Dateien stammen aus derselben SVG-Kontur; auch die bisherigen Icon-Dateinamen enthalten ausschliesslich das neue Logo. Die App erhaelt einen neuen Offline-Cache und zeigt V.3.9 an. Auf bereits installierten Apps kann das Betriebssystem das Startsymbol noch zwischenspeichern. Bei Bedarf App-Verknuepfung neu installieren. Alle Lieder, Akkorde, Klangdaten und Einstellungen bleiben unveraendert.
