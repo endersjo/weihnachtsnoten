@@ -1,4 +1,4 @@
-# Weihnachtsnoten - V.3.12
+# Weihnachtsnoten - V.3.15
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -205,7 +205,7 @@ V.2.0: Jingle Bells, Takt 13 auf Wunsch des Autors in C-Dur A–f–e–d, vier 
 
 ## V.3.0 – Akkorde für alle 78 Weihnachtslieder (Dezember 2026)
 
-C7-Button in der Notenansicht: Akkordsymbole ein- und ausblenden. Die Akkorde sind immer klingend, unabhängig von Transposition, Schlüssel und Oktavlage. Bei Moll- und dorischen Liedern werden die jeweiligen Skalen berücksichtigt. Deutscher Notenname H und B; dim = verminderter Dreiklang. Im Tempo-Menü lässt sich die synthetische, leise klavierartige Begleitung unabhängig von der Anzeige einschalten. Die fünf freigegebenen Pilot-Harmonisierungen bleiben unverändert. Identische Melodien haben identische Akkorde. Alle übrigen Sätze sind eigenständige traditionelle, möglichst gut spielbare Begleitharmonien: takt- und notengenau mit harmonischer Prüfung der Melodietöne und individuellen Kadenzen. Harmonische Varianten sind möglich; kein Anspruch auf Wiedergabe eines bestimmten historischen oder modernen Satzes. Es wurden keine fremden Notengrafiken, Begleitstimmen oder Musikaufnahmen übernommen. Melodie, Atemzeichen, Liedtext und übrige Funktionen der V.2.0 bleiben unverändert.
+C7-Button in der Notenansicht: Akkordsymbole ein- und ausblenden. Ab V.3.13 entsprechen die angezeigten Akkorde der notierten Tonart (einschließlich der gewählten Transposition); die klingende Begleitung bleibt in der klingenden Tonart. Bei Moll- und dorischen Liedern werden die jeweiligen Skalen berücksichtigt. Deutscher Notenname H und B; dim = verminderter Dreiklang. Im Tempo-Menü lässt sich die synthetische, leise klavierartige Begleitung unabhängig von der Anzeige einschalten. Die fünf freigegebenen Pilot-Harmonisierungen bleiben unverändert. Identische Melodien haben identische Akkorde. Alle übrigen Sätze sind eigenständige traditionelle, möglichst gut spielbare Begleitharmonien: takt- und notengenau mit harmonischer Prüfung der Melodietöne und individuellen Kadenzen. Harmonische Varianten sind möglich; kein Anspruch auf Wiedergabe eines bestimmten historischen oder modernen Satzes. Es wurden keine fremden Notengrafiken, Begleitstimmen oder Musikaufnahmen übernommen. Melodie, Atemzeichen, Liedtext und übrige Funktionen der V.2.0 bleiben unverändert.
 
 Vergleichsmaterial: 
 - Singen im Advent (https://www.kinder-wollen-singen.de/sites/default/files/cc-weihnachtslieder.pdf; historische Melodien und CC0-Harmonisierungen).
@@ -264,3 +264,15 @@ Die beiden langen Gloria-Bögen in Hört der Engel helle Lieder werden je Notenz
 ## V.3.12 - Morgen kommt der Weihnachtsmann
 
 In Takt 5 und 7 erklingt je eine halbe Taktdauer Tonika, gefolgt von einer halben Taktdauer Subdominante (in C-Dur C und F). In Takt 4 und 12 sind die beiden zuvor gebogenen gleichen Viertel in einer halben Note zusammengefasst. Die vorhandenen Harmonien dieser Takte und deren Einsatz auf der dritten Zählzeit bleiben erhalten. Alle übrigen Inhalte bleiben unverändert.
+
+## V.3.13 - Transponierte Akkordsymbole
+
+In allen Liedern werden die Akkordsymbole jetzt in der notierten Tonart dargestellt. Beispiel: klingend C-Dur, Transposition F: C und F werden als G und C angezeigt. Notenschlüssel und Oktavlage ändern die Akkordbezeichnungen nicht. Die Waldhornwiedergabe und die optionale Begleitung erklingen unverändert in der gewählten klingenden Tonart.
+
+## V.3.14 - Transpositionsbeschriftung
+
+Unter dem Liedtitel steht jetzt beispielsweise "in F" statt "F", entsprechend auch bei allen anderen Transpositionen.
+
+## V.3.15 - Morgen kommt der Weihnachtsmann
+
+In Takt 5 auf Schlag 1 wird die Tonika auch bei unveränderter Harmonie erneut angezeigt. Die Akkordbezeichnung folgt der notierten Tonart. Wiedergabe und sonstige Akkorde bleiben unverändert.
