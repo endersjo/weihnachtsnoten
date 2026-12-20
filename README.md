@@ -1,4 +1,4 @@
-# Weihnachtsnoten - V.3.6
+# Weihnachtsnoten - V.3.7
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -233,10 +233,14 @@ Die traditionelle punktierte Volksweise im 6/8-Takt wurde anhand historischer Qu
 
 Mit dem Stern rechts neben der Liedauswahl wird das ausgewählte Lied als Favorit gespeichert bzw. entfernt. Favoriten stehen in einer eigenen alphabetisch sortierten Gruppe vor den übrigen Liedern. Ohne Favoriten erscheint die bisherige alphabetische Liste. Die Liedauswahl und die übrigen Einstellungen bleiben beim Umsortieren erhalten. Die Favoriten werden geräte- und browserbezogen im lokalen Speicher abgelegt (auch offline und über App-Updates hinweg, sofern der Browser-Speicher nicht gelöscht wird). Keine Anmeldung oder Synchronisierung; sämtliche Noten und Begleitharmonien sind unverändert.
 
-## V.3.5 - Süßer die Glocken nie klingen
+## V.3.5 - Süßer die Glocken nie klingen (überholt; siehe Korrektur V.3.7)
 
 Die Fassung von V.3.3/V.3.4 enthielt falsche Melodietöne und wurde ersetzt. Die traditionelle Melodie in 16 Takten (6/8) entspricht nun der vom Nutzer angegebenen F-Dur-Fassung von Beth’s Notes; die Tonfolgen wurden außerdem mit dem gemeinfreien D-Dur-Notenblatt auf Wikimedia Commons abgeglichen. Eigener Notensatz, eigene Akkorde (I, IV, V7), keine Übernahme fremder Notengrafiken, Begleitsätze, Tonaufnahmen oder moderner Übersetzungen. Alle übrigen Lieder und Funktionen, einschließlich Favoriten, bleiben unverändert.
 
 ## V.3.6 - Sofortiger Offline-Start und einheitliches App-Symbol
 
 Bei installierter App wird zuerst die gespeicherte HTML-Datei geladen. Der Service Worker aktualisiert die App im Hintergrund; bei einer neuen Version wird die Liedauswahl automatisch aktualisiert (beim Spielen erst nach Rückkehr zur Startseite). Die Waldhorn-Klangdatei wird separat offline zwischengespeichert und erst beim Abspielen in die App geladen. Dadurch ist die Startdatei wesentlich kleiner. Es gibt ein einheitliches geometrisches Achtelpaar als Logo, App-Icon und Startbild, ohne Abhängigkeit von Geräte-Schriften. Die Android-Systemanzeige kann das neue Icon erst nach Aktualisierung der installierten Web-App übernehmen. Alle Melodien, Akkorde, Favoriten und gespeicherten Einstellungen sind unverändert.
+
+## V.3.7 - Süßer die Glocken nie klingen
+
+Die V.3.5/V.3.6-Fassung enthielt trotz früheren Abgleichs noch Abweichungen zur tatsächlich im Browser dargestellten Notengrafik. Die C-Dur-Fassung von Beth’s Notes (16 Takte im 6/8-Takt; im Browser angezeigte Bilddatei 731 × 521 Pixel) ist nun ton- und rhythmusgetreu neu gesetzt: punktierte erste und gleichmäßige zweite Achtelgruppe, tiefer Grundton am Ende der Takte 5 und 13 mit folgendem Oktavsprung, punktierte Viertelpausen in 4, 8 und 16. Eigener Notensatz, eigene Akkorde, keine Übernahme fremder Notengrafiken, Begleitsätze oder moderner Übersetzungen. Alle anderen Melodien, App-Funktionen und Klangdaten sind unverändert.
