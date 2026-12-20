@@ -237,3 +237,10 @@ Die traditionelle punktierte Volksweise im 6/8-Takt wurde anhand historischer Qu
 - Frei lizenzierte Melodiefassung und Quellenhinweise: https://www.kinder-wollen-singen.de/lieder/suesser-die-glocken-nie-klingen/ (CC0)
 - Vergleich gebräuchlicher Melodiefassungen: https://www.lieder-archiv.de/suesser_die_glocken_nie_klingen-notenblatt_200080.html ; https://www.grafikzloebl.at/wp-content/uploads/2018/11/Osttiroler-Weihnacht-Band-1.pdf (S. 16); https://www.franzdorfer.com/Noten/S%C3%BC%C3%9Fer%20die%20Glocken-C.pdf.
 - Eigener einstimmiger Notensatz der historischen Volksweise, eigene Begleitharmonien; keine Übernahme fremder Notengrafiken oder moderner Begleitstimmen.
+
+## V.3.5 - Süßer die Glocken nie klingen
+
+Die Fassung von V.3.3/V.3.4 enthielt falsche Melodietöne und wurde ersetzt. Die traditionelle Melodie in 16 Takten (6/8) entspricht nun der vom Nutzer angegebenen F-Dur-Fassung von Beth’s Notes; die Tonfolgen wurden außerdem mit dem gemeinfreien D-Dur-Notenblatt auf Wikimedia Commons abgeglichen. Eigener Notensatz, eigene Akkorde (I, IV, V7), keine Übernahme fremder Notengrafiken, Begleitsätze, Tonaufnahmen oder moderner Übersetzungen. Alle übrigen Lieder und Funktionen, einschließlich Favoriten, bleiben unverändert.
+- Vergleichsfassung: https://www.bethsnotesplus.com/2018/09/suser-die-glocken-nie-klingen.html
+- Gemeinfreies Notenblatt: https://commons.wikimedia.org/wiki/File:Suesser_die_Glocken_nie_klingen.pdf (Volksweise; Satz Bernd Krüger, Public Domain Mark)
+- Historischer Kontext: https://liederprojekt.org/lied31671-S%C3%BC%C3%9Fer-die-Glocken-nie-klingen.html (Melodie nach einem thüringischen Volkslied, vor 1826; historischer Text von Friedrich Wilhelm Kritzinger, 1816–1890).

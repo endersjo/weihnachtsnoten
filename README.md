@@ -1,4 +1,4 @@
-# Weihnachtsnoten - V.3.4
+# Weihnachtsnoten - V.3.5
 
 Eine eigenständige Web-App ohne API, Serverlogik, Anmeldung oder externe Bibliotheken.
 
@@ -232,3 +232,7 @@ Die traditionelle punktierte Volksweise im 6/8-Takt wurde anhand historischer Qu
 ## V.3.4 - Favoriten
 
 Mit dem Stern rechts neben der Liedauswahl wird das ausgewählte Lied als Favorit gespeichert bzw. entfernt. Favoriten stehen in einer eigenen alphabetisch sortierten Gruppe vor den übrigen Liedern. Ohne Favoriten erscheint die bisherige alphabetische Liste. Die Liedauswahl und die übrigen Einstellungen bleiben beim Umsortieren erhalten. Die Favoriten werden geräte- und browserbezogen im lokalen Speicher abgelegt (auch offline und über App-Updates hinweg, sofern der Browser-Speicher nicht gelöscht wird). Keine Anmeldung oder Synchronisierung; sämtliche Noten und Begleitharmonien sind unverändert.
+
+## V.3.5 - Süßer die Glocken nie klingen
+
+Die Fassung von V.3.3/V.3.4 enthielt falsche Melodietöne und wurde ersetzt. Die traditionelle Melodie in 16 Takten (6/8) entspricht nun der vom Nutzer angegebenen F-Dur-Fassung von Beth’s Notes; die Tonfolgen wurden außerdem mit dem gemeinfreien D-Dur-Notenblatt auf Wikimedia Commons abgeglichen. Eigener Notensatz, eigene Akkorde (I, IV, V7), keine Übernahme fremder Notengrafiken, Begleitsätze, Tonaufnahmen oder moderner Übersetzungen. Alle übrigen Lieder und Funktionen, einschließlich Favoriten, bleiben unverändert.
